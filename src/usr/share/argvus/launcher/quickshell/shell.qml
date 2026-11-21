@@ -11,7 +11,7 @@ import org.argvus.i18n 1.0
 
 ShellRoot {
     id: root
-    property bool opened: true
+    property bool opened: Quickshell.env("ARGVUS_LAUNCHER_START_HIDDEN") !== "1"
     property bool ready: false
     property bool submenu: false
     property bool resetSelection: true
@@ -352,6 +352,12 @@ ShellRoot {
             root.ready = false;
             root.status = root.tr("engine_error");
             engineRestart.restart();
+        }
+    }
+    Connections {
+        target: DesktopEntries.applications
+        function onValuesChanged(): void {
+            root.synchronizeClients();
         }
     }
     Timer {

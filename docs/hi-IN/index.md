@@ -388,3 +388,5 @@ ARGVUS_GIT_TUI=gitui argvus git
 ऐप का पाठ Control Center → Appearance → Desktop Style → Fonts के Applications Font का उपयोग करता है। GTK ऐप gtk-font-name लेते हैं; संख्या और शीर्षक के आकार बने रहते हैं। लॉन्चर जनित apps_family पढ़ता है और बदलाव देखता है।
 
 **ARGVUS क्लिपबोर्ड** · `argvus clipboard` · `Super + H` · `↑` `↓` (नेविगेट करें) · `/` (खोजें) · `Enter` (कॉपी करें) · `Delete` (इतिहास मिटाएँ) · `Esc` (बंद करें)
+
+लॉगिन पर Launcher छिपे हुए शुरू होता है और ऐप सूची पृष्ठभूमि में लोड करता है।

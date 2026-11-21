@@ -380,3 +380,5 @@ Erforderliche Abhängigkeiten: `argvus-session`, `argvus-appearance`, `argvus`, 
 Anwendungstexte folgen Applications Font unter Control Center → Appearance → Desktop Style → Fonts. GTK-Anwendungen erben gtk-font-name; Größen für Zahlen und Überschriften bleiben erhalten. Der Launcher liest das erzeugte apps_family und verfolgt Änderungen.
 
 **ARGVUS Zwischenablage** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navigieren) · `/` (Suchen) · `Enter` (Kopieren) · `Delete` (Verlauf löschen) · `Esc` (Schließen)
+
+Der Launcher startet bei der Anmeldung im Hintergrund und lädt die Anwendungsliste.

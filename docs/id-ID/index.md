@@ -411,3 +411,5 @@ Dependensi yang dibutuhkan: `argvus-session`, `argvus-appearance`, `argvus`, `ba
 Teks aplikasi mengikuti Applications Font di Control Center → Appearance → Desktop Style → Fonts. GTK mewarisi gtk-font-name; ukuran angka dan judul dipertahankan. Peluncur membaca apps_family yang dihasilkan dan memantau perubahan.
 
 **ARGVUS Papan klip** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navigasi) · `/` (Cari) · `Enter` (Salin) · `Delete` (Hapus riwayat) · `Esc` (Tutup)
+
+Launcher dimulai dalam keadaan tersembunyi saat masuk dan memuat daftar aplikasi di latar belakang.

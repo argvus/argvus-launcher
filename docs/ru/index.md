@@ -380,3 +380,5 @@ ARGVUS_GIT_TUI=gitui argvus git
 Текст приложений использует Applications Font в Control Center → Appearance → Desktop Style → Fonts. GTK наследует gtk-font-name; размеры цифр и заголовков сохраняются. Лаунчер читает сгенерированный apps_family и отслеживает изменения.
 
 **ARGVUS Буфер обмена** · `argvus clipboard` · `Super + H` · `↑` `↓` (Навигация) · `/` (Поиск) · `Enter` (Копировать) · `Delete` (Очистить историю) · `Esc` (Закрыть)
+
+При входе в сеанс Launcher запускается в скрытом режиме и загружает список приложений в фоне.

@@ -380,3 +380,5 @@ ARGVUS_GIT_TUI=gitui argvus git
 应用文本使用 Control Center → Appearance → Desktop Style → Fonts 中的 Applications Font。GTK 应用继承 gtk-font-name，保留数字和标题的独立字号。启动器读取生成的 apps_family 并监听更改。
 
 **ARGVUS 剪贴板** · `argvus clipboard` · `Super + H` · `↑` `↓` (导航) · `/` (搜索) · `Enter` (复制) · `Delete` (清除历史记录) · `Esc` (关闭)
+
+Launcher 在登录时隐藏启动，并在后台加载应用列表。

@@ -401,3 +401,5 @@ Các phụ thuộc bắt buộc: `argvus-session`, `argvus-appearance`, `argvus`
 Văn bản ứng dụng theo Applications Font trong Control Center → Appearance → Desktop Style → Fonts. GTK kế thừa gtk-font-name, giữ kích thước số và tiêu đề. Trình khởi chạy đọc apps_family được tạo và theo dõi thay đổi.
 
 **ARGVUS Bảng tạm** · `argvus clipboard` · `Super + H` · `↑` `↓` (Điều hướng) · `/` (Tìm kiếm) · `Enter` (Sao chép) · `Delete` (Xóa lịch sử) · `Esc` (Đóng)
+
+Launcher khởi động ẩn khi đăng nhập và tải danh sách ứng dụng trong nền.

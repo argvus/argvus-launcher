@@ -382,3 +382,5 @@ Dependencias requeridas: `argvus-session`, `argvus-appearance`, `argvus`, `bash`
 Los textos siguen Applications Font en Control Center → Appearance → Desktop Style → Fonts. Las aplicaciones GTK heredan gtk-font-name; se mantienen los tamaños de números y títulos. El lanzador lee apps_family generado y observa los cambios.
 
 **ARGVUS Portapapeles** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navegar) · `/` (Buscar) · `Enter` (Copiar) · `Delete` (Borrar historial) · `Esc` (Cerrar)
+
+El Launcher se inicia oculto al iniciar sesión y carga la lista de aplicaciones en segundo plano.

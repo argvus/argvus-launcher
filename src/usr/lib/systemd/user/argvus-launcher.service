@@ -1,0 +1,11 @@
+[Unit]
+Description=ARGVUS Launcher
+PartOf=argvus-session.target graphical-session.target
+After=argvus-session-prepare.service graphical-session.target
+
+[Service]
+Type=exec
+Environment=ARGVUS_LAUNCHER_START_HIDDEN=1
+ExecStart=/usr/bin/qs -n -p /usr/share/argvus/launcher/quickshell
+Restart=on-failure
+RestartSec=2s

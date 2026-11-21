@@ -398,3 +398,5 @@ Gerekli bağımlılıklar: `argvus-session`, `argvus-appearance`, `argvus`, `bas
 Uygulama metni Control Center → Appearance → Desktop Style → Fonts içindeki Applications Font ayarını izler. GTK gtk-font-name değerini devralır; sayı ve başlık boyutları korunur. Başlatıcı üretilen apps_family değerini okur ve değişiklikleri izler.
 
 **ARGVUS Pano** · `argvus clipboard` · `Super + H` · `↑` `↓` (Gezin) · `/` (Ara) · `Enter` (Kopyala) · `Delete` (Geçmişi temizle) · `Esc` (Kapat)
+
+Launcher oturum açıldığında gizli başlar ve uygulama listesini arka planda yükler.
