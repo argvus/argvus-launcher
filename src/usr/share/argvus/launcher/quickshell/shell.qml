@@ -52,6 +52,8 @@ ShellRoot {
     function iconSource(name) {
         if (!name)
             return "";
+        if (!name.startsWith("argvus-") && !name.startsWith("sh.argvus."))
+            return Quickshell.iconPath(name, true);
         return (lightIcons && Quickshell.iconPath(name + "-light", true)) || Quickshell.iconPath(name, true);
     }
 
