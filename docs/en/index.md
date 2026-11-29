@@ -393,3 +393,5 @@ Application text follows Applications Font in Control Center → Appearance → 
 **ARGVUS Clipboard** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navigate) · `/` (Search) · `Enter` (Copy) · `Delete` (Clear history) · `Esc` (Close)
 
 The Launcher starts hidden at login and loads the application list in the background.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Pin to Dock.

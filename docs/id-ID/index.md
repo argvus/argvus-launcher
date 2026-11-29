@@ -413,3 +413,5 @@ Teks aplikasi mengikuti Applications Font di Control Center → Appearance → D
 **ARGVUS Papan klip** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navigasi) · `/` (Cari) · `Enter` (Salin) · `Delete` (Hapus riwayat) · `Esc` (Tutup)
 
 Launcher dimulai dalam keadaan tersembunyi saat masuk dan memuat daftar aplikasi di latar belakang.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Sematkan ke Dock.

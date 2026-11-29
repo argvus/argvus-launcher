@@ -403,3 +403,5 @@ Văn bản ứng dụng theo Applications Font trong Control Center → Appearan
 **ARGVUS Bảng tạm** · `argvus clipboard` · `Super + H` · `↑` `↓` (Điều hướng) · `/` (Tìm kiếm) · `Enter` (Sao chép) · `Delete` (Xóa lịch sử) · `Esc` (Đóng)
 
 Launcher khởi động ẩn khi đăng nhập và tải danh sách ứng dụng trong nền.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Ghim vào Dock.

@@ -382,3 +382,5 @@ Anwendungstexte folgen Applications Font unter Control Center → Appearance →
 **ARGVUS Zwischenablage** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navigieren) · `/` (Suchen) · `Enter` (Kopieren) · `Delete` (Verlauf löschen) · `Esc` (Schließen)
 
 Der Launcher startet bei der Anmeldung im Hintergrund und lädt die Anwendungsliste.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Am Dock anheften.

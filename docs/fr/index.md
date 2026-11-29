@@ -383,3 +383,5 @@ Le texte suit Applications Font dans Control Center → Appearance → Desktop S
 **ARGVUS Presse-papiers** · `argvus clipboard` · `Super + H` · `↑` `↓` (Naviguer) · `/` (Rechercher) · `Enter` (Copier) · `Delete` (Effacer l’historique) · `Esc` (Fermer)
 
 Le lanceur démarre masqué à la connexion et charge la liste des applications en arrière-plan.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Épingler au Dock.

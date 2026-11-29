@@ -382,3 +382,5 @@ ARGVUS_GIT_TUI=gitui argvus git
 **ARGVUS 剪贴板** · `argvus clipboard` · `Super + H` · `↑` `↓` (导航) · `/` (搜索) · `Enter` (复制) · `Delete` (清除历史记录) · `Esc` (关闭)
 
 Launcher 在登录时隐藏启动，并在后台加载应用列表。
+
+**Floating Windows** · `Ctrl+D` / 📌 · 固定到 Dock.

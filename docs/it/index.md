@@ -382,3 +382,5 @@ Il testo segue Applications Font in Control Center → Appearance → Desktop St
 **ARGVUS Appunti** · `argvus clipboard` · `Super + H` · `↑` `↓` (Naviga) · `/` (Cerca) · `Enter` (Copia) · `Delete` (Cancella cronologia) · `Esc` (Chiudi)
 
 Il launcher si avvia nascosto all’accesso e carica l’elenco delle applicazioni in background.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Fissa nel Dock.

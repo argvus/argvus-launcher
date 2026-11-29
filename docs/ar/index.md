@@ -454,3 +454,5 @@ Required dependencies:
 **ARGVUS الحافظة** · `argvus clipboard` · `Super + H` · `↑` `↓` (التنقل) · `/` (بحث) · `Enter` (نسخ) · `Delete` (مسح السجل) · `Esc` (إغلاق)
 
 يبدأ Launcher مخفيًا عند تسجيل الدخول ويحمّل قائمة التطبيقات في الخلفية.
+
+**Floating Windows** · `Ctrl+D` / 📌 · تثبيت في شريط التطبيقات.

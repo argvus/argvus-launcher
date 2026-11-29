@@ -394,3 +394,5 @@ Os textos das aplicações seguem Applications Font em Control Center → Appear
 **ARGVUS Área de transferência** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navegar) · `/` (Pesquisar) · `Enter` (Copiar) · `Delete` (Limpar histórico) · `Esc` (Fechar)
 
 O Launcher inicia oculto no início da sessão e carrega a lista de aplicações em segundo plano.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Fixar na Dock.

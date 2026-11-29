@@ -24,6 +24,8 @@ ShellRoot {
             reduced_motion: false
         })
     property var themeObject: null
+    property var dockSnapshot: ({})
+    readonly property bool lightIcons: iconMode.text().trim() === "light"
     property string status: ""
     property string locale: "en-US"
     property bool rightToLeft: false
@@ -48,7 +50,21 @@ ShellRoot {
     }
 
     function iconSource(name) {
-        return name ? Quickshell.iconPath(name, true) : "";
+        if (!name)
+            return "";
+        return (lightIcons && Quickshell.iconPath(name + "-light", true)) || Quickshell.iconPath(name, true);
+    }
+
+    function canPinToDock(entry) {
+        return dockSnapshot.floating === true && entry?.action?.kind === "application";
+    }
+
+    function pinToDock(entry) {
+        if (!canPinToDock(entry) || dockPin.running)
+            return;
+        dockPin.command = ["qs", "-p", systemRoot + "/shell/qml/shell.qml", "ipc", "call",
+            "dock", "pin", entry.action.value];
+        dockPin.running = true;
     }
     function glyph(category) {
         const glyphs = {
@@ -266,6 +282,46 @@ ShellRoot {
         }
     }
     FileView {
+        id: iconMode
+        path: root.dataHome + "/.gtk-mode"
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+    }
+    Timer {
+        id: reconnectDock
+        interval: 1000
+        onTriggered: if (root.opened) dockWatch.running = true
+    }
+    Process {
+        id: dockWatch
+        running: root.opened
+        command: ["argvus", "windows", "watch", "--json"]
+        stdout: SplitParser {
+            onRead: function(line) {
+                try {
+                    const snapshot = JSON.parse(line);
+                    root.dockSnapshot = snapshot.error ? {} : snapshot;
+                } catch (error) {
+                    root.dockSnapshot = {};
+                }
+            }
+        }
+        onExited: {
+            root.dockSnapshot = {};
+            if (root.opened)
+                reconnectDock.restart();
+        }
+    }
+    Process {
+        id: dockPin
+        stdout: StdioCollector { id: dockPinResult }
+        onExited: function(code) {
+            root.status = code === 0 && dockPinResult.text.trim() === "true" ? "" : root.tr("action_error");
+        }
+    }
+
+    FileView {
         path: root.dataHome + "/generated/fonts.conf"
         printErrors: false
         watchChanges: true
@@ -395,6 +451,11 @@ ShellRoot {
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
         onVisibleChanged: if (visible)
             search.forceActiveFocus()
+        Shortcut {
+            sequence: "Ctrl+D"
+            enabled: root.opened && !dockPin.running && root.canPinToDock(root.results[view.currentIndex])
+            onActivated: root.pinToDock(root.results[view.currentIndex])
+        }
         MouseArea {
             anchors.fill: parent
             onClicked: root.close()
@@ -704,6 +765,19 @@ ShellRoot {
                                     }
                                 }
                                 ToolButton {
+                                    id: pinButton
+                                    visible: root.canPinToDock(resultRow.modelData)
+                                    enabled: !dockPin.running
+                                    Layout.preferredWidth: 32
+                                    Layout.preferredHeight: 32
+                                    palette.buttonText: root.foreground
+                                    text: "󰐃"
+                                    Accessible.name: root.dockSnapshot.labels?.pin || ""
+                                    ToolTip.visible: hovered
+                                    ToolTip.text: pinButton.Accessible.name + " (Ctrl+D)"
+                                    onClicked: root.pinToDock(resultRow.modelData)
+                                }
+                                ToolButton {
                                     id: favoriteToggle
                                     Layout.preferredWidth: 32
                                     Layout.preferredHeight: 32
@@ -722,7 +796,7 @@ ShellRoot {
                             }
                             MouseArea {
                                 anchors.fill: parent
-                                anchors.rightMargin: 50
+                                anchors.rightMargin: root.canPinToDock(resultRow.modelData) ? 90 : 50
                                 hoverEnabled: true
                                 onEntered: view.currentIndex = resultRow.index
                                 onClicked: root.choose(resultRow.index)

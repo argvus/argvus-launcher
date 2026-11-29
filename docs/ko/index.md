@@ -382,3 +382,5 @@ ARGVUS_GIT_TUI=gitui argvus git
 **ARGVUS 클립보드** · `argvus clipboard` · `Super + H` · `↑` `↓` (이동) · `/` (검색) · `Enter` (복사) · `Delete` (기록 지우기) · `Esc` (닫기)
 
 Launcher는 로그인 시 숨겨진 상태로 시작하여 백그라운드에서 앱 목록을 불러옵니다.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Dock에 고정.

@@ -420,3 +420,5 @@ ARGVUS_GIT_TUI=gitui argvus git
 **ARGVUS کلپ بورڈ** · `argvus clipboard` · `Super + H` · `↑` `↓` (نیویگیٹ کریں) · `/` (تلاش کریں) · `Enter` (کاپی کریں) · `Delete` (تاریخ صاف کریں) · `Esc` (بند کریں)
 
 لاگ اِن پر Launcher پوشیدہ حالت میں شروع ہوتا ہے اور ایپس کی فہرست پس منظر میں لوڈ کرتا ہے۔
+
+**Floating Windows** · `Ctrl+D` / 📌 · ڈاک پر پن کریں.

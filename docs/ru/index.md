@@ -382,3 +382,5 @@ ARGVUS_GIT_TUI=gitui argvus git
 **ARGVUS Буфер обмена** · `argvus clipboard` · `Super + H` · `↑` `↓` (Навигация) · `/` (Поиск) · `Enter` (Копировать) · `Delete` (Очистить историю) · `Esc` (Закрыть)
 
 При входе в сеанс Launcher запускается в скрытом режиме и загружает список приложений в фоне.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Закрепить в доке.

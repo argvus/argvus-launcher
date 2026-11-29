@@ -393,3 +393,5 @@ ARGVUS_GIT_TUI=gitui argvus git
 **ARGVUS ক্লিপবোর্ড** · `argvus clipboard` · `Super + H` · `↑` `↓` (নেভিগেট করুন) · `/` (খুঁজুন) · `Enter` (কপি করুন) · `Delete` (ইতিহাস মুছুন) · `Esc` (বন্ধ করুন)
 
 লগইনের সময় Launcher আড়ালে চালু হয় এবং পটভূমিতে অ্যাপের তালিকা লোড করে।
+
+**Floating Windows** · `Ctrl+D` / 📌 · ডকে পিন করুন.

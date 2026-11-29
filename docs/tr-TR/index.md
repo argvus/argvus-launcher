@@ -400,3 +400,5 @@ Uygulama metni Control Center → Appearance → Desktop Style → Fonts içinde
 **ARGVUS Pano** · `argvus clipboard` · `Super + H` · `↑` `↓` (Gezin) · `/` (Ara) · `Enter` (Kopyala) · `Delete` (Geçmişi temizle) · `Esc` (Kapat)
 
 Launcher oturum açıldığında gizli başlar ve uygulama listesini arka planda yükler.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Dock’a sabitle.

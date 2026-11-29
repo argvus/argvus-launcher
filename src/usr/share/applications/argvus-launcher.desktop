@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ARGVUS Launcher
+Exec=argvus launcher
+Icon=argvus-launcher
+Terminal=false
+Categories=Utility;

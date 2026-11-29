@@ -394,3 +394,5 @@ Os textos dos aplicativos seguem Applications Font em Control Center → Appeara
 **ARGVUS Clipboard** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navegar) · `/` (Buscar) · `Enter` (Copiar) · `Delete` (Limpar histórico) · `Esc` (Fechar)
 
 O Launcher inicia oculto no login e carrega a lista de aplicativos em segundo plano.
+
+**Floating Windows** · `Ctrl+D` / 📌 · Fixar na Dock.
