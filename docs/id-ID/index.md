@@ -416,7 +416,7 @@ Pilih tampilan peluncur di Pusat Kontrol > Preferensi > Peluncur dan Pencarian >
 
 Ketiga mode berbagi mesin pencarian Rust, hasil, peringkat, dan tindakan yang sama. Mode disimpan di `$XDG_CONFIG_HOME/argvus/config/launcher.json` dan diterapkan segera, tanpa memulai ulang sesi atau menjalankan peluncur kedua. Dalam mode kisi, tombol panah memindahkan pilihan secara spasial sesuai jumlah kolom saat ini, Enter membuka pilihan, Esc menutup peluncur, dan mengetik menyaring kisi.
 
-Saat sumber files diaktifkan, pencarian berkas memindai folder HOME pengguna secara otomatis dan mengecualikan folder sistem seperti .config dan .cache.
+Saat sumber files diaktifkan, pencarian berkas memindai folder HOME pengguna secara otomatis dan mengecualikan folder sistem seperti .config dan .cache. Di setiap mode tampilan, pilih Semua untuk mencari di sumber yang aktif atau Berkas untuk mencari berkas saja. Indeks di disk diperbarui sesuai kebutuhan dan mencakup HOME atau folder yang dikonfigurasi.
 
 Sumber pencarian yang dipilih di Control Center berlaku di ketiga mode: aplikasi, jendela, pengaturan, tindakan, proyek, SSH, berkas, dan bantuan. Menonaktifkan suatu sumber menghapusnya dari semua mode.
 

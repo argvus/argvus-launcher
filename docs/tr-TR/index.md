@@ -403,7 +403,7 @@ Başlatıcının sunumunu Kontrol Merkezi > Tercihler > Başlatıcı ve Arama > 
 
 Üç mod da aynı Rust arama motorunu, sonuçları, sıralamayı ve eylemleri paylaşır. Mod `$XDG_CONFIG_HOME/argvus/config/launcher.json` içinde saklanır ve oturum yeniden başlatılmadan veya ikinci bir başlatıcı açılmadan hemen uygulanır. Izgara modlarında ok tuşları seçimi geçerli sütun sayısına göre uzamsal olarak taşır, Enter seçimi açar, Esc başlatıcıyı kapatır ve yazmak ızgarayı süzer.
 
-files kaynağı etkinleştirildiğinde dosya araması kullanıcının HOME klasörünü otomatik tarar ve .config, .cache gibi sistem klasörlerini hariç tutar.
+files kaynağı etkinleştirildiğinde dosya araması kullanıcının HOME klasörünü otomatik tarar ve .config, .cache gibi sistem klasörlerini hariç tutar. Tüm görünüm modlarında etkin kaynaklarda aramak için Tümü, yalnızca dosyaları aramak için Dosyalar seçeneğini kullanın. Disk dizini gerektiğinde güncellenir ve HOME veya yapılandırılan klasörleri kapsar.
 
 Control Center'da seçilen arama kaynakları üç modun tamamında geçerlidir: uygulamalar, pencereler, ayarlar, eylemler, projeler, SSH, dosyalar ve yardım. Bir kaynağı devre dışı bırakmak onu tüm modlardan kaldırır.
 

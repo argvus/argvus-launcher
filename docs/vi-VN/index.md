@@ -406,7 +406,7 @@ Chọn cách trình bày trình khởi chạy trong Trung tâm điều khiển >
 
 Cả ba chế độ dùng chung một công cụ tìm kiếm Rust, kết quả, thứ hạng và hành động. Chế độ được lưu trong `$XDG_CONFIG_HOME/argvus/config/launcher.json` và áp dụng ngay, không cần khởi động lại phiên hay chạy trình khởi chạy thứ hai. Ở chế độ lưới, các phím mũi tên di chuyển lựa chọn theo không gian dựa trên số cột hiện tại, Enter mở lựa chọn, Esc đóng trình khởi chạy và gõ sẽ lọc lưới.
 
-Khi nguồn files được bật, tính năng tìm tệp tự động quét thư mục HOME của người dùng và loại trừ các thư mục hệ thống như .config và .cache.
+Khi nguồn files được bật, tính năng tìm tệp tự động quét thư mục HOME của người dùng và loại trừ các thư mục hệ thống như .config và .cache. Trong mọi chế độ hiển thị, chọn Tất cả để tìm trong các nguồn đã bật hoặc chọn Tệp để chỉ tìm tệp. Chỉ mục trên đĩa được cập nhật khi cần và bao gồm HOME hoặc các thư mục đã cấu hình.
 
 Các nguồn tìm kiếm được chọn trong Trung tâm Điều khiển được áp dụng cho cả ba chế độ: ứng dụng, cửa sổ, cài đặt, hành động, dự án, SSH, tệp và trợ giúp. Tắt một nguồn sẽ loại bỏ nó khỏi mọi chế độ.
 

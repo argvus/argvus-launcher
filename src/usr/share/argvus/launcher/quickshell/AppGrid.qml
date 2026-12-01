@@ -30,6 +30,7 @@ Item {
         anchors.fill: parent
         clip: true
         model: grid.entries
+        reuseItems: true
         cellWidth: 168
         cellHeight: 148
         currentIndex: 0
@@ -66,7 +67,8 @@ Item {
                         Image {
                             id: cellIcon
                             anchors.centerIn: parent
-                            source: grid.launcher.iconSource(cell.modelData.icon)
+                            source: grid.launcher.preferences.show_icons === false ? "" : grid.launcher.iconSource(cell.modelData.icon)
+                            asynchronous: true
                             sourceSize.width: 48
                             sourceSize.height: 48
                             visible: grid.launcher.preferences.show_icons !== false && source.toString() !== "" && status !== Image.Error

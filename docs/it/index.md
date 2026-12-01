@@ -385,7 +385,7 @@ Scegli la presentazione del lanciatore in Centro di controllo > Preferenze > Lan
 
 Tutte e tre le modalità condividono lo stesso motore di ricerca Rust, risultati, ordinamento e azioni. La modalità è salvata in `$XDG_CONFIG_HOME/argvus/config/launcher.json` e viene applicata subito, senza riavviare la sessione né avviare un secondo lanciatore. Nelle modalità a griglia le frecce spostano la selezione nello spazio secondo le colonne correnti, Invio apre la selezione, Esc chiude il lanciatore e la digitazione filtra la griglia.
 
-Con la fonte File attivata, la ricerca di file analizza automaticamente la cartella HOME dell'utente ed esclude cartelle di sistema come .config e .cache.
+Con la fonte File attivata, la ricerca di file analizza automaticamente la cartella HOME dell'utente ed esclude cartelle di sistema come .config e .cache. In ogni modalità, scegli Tutto per cercare nelle fonti abilitate o File per cercare solo file. L’indice su disco viene aggiornato su richiesta e copre HOME o le cartelle configurate.
 
 Le fonti di ricerca selezionate nel Control Center valgono per tutti e tre i modi: applicazioni, finestre, impostazioni, azioni, progetti, SSH, file e aiuto. Disattivare una fonte la rimuove ovunque.
 

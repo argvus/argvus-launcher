@@ -53,13 +53,6 @@ ShellRoot {
         const mode = preferences && preferences.display_mode ? preferences.display_mode : "classic";
         return ["classic", "windowed_grid", "fullscreen_grid"].includes(mode) ? mode : "classic";
     }
-    onDisplayModeChanged: {
-        if (!opened)
-            return;
-        if (displayMode === "classic" && search.text !== queryText)
-            search.text = queryText;
-        focusSearch();
-    }
     SystemPalette {
         id: palette
     }
@@ -125,12 +118,17 @@ ShellRoot {
         updateQuery();
     }
     function focusSearch() {
-        if (displayMode === "classic")
-            search.forceActiveFocus();
-        else if (displayMode === "windowed_grid")
-            windowedGrid.forceFocus();
-        else
-            fullscreenGrid.forceFocus();
+        if (presentation.item)
+            presentation.item.forceFocus();
+    }
+    function selectCategory(next) {
+        if (category !== next) {
+            category = next;
+            resetSelection = true;
+            send({op: "select_category", category: next});
+            query();
+        }
+        focusSearch();
     }
     function navigateGrid(columns, dx, dy) {
         const next = GridNav.navigate(selectedIndex, results.length, columns, dx, dy);
@@ -140,26 +138,40 @@ ShellRoot {
         }
     }
     function close() {
+        if (!opened)
+            return;
         opened = false;
+        debounce.stop();
+        sequence += 1;
         submenu = false;
         queryText = "";
-        search.text = "";
+        results = [];
+        resetSelection = true;
+        selectedIndex = 0;
+        lastClients = "";
+        if (ready && supportsSuspend)
+            send({op: "suspend"});
+        else
+            engine.running = false;
     }
     function show() {
+        if (opened)
+            return;
         opened = true;
         status = "";
-        send({
-            op: "refresh"
-        });
-        synchronizeClients();
-        query();
+        if (ready) {
+            send({op: "refresh"});
+            synchronizeClients();
+            query();
+        } else {
+            engine.running = true;
+        }
         focusSearch();
     }
     function back() {
         if (submenu) {
             submenu = false;
             queryText = "";
-            search.text = "";
             send({
                 op: "back"
             });
@@ -174,9 +186,11 @@ ShellRoot {
                 id: results[index].id
             });
     }
-    function synchronizeClients() {
-        if (!ready)
-            return;
+    property bool supportsSuspend: false
+    property string lastClients: ""
+    readonly property var clientSnapshot: {
+        if (!opened || !ready)
+            return [];
         let entries = [];
         for (const app of DesktopEntries.applications.values) {
             entries.push({
@@ -214,10 +228,19 @@ ShellRoot {
                 }
             });
         }
-        send({
-            op: "clients",
-            entries: entries
-        });
+        return entries;
+    }
+    onClientSnapshotChanged: if (opened && ready)
+        clientUpdates.restart()
+
+    function synchronizeClients() {
+        if (!opened || !ready)
+            return;
+        const message = JSON.stringify({op: "clients", entries: clientSnapshot}) + "\n";
+        if (message !== lastClients) {
+            lastClients = message;
+            engine.write(message);
+        }
     }
     function loadCatalog(name, contents) {
         if (!contents.trim())
@@ -235,22 +258,24 @@ ShellRoot {
         if (message.event === "ready") {
             if (!ready && status === tr("engine_error"))
                 status = "";
+            const initializing = !ready;
+            supportsSuspend = message.suspend === true;
             ready = true;
             root.locale = message.locale || "en-US";
             root.rightToLeft = message.rtl === true;
             I18n.locale = root.locale;
             preferences = message.settings;
             const saved = preferences.selected_category || "";
-            root.category = preferences.sources.includes(saved) ? saved : "";
-            categories.currentIndex = Math.max(0, categories.model.indexOf(root.category));
-            if (saved !== root.category)
-                root.send({
-                    op: "select_category",
-                    category: ""
-                });
-            synchronizeClients();
-            query();
-        } else if (message.event === "results" && message.sequence === sequence) {
+            const next = preferences.sources.includes(saved) ? saved : "";
+            const changed = root.category !== next;
+            root.category = next;
+            if (opened && initializing)
+                synchronizeClients();
+            if (opened && (initializing || changed))
+                query();
+            if (!opened && supportsSuspend)
+                send({op: "suspend"});
+        } else if (opened && message.event === "results" && message.sequence === sequence) {
             const selectedId = results[selectedIndex] ? results[selectedIndex].id : "";
             // Keep categories contiguous, preserving relevance within each group.
             const groups = {}, order = [];
@@ -269,19 +294,17 @@ ShellRoot {
             resetSelection = false;
             const index = previous >= 0 ? previous : 0;
             selectedIndex = index;
-            view.currentIndex = index;
             selectionEpoch += 1;
-        } else if (message.event === "submenu") {
+        } else if (opened && message.event === "submenu") {
             submenu = true;
             queryText = "";
-            search.text = "";
             query();
         } else if (message.event === "close")
             close();
-        else if (message.event === "error") {
+        else if (opened && message.event === "error") {
             status = message.message;
             synchronizeClients();
-        } else if (message.event === "activate") {
+        } else if (opened && message.event === "activate") {
             const action = message.action;
             if (action.kind === "application") {
                 const app = DesktopEntries.byId(action.value);
@@ -444,7 +467,7 @@ ShellRoot {
         id: engine
         command: ["argvus", "launcher-engine", "serve"]
         stdinEnabled: true
-        running: true
+        Component.onCompleted: running = root.opened
         stdout: SplitParser {
             onRead: data => {
                 try {
@@ -454,27 +477,25 @@ ShellRoot {
                 }
             }
         }
-        onExited: {
+        onExited: function(code) {
             root.ready = false;
-            root.status = root.tr("engine_error");
-            engineRestart.restart();
-        }
-    }
-    Connections {
-        target: DesktopEntries.applications
-        function onValuesChanged(): void {
-            root.synchronizeClients();
+            root.lastClients = "";
+            if (root.opened) {
+                if (code !== 0)
+                    root.status = root.tr("engine_error");
+                engineRestart.restart();
+            }
         }
     }
     Timer {
         id: engineRestart
-        interval: 1000
-        onTriggered: engine.running = true
+        interval: 250
+        onTriggered: if (root.opened)
+            engine.running = true
     }
     Timer {
-        interval: 1000
-        running: root.opened && root.ready
-        repeat: true
+        id: clientUpdates
+        interval: 50
         onTriggered: root.synchronizeClients()
     }
     Timer {
@@ -510,444 +531,371 @@ ShellRoot {
             anchors.fill: parent
             onClicked: root.close()
         }
-        Rectangle {
-            id: panel
-            visible: root.displayMode === "classic"
-            LayoutMirroring.enabled: root.rightToLeft
-            LayoutMirroring.childrenInherit: true
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: Math.max(24, (overlay.height - height) * 0.35)
-            width: Math.min(720, overlay.width - 32)
-            height: Math.min(560, overlay.height - 48)
-            Keys.onEscapePressed: root.back()
-            radius: root.windowRadius
-            color: root.background
-            border.color: root.borderWidth > 0 ? root.accent : "transparent"
-            border.width: root.borderWidth
-            opacity: root.opened ? 1 : 0
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: root.preferences.reduced_motion ? 0 : 100
-                }
-            }
-            MouseArea {
-                anchors.fill: parent
-            }
-            ColumnLayout {
-                anchors.fill: parent
-                anchors.margins: 16
-                spacing: 8
-                RowLayout {
-                    Layout.fillWidth: true
-                    Layout.bottomMargin: 4
-                    RowLayout {
-                        Layout.fillWidth: true
-                        layoutDirection: Qt.LeftToRight
-                        LayoutMirroring.enabled: false
-                        spacing: 14
-
-                        Label {
-                            text: "ARGVUS"
-                            color: 0.299 * root.accent.r + 0.587 * root.accent.g + 0.114 * root.accent.b >= 128 / 255 ? "black" : "white"
-                            font.family: "monospace"
-                            font.bold: true
-                            font.pixelSize: 21
-                            leftPadding: 10
-                            rightPadding: 10
-                            topPadding: 2
-                            bottomPadding: 2
-                            background: Rectangle {
-                                color: root.accent
-                            }
-                        }
-                        Label {
-                            Layout.fillWidth: true
-                            Layout.minimumWidth: 0
-                            text: "Launcher"
-                            color: root.foreground
-                            font.family: "monospace"
-                            font.bold: true
-                            font.pixelSize: 24
-                            elide: Text.ElideRight
+        Loader {
+            id: presentation
+            anchors.fill: parent
+            active: root.opened
+            sourceComponent: root.displayMode === "classic" ? classicMode : gridMode
+            onLoaded: root.focusSearch()
+        }
+        Component {
+            id: classicMode
+            Item {
+                function forceFocus() { panel.forceFocus(); }
+                Rectangle {
+                    id: panel
+                    function forceFocus() { search.forceActiveFocus(); }
+                    LayoutMirroring.enabled: root.rightToLeft
+                    LayoutMirroring.childrenInherit: true
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: Math.max(24, (overlay.height - height) * 0.35)
+                    width: Math.min(720, overlay.width - 32)
+                    height: Math.min(560, overlay.height - 48)
+                    Keys.onEscapePressed: root.back()
+                    radius: root.windowRadius
+                    color: root.background
+                    border.color: root.borderWidth > 0 ? root.accent : "transparent"
+                    border.width: root.borderWidth
+                    opacity: root.opened ? 1 : 0
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: root.preferences.reduced_motion ? 0 : 100
                         }
                     }
-                    Button {
-                        id: configureButton
-                        text: "󰒓"
-                        Layout.preferredWidth: 28
-                        Layout.preferredHeight: 28
-                        palette.buttonText: root.foreground
-                        background: Rectangle {
-                            color: configureButton.hovered ? root.selected : "transparent"
-                            radius: root.windowRadius
-                            border.color: configureButton.activeFocus ? root.accent : "transparent"
-                        }
-                        font.family: "Symbols Nerd Font Mono"
-                        font.pixelSize: 18
-                        Accessible.name: root.tr("configure")
-                        ToolTip.visible: hovered
-                        ToolTip.text: root.tr("configure")
-                        onClicked: root.send({
-                            op: "configure"
-                        })
+                    MouseArea {
+                        anchors.fill: parent
                     }
-                }
-                GridLayout {
-                    Layout.fillWidth: true
-                    columns: panel.width < 640 ? 1 : 2
-                    columnSpacing: 8
-                    rowSpacing: 8
-                    TextField {
-                        id: search
-                        Layout.fillWidth: true
-                        font.family: root.textFont
-                        font.pixelSize: 14
-                        Layout.preferredHeight: root.controlHeight
-                        leftPadding: 12
-                        rightPadding: 12
-                        color: root.foreground
-                        placeholderTextColor: root.muted
-                        placeholderText: root.submenu ? root.tr("choose_device") : root.tr("placeholder")
-                        background: Rectangle {
-                            color: root.selected
-                            radius: root.windowRadius > 0 ? Math.min(4, root.windowRadius) : 0
-                            border.width: root.borderWidth
-                            border.color: root.accent
-                        }
-                        onTextChanged: {
-                            root.setQueryText(text);
-                        }
-                        Keys.onPressed: event => {
-                            if (event.key === Qt.Key_Down) {
-                                view.currentIndex = Math.min(root.results.length - 1, view.currentIndex + 1);
-                                event.accepted = true;
-                            } else if (event.key === Qt.Key_Up) {
-                                view.currentIndex = Math.max(0, view.currentIndex - 1);
-                                event.accepted = true;
-                            } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                                root.choose(view.currentIndex);
-                                event.accepted = true;
-                            } else if (event.key === Qt.Key_Escape) {
-                                root.back();
-                                event.accepted = true;
-                            } else if (event.key === Qt.Key_F && (event.modifiers & Qt.ControlModifier)) {
-                                if (root.results[view.currentIndex])
-                                    root.send({
-                                        op: "favorite",
-                                        id: root.results[view.currentIndex].id
-                                    });
-                                event.accepted = true;
-                            }
-                        }
-                    }
-                    ComboBox {
-                        id: categories
-                        font.family: root.textFont
-                        font.pixelSize: 14
-                        Layout.preferredWidth: panel.width < 640 ? -1 : 184
-                        Layout.fillWidth: panel.width < 640
-                        visible: !root.submenu
-                        model: [""].concat(root.preferences.sources)
-                        textRole: ""
-                        implicitHeight: root.controlHeight
-                        Layout.minimumHeight: implicitHeight
-                        leftPadding: 12
-                        rightPadding: 24
-                        topPadding: 4
-                        bottomPadding: 4
-                        background: Rectangle {
-                            color: root.selected
-                            radius: root.windowRadius > 0 ? Math.min(4, root.windowRadius) : 0
-                            border.width: root.borderWidth
-                            border.color: categories.activeFocus ? root.accent : root.muted
-                        }
-                        contentItem: Text {
-                            font.family: root.textFont
-                            font.pixelSize: 14
-                            text: categories.displayText
-                            color: root.foreground
-                            verticalAlignment: Text.AlignVCenter
-                            elide: Text.ElideRight
-                        }
-                        indicator: Text {
-                            text: "▾"
-                            color: root.foreground
-                            x: categories.width - width - 8
-                            y: (categories.height - height) / 2
-                        }
-                        popup: Popup {
-                            y: categories.height + 4
-                            width: categories.width
-                            padding: 4
-                            background: Rectangle {
-                                color: root.background
-                                radius: root.windowRadius > 0 ? Math.min(4, root.windowRadius) : 0
-                                border.width: root.borderWidth
-                                border.color: root.accent
-                            }
-                            contentItem: ListView {
-                                implicitHeight: Math.min(contentHeight, 320)
-                                clip: true
-                                model: categories.popup.visible ? categories.delegateModel : null
-                                currentIndex: categories.highlightedIndex
-                                ScrollBar.vertical: ScrollBar {}
-                            }
-                        }
-                        palette.window: root.background
-                        palette.base: root.background
-                        palette.button: root.selected
-                        palette.buttonText: root.foreground
-                        palette.text: root.foreground
-                        palette.highlight: root.accent
-                        palette.highlightedText: root.foreground
-                        palette.mid: root.accent
-                        palette.dark: root.background
-                        palette.light: root.selected
-                        displayText: root.category === "" ? root.tr("all") : root.tr("source_" + root.category)
-                        delegate: ItemDelegate {
-                            id: categoryDelegate
-                            required property var modelData
-                            background: Rectangle {
-                                color: categoryDelegate.hovered || categoryDelegate.highlighted ? root.selected : root.background
-                                radius: root.windowRadius > 0 ? Math.min(4, root.windowRadius) : 0
-                            }
-                            palette.text: root.foreground
-                            palette.highlightedText: root.foreground
-                            width: categories.popup.availableWidth
-                            implicitHeight: Math.max(28, implicitContentHeight + topPadding + bottomPadding)
-                            leftPadding: 12
-                            rightPadding: 8
-                            topPadding: 4
-                            bottomPadding: 4
-                            text: modelData === "" ? root.tr("all") : root.tr("source_" + modelData)
-                        }
-                        onActivated: {
-                            root.category = model[currentIndex];
-                            root.send({
-                                op: "select_category",
-                                category: root.category
-                            });
-                            root.query();
-                            search.forceActiveFocus();
-                        }
-                    }
-                }
-                ListView {
-                    id: view
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    clip: true
-                    model: root.results
-                    spacing: 0
-                    currentIndex: 0
-                    boundsBehavior: Flickable.StopAtBounds
-                    ScrollBar.vertical: ScrollBar {}
-                    onCurrentIndexChanged: root.selectedIndex = currentIndex
-                    delegate: Item {
-                        id: resultRow
-                        readonly property int groupHeight: index <= 0 || !root.results[index - 1] || root.results[index - 1].category !== resultRow.modelData.category ? 30 : 0
-                        required property var modelData
-                        required property int index
-                        width: view.width
-                        height: root.rowHeight + groupHeight
-                        Label {
-                            font.family: root.textFont
-                            height: parent.groupHeight
-                            visible: height > 0
-                            text: resultRow.modelData.category === "windows" && search.text.trim() === "" && root.preferences.show_open_now === true && root.category !== "windows" ? root.tr("open_now") : root.tr("source_" + resultRow.modelData.category)
-                            color: root.muted
-                            font.pixelSize: 12
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        Rectangle {
-                            anchors.fill: parent
-                            anchors.topMargin: parent.groupHeight
-                            radius: root.windowRadius > 0 ? Math.min(4, root.windowRadius) : 0
-                            color: view.currentIndex === resultRow.index ? root.selected : "transparent"
-                            border.width: 0
-                            border.color: root.accent
-                            RowLayout {
-                                anchors.fill: parent
-                                anchors.margins: 7
-                                spacing: 10
-                                Label {
-                                    font.family: root.textFont
-                                    text: view.currentIndex === resultRow.index ? ">" : " "
-                                    color: root.accent
-                                    Layout.preferredWidth: 12
-                                }
-                                Image {
-                                    id: resultIcon
-                                    source: root.iconSource(resultRow.modelData.icon)
-                                    visible: root.preferences.show_icons !== false && source.toString() !== "" && status !== Image.Error
-                                    sourceSize.width: 24
-                                    sourceSize.height: 24
-                                    Layout.preferredWidth: 24
-                                    Layout.preferredHeight: 24
-                                }
-                                Label {
-                                    visible: root.preferences.show_icons !== false && !resultIcon.visible
-                                    text: root.glyph(resultRow.modelData.category)
-                                    font.family: "Symbols Nerd Font Mono"
-                                    font.pixelSize: 24
-                                    color: root.accent
-                                    Layout.preferredWidth: 24
-                                }
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    spacing: 2
-                                    Label {
-                                        font.family: root.textFont
-                                        Layout.fillWidth: true
-                                        text: resultRow.modelData.title
-                                        color: root.foreground
-                                        font.pixelSize: 14
-                                        elide: Text.ElideRight
-                                    }
-                                    Label {
-                                        font.family: root.textFont
-                                        Layout.fillWidth: true
-                                        text: resultRow.modelData.description
-                                        color: root.muted
-                                        font.pixelSize: 12
-                                        elide: Text.ElideMiddle
-                                    }
-                                }
-                                ToolButton {
-                                    id: pinButton
-                                    visible: root.canPinToDock(resultRow.modelData)
-                                    enabled: !dockPin.running
-                                    Layout.preferredWidth: 32
-                                    Layout.preferredHeight: 32
-                                    palette.buttonText: root.foreground
-                                    text: "󰐃"
-                                    Accessible.name: root.dockSnapshot.labels?.pin || ""
-                                    ToolTip.visible: hovered
-                                    ToolTip.text: pinButton.Accessible.name + " (Ctrl+D)"
-                                    onClicked: root.pinToDock(resultRow.modelData)
-                                }
-                                ToolButton {
-                                    id: favoriteToggle
-                                    Layout.preferredWidth: 32
-                                    Layout.preferredHeight: 32
-                                    palette.buttonText: root.foreground
-                                    background: Rectangle {
-                                        color: favoriteToggle.hovered || favoriteToggle.activeFocus ? root.selected : "transparent"
-                                        radius: Math.min(4, root.windowRadius)
-                                    }
-                                    text: root.preferences.favorites.includes(resultRow.modelData.id) ? "★" : "☆"
-                                    Accessible.name: root.tr("favorite")
-                                    onClicked: root.send({
-                                        op: "favorite",
-                                        id: resultRow.modelData.id
-                                    })
-                                }
-                            }
-                            MouseArea {
-                                anchors.fill: parent
-                                anchors.rightMargin: root.canPinToDock(resultRow.modelData) ? 90 : 50
-                                hoverEnabled: true
-                                onEntered: view.currentIndex = resultRow.index
-                                onClicked: root.choose(resultRow.index)
-                            }
-                        }
-                    }
-                    Label {
-                        font.family: root.textFont
-                        anchors.centerIn: parent
-                        visible: root.results.length === 0
-                        text: root.ready ? root.tr("empty") : root.tr("loading")
-                        color: root.muted
-                    }
-                }
-                Label {
-                    font.family: root.textFont
-                    visible: root.home && favoriteRepeater.count > 0
-                    text: root.tr("favorites")
-                    color: root.muted
-                }
-                Flickable {
-                    id: favoritesStrip
-                    visible: root.home && favoriteRepeater.count > 0
-                    Layout.fillWidth: true
-                    clip: true
-                    Layout.preferredHeight: root.controlHeight
-                    contentWidth: favoritesRow.width
-                    contentHeight: height
-                    boundsBehavior: Flickable.StopAtBounds
-                    ScrollBar.horizontal: ScrollBar {}
-                    Row {
-                        id: favoritesRow
+                    ColumnLayout {
+                        anchors.fill: parent
+                        anchors.margins: 16
                         spacing: 8
-                        Repeater {
-                            id: favoriteRepeater
-                            model: root.home ? root.results.filter(entry => root.preferences.favorites.includes(entry.id)).slice(0, 8) : []
-                            delegate: Button {
-                                id: favoriteButton
-                                required property var modelData
-                                width: 200
-                                font.family: root.textFont
-                                font.pixelSize: 14
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Layout.bottomMargin: 4
+                            RowLayout {
+                                Layout.fillWidth: true
+                                layoutDirection: Qt.LeftToRight
+                                LayoutMirroring.enabled: false
+                                spacing: 14
+
+                                Label {
+                                    text: "ARGVUS"
+                                    color: 0.299 * root.accent.r + 0.587 * root.accent.g + 0.114 * root.accent.b >= 128 / 255 ? "black" : "white"
+                                    font.family: "monospace"
+                                    font.bold: true
+                                    font.pixelSize: 21
+                                    leftPadding: 10
+                                    rightPadding: 10
+                                    topPadding: 2
+                                    bottomPadding: 2
+                                    background: Rectangle {
+                                        color: root.accent
+                                    }
+                                }
+                                Label {
+                                    Layout.fillWidth: true
+                                    Layout.minimumWidth: 0
+                                    text: "Launcher"
+                                    color: root.foreground
+                                    font.family: "monospace"
+                                    font.bold: true
+                                    font.pixelSize: 24
+                                    elide: Text.ElideRight
+                                }
+                            }
+                            Button {
+                                id: configureButton
+                                text: "󰒓"
+                                Layout.preferredWidth: 28
+                                Layout.preferredHeight: 28
                                 palette.buttonText: root.foreground
                                 background: Rectangle {
-                                    color: favoriteButton.hovered || favoriteButton.activeFocus ? root.selected : root.background
-                                    radius: Math.min(4, root.windowRadius)
-                                    border.width: root.borderWidth
-                                    border.color: favoriteButton.activeFocus ? root.accent : root.muted
+                                    color: configureButton.hovered ? root.selected : "transparent"
+                                    radius: root.windowRadius
+                                    border.color: configureButton.activeFocus ? root.accent : "transparent"
                                 }
-                                onActiveFocusChanged: if (activeFocus)
-                                    favoritesStrip.contentX = Math.max(0, Math.min(x, favoritesStrip.contentWidth - favoritesStrip.width))
-                                height: root.controlHeight
-                                text: modelData.title
-                                icon.source: root.preferences.show_icons === false ? "" : root.iconSource(modelData.icon)
-                                display: AbstractButton.TextBesideIcon
+                                font.family: "Symbols Nerd Font Mono"
+                                font.pixelSize: 18
+                                Accessible.name: root.tr("configure")
+                                ToolTip.visible: hovered
+                                ToolTip.text: root.tr("configure")
                                 onClicked: root.send({
-                                    op: "activate",
-                                    id: modelData.id
+                                    op: "configure"
                                 })
                             }
                         }
+                        GridLayout {
+                            Layout.fillWidth: true
+                            columns: panel.width < 640 ? 1 : 2
+                            columnSpacing: 8
+                            rowSpacing: 8
+                            TextField {
+                                id: search
+                                Layout.fillWidth: true
+                                font.family: root.textFont
+                                font.pixelSize: 14
+                                Layout.preferredHeight: root.controlHeight
+                                leftPadding: 12
+                                rightPadding: 12
+                                color: root.foreground
+                                placeholderTextColor: root.muted
+                                placeholderText: root.submenu ? root.tr("choose_device") : root.tr("placeholder")
+                                background: Rectangle {
+                                    color: root.selected
+                                    radius: root.windowRadius > 0 ? Math.min(4, root.windowRadius) : 0
+                                    border.width: root.borderWidth
+                                    border.color: root.accent
+                                }
+                                text: root.queryText
+                                onTextEdited: {
+                                    root.setQueryText(text);
+                                }
+                                Keys.onPressed: event => {
+                                    if (event.key === Qt.Key_Down) {
+                                        view.currentIndex = Math.min(root.results.length - 1, view.currentIndex + 1);
+                                        event.accepted = true;
+                                    } else if (event.key === Qt.Key_Up) {
+                                        view.currentIndex = Math.max(0, view.currentIndex - 1);
+                                        event.accepted = true;
+                                    } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                                        root.choose(view.currentIndex);
+                                        event.accepted = true;
+                                    } else if (event.key === Qt.Key_Escape) {
+                                        root.back();
+                                        event.accepted = true;
+                                    } else if (event.key === Qt.Key_F && (event.modifiers & Qt.ControlModifier)) {
+                                        if (root.results[view.currentIndex])
+                                            root.send({
+                                                op: "favorite",
+                                                id: root.results[view.currentIndex].id
+                                            });
+                                        event.accepted = true;
+                                    }
+                                }
+                            }
+                            CategoryPicker {
+                                launcher: root
+                                Layout.preferredWidth: panel.width < 640 ? -1 : 184
+                                Layout.fillWidth: panel.width < 640
+                                visible: !root.submenu
+                            }
+                        }
+                        ListView {
+                            id: view
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            clip: true
+                            model: root.results
+                            spacing: 0
+                            currentIndex: root.selectedIndex
+                            reuseItems: true
+                            Connections {
+                                target: root
+                                function onSelectionEpochChanged() {
+                                    view.currentIndex = root.selectedIndex;
+                                }
+                            }
+                            boundsBehavior: Flickable.StopAtBounds
+                            ScrollBar.vertical: ScrollBar {}
+                            onCurrentIndexChanged: root.selectedIndex = currentIndex
+                            delegate: Item {
+                                id: resultRow
+                                readonly property int groupHeight: index <= 0 || !root.results[index - 1] || root.results[index - 1].category !== resultRow.modelData.category ? 30 : 0
+                                required property var modelData
+                                required property int index
+                                width: view.width
+                                height: root.rowHeight + groupHeight
+                                Label {
+                                    font.family: root.textFont
+                                    height: parent.groupHeight
+                                    visible: height > 0
+                                    text: resultRow.modelData.category === "windows" && search.text.trim() === "" && root.preferences.show_open_now === true && root.category !== "windows" ? root.tr("open_now") : root.tr("source_" + resultRow.modelData.category)
+                                    color: root.muted
+                                    font.pixelSize: 12
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.topMargin: parent.groupHeight
+                                    radius: root.windowRadius > 0 ? Math.min(4, root.windowRadius) : 0
+                                    color: view.currentIndex === resultRow.index ? root.selected : "transparent"
+                                    border.width: 0
+                                    border.color: root.accent
+                                    RowLayout {
+                                        anchors.fill: parent
+                                        anchors.margins: 7
+                                        spacing: 10
+                                        Label {
+                                            font.family: root.textFont
+                                            text: view.currentIndex === resultRow.index ? ">" : " "
+                                            color: root.accent
+                                            Layout.preferredWidth: 12
+                                        }
+                                        Image {
+                                            id: resultIcon
+                                            source: root.iconSource(resultRow.modelData.icon)
+                                            visible: root.preferences.show_icons !== false && source.toString() !== "" && status !== Image.Error
+                                            sourceSize.width: 24
+                                            sourceSize.height: 24
+                                            Layout.preferredWidth: 24
+                                            Layout.preferredHeight: 24
+                                        }
+                                        Label {
+                                            visible: root.preferences.show_icons !== false && !resultIcon.visible
+                                            text: root.glyph(resultRow.modelData.category)
+                                            font.family: "Symbols Nerd Font Mono"
+                                            font.pixelSize: 24
+                                            color: root.accent
+                                            Layout.preferredWidth: 24
+                                        }
+                                        ColumnLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 2
+                                            Label {
+                                                font.family: root.textFont
+                                                Layout.fillWidth: true
+                                                text: resultRow.modelData.title
+                                                color: root.foreground
+                                                font.pixelSize: 14
+                                                elide: Text.ElideRight
+                                            }
+                                            Label {
+                                                font.family: root.textFont
+                                                Layout.fillWidth: true
+                                                text: resultRow.modelData.description
+                                                color: root.muted
+                                                font.pixelSize: 12
+                                                elide: Text.ElideMiddle
+                                            }
+                                        }
+                                        ToolButton {
+                                            id: pinButton
+                                            visible: root.canPinToDock(resultRow.modelData)
+                                            enabled: !dockPin.running
+                                            Layout.preferredWidth: 32
+                                            Layout.preferredHeight: 32
+                                            palette.buttonText: root.foreground
+                                            text: "󰐃"
+                                            Accessible.name: root.dockSnapshot.labels?.pin || ""
+                                            ToolTip.visible: hovered
+                                            ToolTip.text: pinButton.Accessible.name + " (Ctrl+D)"
+                                            onClicked: root.pinToDock(resultRow.modelData)
+                                        }
+                                        ToolButton {
+                                            id: favoriteToggle
+                                            Layout.preferredWidth: 32
+                                            Layout.preferredHeight: 32
+                                            palette.buttonText: root.foreground
+                                            background: Rectangle {
+                                                color: favoriteToggle.hovered || favoriteToggle.activeFocus ? root.selected : "transparent"
+                                                radius: Math.min(4, root.windowRadius)
+                                            }
+                                            text: root.preferences.favorites.includes(resultRow.modelData.id) ? "★" : "☆"
+                                            Accessible.name: root.tr("favorite")
+                                            onClicked: root.send({
+                                                op: "favorite",
+                                                id: resultRow.modelData.id
+                                            })
+                                        }
+                                    }
+                                    MouseArea {
+                                        anchors.fill: parent
+                                        anchors.rightMargin: root.canPinToDock(resultRow.modelData) ? 90 : 50
+                                        hoverEnabled: true
+                                        onEntered: view.currentIndex = resultRow.index
+                                        onClicked: root.choose(resultRow.index)
+                                    }
+                                }
+                            }
+                            Label {
+                                font.family: root.textFont
+                                anchors.centerIn: parent
+                                visible: root.results.length === 0
+                                text: root.ready ? root.tr("empty") : root.tr("loading")
+                                color: root.muted
+                            }
+                        }
+                        Label {
+                            font.family: root.textFont
+                            visible: root.home && favoriteRepeater.count > 0
+                            text: root.tr("favorites")
+                            color: root.muted
+                        }
+                        Flickable {
+                            id: favoritesStrip
+                            visible: root.home && favoriteRepeater.count > 0
+                            Layout.fillWidth: true
+                            clip: true
+                            Layout.preferredHeight: root.controlHeight
+                            contentWidth: favoritesRow.width
+                            contentHeight: height
+                            boundsBehavior: Flickable.StopAtBounds
+                            ScrollBar.horizontal: ScrollBar {}
+                            Row {
+                                id: favoritesRow
+                                spacing: 8
+                                Repeater {
+                                    id: favoriteRepeater
+                                    model: root.home ? root.results.filter(entry => root.preferences.favorites.includes(entry.id)).slice(0, 8) : []
+                                    delegate: Button {
+                                        id: favoriteButton
+                                        required property var modelData
+                                        width: 200
+                                        font.family: root.textFont
+                                        font.pixelSize: 14
+                                        palette.buttonText: root.foreground
+                                        background: Rectangle {
+                                            color: favoriteButton.hovered || favoriteButton.activeFocus ? root.selected : root.background
+                                            radius: Math.min(4, root.windowRadius)
+                                            border.width: root.borderWidth
+                                            border.color: favoriteButton.activeFocus ? root.accent : root.muted
+                                        }
+                                        onActiveFocusChanged: if (activeFocus)
+                                            favoritesStrip.contentX = Math.max(0, Math.min(x, favoritesStrip.contentWidth - favoritesStrip.width))
+                                        height: root.controlHeight
+                                        text: modelData.title
+                                        icon.source: root.preferences.show_icons === false ? "" : root.iconSource(modelData.icon)
+                                        display: AbstractButton.TextBesideIcon
+                                        onClicked: root.send({
+                                            op: "activate",
+                                            id: modelData.id
+                                        })
+                                    }
+                                }
+                            }
+                        }
+                        Label {
+                            font.family: root.textFont
+                            Layout.fillWidth: true
+                            visible: root.status !== ""
+                            text: root.status
+                            color: root.foreground
+                            wrapMode: Text.Wrap
+                        }
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 1
+                            color: root.muted
+                            opacity: 0.35
+                        }
+                        Label {
+                            Layout.fillWidth: true
+                            wrapMode: Text.Wrap
+                            font.family: root.textFont
+                            text: root.tr("hints")
+                            color: root.muted
+                            font.pixelSize: 12
+                        }
                     }
-                }
-                Label {
-                    font.family: root.textFont
-                    Layout.fillWidth: true
-                    visible: root.status !== ""
-                    text: root.status
-                    color: root.foreground
-                    wrapMode: Text.Wrap
-                }
-                Rectangle {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 1
-                    color: root.muted
-                    opacity: 0.35
-                }
-                Label {
-                    Layout.fillWidth: true
-                    wrapMode: Text.Wrap
-                    font.family: root.textFont
-                    text: root.tr("hints")
-                    color: root.muted
-                    font.pixelSize: 12
                 }
             }
         }
-
-        GridMode {
-            id: windowedGrid
-            anchors.fill: parent
-            visible: root.opened && root.displayMode === "windowed_grid"
-            launcher: root
-            fullscreen: false
-        }
-
-        GridMode {
-            id: fullscreenGrid
-            anchors.fill: parent
-            visible: root.opened && root.displayMode === "fullscreen_grid"
-            launcher: root
-            fullscreen: true
+        Component {
+            id: gridMode
+            GridMode {
+                launcher: root
+                fullscreen: root.displayMode === "fullscreen_grid"
+            }
         }
     }
 }

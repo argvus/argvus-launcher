@@ -20,10 +20,10 @@ build it.
 
 `argvus launcher` opens a central panel for applications, windows, settings,
 actions, projects, SSH, files and shortcut help. Configure sources, priorities,
-favorites and indexing with `argvus control-center launcher`. File search scans
-HOME automatically when the files source is enabled, ignoring system folders
-such as .config and .cache; it stores names and paths only. Recent files use
-the XDG registry.
+favorites and indexing with `argvus control-center launcher`. In every display
+mode, choose All to search enabled sources or Files to search only files. The
+disk index covers eligible names and paths in HOME or the configured folders.
+It refreshes on demand. Recent files come from the XDG registry within that scope.
 Application results can be ordered A–Z or by recent launcher activations in
 Control Center; Recently opened is the default, while typed queries keep text
 relevance as the primary ranking. **Open now** is disabled by default; enable it in Control Center to show current windows for an

@@ -387,7 +387,7 @@ Elige la presentación del lanzador en Centro de Control > Preferencias > Lanzad
 
 Los tres modos comparten el mismo motor de búsqueda Rust, resultados, clasificación y acciones. El modo se guarda en `$XDG_CONFIG_HOME/argvus/config/launcher.json` y se aplica de inmediato, sin reiniciar la sesión ni iniciar un segundo lanzador. En los modos de cuadrícula, las flechas mueven la selección espacialmente por las columnas actuales, Enter abre la selección, Esc cierra el lanzador y escribir filtra la cuadrícula.
 
-Cuando la fuente Archivos está activada, la búsqueda de archivos recorre automáticamente la carpeta HOME del usuario y excluye carpetas del sistema como .config y .cache.
+Cuando la fuente Archivos está activada, la búsqueda de archivos recorre automáticamente la carpeta HOME del usuario y excluye carpetas del sistema como .config y .cache. En todos los modos, selecciona Todo para buscar en las fuentes habilitadas o Archivos para buscar solo archivos. El índice en disco se actualiza bajo demanda y abarca HOME o las carpetas configuradas.
 
 Las fuentes de búsqueda seleccionadas en el Centro de control se respetan en los tres modos: aplicaciones, ventanas, ajustes, acciones, proyectos, SSH, archivos y ayuda. Desactivar una fuente la elimina de todos los modos.
 

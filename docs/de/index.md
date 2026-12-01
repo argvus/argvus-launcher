@@ -385,7 +385,7 @@ Wähle die Darstellung des Starters unter Kontrollzentrum > Einstellungen > Star
 
 Alle drei Modi verwenden dieselbe Rust-Suchmaschine, dieselben Ergebnisse, dieselbe Rangfolge und dieselben Aktionen. Der Modus wird in `$XDG_CONFIG_HOME/argvus/config/launcher.json` gespeichert und sofort angewendet, ohne die Sitzung neu zu starten oder einen zweiten Starter zu öffnen. In den Rastermodi bewegen die Pfeiltasten die Auswahl räumlich über die aktuellen Spalten, Eingabe öffnet die Auswahl, Esc schließt den Starter und Tippen filtert das Raster.
 
-Wenn die Quelle Dateien aktiviert ist, durchsucht die Dateisuche automatisch das HOME-Verzeichnis des Benutzers und schließt Systemordner wie .config und .cache aus.
+Wenn die Quelle Dateien aktiviert ist, durchsucht die Dateisuche automatisch das HOME-Verzeichnis des Benutzers und schließt Systemordner wie .config und .cache aus. Wähle in jedem Anzeigemodus Alle für die Suche in den aktivierten Quellen oder Dateien für die Dateisuche. Der Index auf dem Datenträger wird bei Bedarf aktualisiert und umfasst HOME oder die konfigurierten Ordner.
 
 Die im Control Center ausgewählten Suchquellen gelten für alle drei Modi: Anwendungen, Fenster, Einstellungen, Aktionen, Projekte, SSH, Dateien und Hilfe. Wird eine Quelle deaktiviert, verschwindet sie in allen Modi.
 

@@ -9,19 +9,15 @@ import QtQuick.Layouts
 // enabled in Control Center, in the engine's ranking order.
 Item {
     id: mode
-    property var launcher
+    required property var launcher
     property bool fullscreen: false
 
     function forceFocus() {
-        if (search.text !== mode.launcher.queryText)
-            search.text = mode.launcher.queryText;
         search.forceActiveFocus();
     }
 
-    onVisibleChanged: {
-        if (visible)
-            mode.forceFocus();
-    }
+    onFullscreenChanged: if (visible)
+        mode.forceFocus()
 
     Connections {
         target: mode.launcher
@@ -122,54 +118,63 @@ Item {
             }
         }
 
-        TextField {
-            id: search
+        RowLayout {
             Layout.fillWidth: true
-            Layout.maximumWidth: mode.fullscreen ? 640 : -1
+            Layout.maximumWidth: mode.fullscreen ? 840 : -1
             Layout.alignment: Qt.AlignHCenter
-            font.family: mode.launcher.textFont
-            font.pixelSize: 15
-            Layout.preferredHeight: mode.launcher.controlHeight
-            leftPadding: 14
-            rightPadding: 14
-            color: mode.launcher.foreground
-            placeholderTextColor: mode.launcher.muted
-            placeholderText: mode.launcher.tr("placeholder")
-            background: Rectangle {
-                color: mode.launcher.selected
-                radius: mode.launcher.windowRadius > 0 ? Math.min(6, mode.launcher.windowRadius) : 0
-                border.width: mode.launcher.borderWidth
-                border.color: mode.launcher.accent
-            }
-            onTextChanged: mode.launcher.setQueryText(text)
-            Keys.onPressed: event => {
-                const key = event.key;
-                if (key === Qt.Key_Up) {
-                    mode.launcher.navigateGrid(grid.columns, 0, -1);
-                    event.accepted = true;
-                } else if (key === Qt.Key_Down) {
-                    mode.launcher.navigateGrid(grid.columns, 0, 1);
-                    event.accepted = true;
-                } else if (key === Qt.Key_Left) {
-                    mode.launcher.navigateGrid(grid.columns, -1, 0);
-                    event.accepted = true;
-                } else if (key === Qt.Key_Right) {
-                    mode.launcher.navigateGrid(grid.columns, 1, 0);
-                    event.accepted = true;
-                } else if (key === Qt.Key_Return || key === Qt.Key_Enter) {
-                    mode.launcher.choose(mode.launcher.selectedIndex);
-                    event.accepted = true;
-                } else if (key === Qt.Key_Escape) {
-                    mode.launcher.back();
-                    event.accepted = true;
-                } else if (key === Qt.Key_F && (event.modifiers & Qt.ControlModifier)) {
-                    if (mode.launcher.results[mode.launcher.selectedIndex])
-                        mode.launcher.send({
-                            op: "favorite",
-                            id: mode.launcher.results[mode.launcher.selectedIndex].id
-                        });
-                    event.accepted = true;
+            TextField {
+                id: search
+                Layout.fillWidth: true
+                font.family: mode.launcher.textFont
+                font.pixelSize: 15
+                Layout.preferredHeight: mode.launcher.controlHeight
+                leftPadding: 14
+                rightPadding: 14
+                color: mode.launcher.foreground
+                placeholderTextColor: mode.launcher.muted
+                placeholderText: mode.launcher.tr(mode.launcher.submenu ? "choose_device" : "placeholder")
+                background: Rectangle {
+                    color: mode.launcher.selected
+                    radius: mode.launcher.windowRadius > 0 ? Math.min(6, mode.launcher.windowRadius) : 0
+                    border.width: mode.launcher.borderWidth
+                    border.color: mode.launcher.accent
                 }
+                text: mode.launcher.queryText
+                onTextEdited: mode.launcher.setQueryText(text)
+                Keys.onPressed: event => {
+                    const key = event.key;
+                    if (key === Qt.Key_Up) {
+                        mode.launcher.navigateGrid(grid.columns, 0, -1);
+                        event.accepted = true;
+                    } else if (key === Qt.Key_Down) {
+                        mode.launcher.navigateGrid(grid.columns, 0, 1);
+                        event.accepted = true;
+                    } else if (key === Qt.Key_Left) {
+                        mode.launcher.navigateGrid(grid.columns, -1, 0);
+                        event.accepted = true;
+                    } else if (key === Qt.Key_Right) {
+                        mode.launcher.navigateGrid(grid.columns, 1, 0);
+                        event.accepted = true;
+                    } else if (key === Qt.Key_Return || key === Qt.Key_Enter) {
+                        mode.launcher.choose(mode.launcher.selectedIndex);
+                        event.accepted = true;
+                    } else if (key === Qt.Key_Escape) {
+                        mode.launcher.back();
+                        event.accepted = true;
+                    } else if (key === Qt.Key_F && (event.modifiers & Qt.ControlModifier)) {
+                        if (mode.launcher.results[mode.launcher.selectedIndex])
+                            mode.launcher.send({
+                                op: "favorite",
+                                id: mode.launcher.results[mode.launcher.selectedIndex].id
+                            });
+                        event.accepted = true;
+                    }
+                }
+            }
+            CategoryPicker {
+                launcher: mode.launcher
+                Layout.preferredWidth: Math.min(184, mode.width * 0.3)
+                visible: !mode.launcher.submenu
             }
         }
 

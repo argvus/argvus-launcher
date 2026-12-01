@@ -386,7 +386,7 @@ Choisissez la présentation du lanceur dans Centre de contrôle > Préférences 
 
 Les trois modes partagent le même moteur de recherche Rust, les mêmes résultats, le même classement et les mêmes actions. Le mode est stocké dans `$XDG_CONFIG_HOME/argvus/config/launcher.json` et s'applique immédiatement, sans redémarrer la session ni lancer un second lanceur. Dans les modes grille, les flèches déplacent la sélection spatialement selon le nombre actuel de colonnes, Entrée ouvre la sélection, Échap ferme le lanceur et la saisie filtre la grille.
 
-Lorsque la source Fichiers est activée, la recherche de fichiers analyse automatiquement le dossier HOME de l'utilisateur et exclut les dossiers système comme .config et .cache.
+Lorsque la source Fichiers est activée, la recherche de fichiers analyse automatiquement le dossier HOME de l'utilisateur et exclut les dossiers système comme .config et .cache. Dans tous les modes, choisissez Tout pour rechercher dans les sources activées ou Fichiers pour limiter la recherche aux fichiers. L’index sur disque est actualisé à la demande et couvre HOME ou les dossiers configurés.
 
 Les sources de recherche sélectionnées dans le Centre de contrôle sont respectées par les trois modes : applications, fenêtres, paramètres, actions, projets, SSH, fichiers et aide. Désactiver une source la supprime partout.
 
