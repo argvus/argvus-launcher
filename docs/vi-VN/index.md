@@ -398,6 +398,20 @@ Các phụ thuộc bắt buộc: `argvus-session`, `argvus-appearance`, `argvus`
 
 `/launcher/application_sort`: `recent` (Mở gần đây, mặc định) hoặc `alphabetical` (A–Z).
 
+Chọn cách trình bày trình khởi chạy trong Trung tâm điều khiển > Tùy chọn > Trình khởi chạy và Tìm kiếm > Chế độ hiển thị trình khởi chạy:
+
+- **Cổ điển** — trình khởi chạy hiện tại. Vẫn được chọn cho các cấu hình được tạo trước khi có tùy chọn này.
+- **Lưới cửa sổ** — trình khởi chạy nổi với lưới kết quả tìm kiếm thích ứng. Đây là mặc định cho các cài đặt mới.
+- **Lưới toàn màn hình** — lưới kết quả tìm kiếm toàn màn hình lấy cảm hứng từ GNOME, được vẽ trên bề mặt layer-shell gốc.
+
+Cả ba chế độ dùng chung một công cụ tìm kiếm Rust, kết quả, thứ hạng và hành động. Chế độ được lưu trong `$XDG_CONFIG_HOME/argvus/config/launcher.json` và áp dụng ngay, không cần khởi động lại phiên hay chạy trình khởi chạy thứ hai. Ở chế độ lưới, các phím mũi tên di chuyển lựa chọn theo không gian dựa trên số cột hiện tại, Enter mở lựa chọn, Esc đóng trình khởi chạy và gõ sẽ lọc lưới.
+
+Khi nguồn files được bật, tính năng tìm tệp tự động quét thư mục HOME của người dùng và loại trừ các thư mục hệ thống như .config và .cache.
+
+Các nguồn tìm kiếm được chọn trong Trung tâm Điều khiển được áp dụng cho cả ba chế độ: ứng dụng, cửa sổ, cài đặt, hành động, dự án, SSH, tệp và trợ giúp. Tắt một nguồn sẽ loại bỏ nó khỏi mọi chế độ.
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (mặc định) hoặc `fullscreen_grid`.
+
 Văn bản ứng dụng theo Applications Font trong Control Center → Appearance → Desktop Style → Fonts. GTK kế thừa gtk-font-name, giữ kích thước số và tiêu đề. Trình khởi chạy đọc apps_family được tạo và theo dõi thay đổi.
 
 **ARGVUS Bảng tạm** · `argvus clipboard` · `Super + H` · `↑` `↓` (Điều hướng) · `/` (Tìm kiếm) · `Enter` (Sao chép) · `Delete` (Xóa lịch sử) · `Esc` (Đóng)

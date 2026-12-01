@@ -379,6 +379,20 @@ Dependencias requeridas: `argvus-session`, `argvus-appearance`, `argvus`, `bash`
 
 `/launcher/application_sort`: `recent` (Abiertas recientemente, predeterminado) o `alphabetical` (A–Z).
 
+Elige la presentación del lanzador en Centro de Control > Preferencias > Lanzador y búsqueda > Modo de visualización del lanzador:
+
+- **Clásico** — el lanzador actual. Permanece seleccionado para las configuraciones creadas antes de que existiera esta opción.
+- **Cuadrícula en ventana** — un lanzador flotante con una cuadrícula adaptable de resultados de búsqueda. Es el predeterminado para las instalaciones nuevas.
+- **Cuadrícula a pantalla completa** — una cuadrícula de resultados de búsqueda a pantalla completa inspirada en GNOME, dibujada sobre una superficie layer-shell nativa.
+
+Los tres modos comparten el mismo motor de búsqueda Rust, resultados, clasificación y acciones. El modo se guarda en `$XDG_CONFIG_HOME/argvus/config/launcher.json` y se aplica de inmediato, sin reiniciar la sesión ni iniciar un segundo lanzador. En los modos de cuadrícula, las flechas mueven la selección espacialmente por las columnas actuales, Enter abre la selección, Esc cierra el lanzador y escribir filtra la cuadrícula.
+
+Cuando la fuente Archivos está activada, la búsqueda de archivos recorre automáticamente la carpeta HOME del usuario y excluye carpetas del sistema como .config y .cache.
+
+Las fuentes de búsqueda seleccionadas en el Centro de control se respetan en los tres modos: aplicaciones, ventanas, ajustes, acciones, proyectos, SSH, archivos y ayuda. Desactivar una fuente la elimina de todos los modos.
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (predeterminado) o `fullscreen_grid`.
+
 Los textos siguen Applications Font en Control Center → Appearance → Desktop Style → Fonts. Las aplicaciones GTK heredan gtk-font-name; se mantienen los tamaños de números y títulos. El lanzador lee apps_family generado y observa los cambios.
 
 **ARGVUS Portapapeles** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navegar) · `/` (Buscar) · `Enter` (Copiar) · `Delete` (Borrar historial) · `Esc` (Cerrar)

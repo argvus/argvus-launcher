@@ -408,6 +408,20 @@ Dependensi yang dibutuhkan: `argvus-session`, `argvus-appearance`, `argvus`, `ba
 
 `/launcher/application_sort`: `recent` (Baru dibuka, bawaan) atau `alphabetical` (A–Z).
 
+Pilih tampilan peluncur di Pusat Kontrol > Preferensi > Peluncur dan Pencarian > Mode Tampilan Peluncur:
+
+- **Klasik** — peluncur saat ini. Tetap terpilih untuk konfigurasi yang dibuat sebelum opsi ini ada.
+- **Kisi Jendela** — peluncur mengambang dengan kisi hasil pencarian yang responsif. Ini adalah bawaan untuk instalasi baru.
+- **Kisi Layar Penuh** — kisi hasil pencarian layar penuh yang terinspirasi GNOME, digambar pada permukaan layer-shell asli.
+
+Ketiga mode berbagi mesin pencarian Rust, hasil, peringkat, dan tindakan yang sama. Mode disimpan di `$XDG_CONFIG_HOME/argvus/config/launcher.json` dan diterapkan segera, tanpa memulai ulang sesi atau menjalankan peluncur kedua. Dalam mode kisi, tombol panah memindahkan pilihan secara spasial sesuai jumlah kolom saat ini, Enter membuka pilihan, Esc menutup peluncur, dan mengetik menyaring kisi.
+
+Saat sumber files diaktifkan, pencarian berkas memindai folder HOME pengguna secara otomatis dan mengecualikan folder sistem seperti .config dan .cache.
+
+Sumber pencarian yang dipilih di Control Center berlaku di ketiga mode: aplikasi, jendela, pengaturan, tindakan, proyek, SSH, berkas, dan bantuan. Menonaktifkan suatu sumber menghapusnya dari semua mode.
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (bawaan) atau `fullscreen_grid`.
+
 Teks aplikasi mengikuti Applications Font di Control Center → Appearance → Desktop Style → Fonts. GTK mewarisi gtk-font-name; ukuran angka dan judul dipertahankan. Peluncur membaca apps_family yang dihasilkan dan memantau perubahan.
 
 **ARGVUS Papan klip** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navigasi) · `/` (Cari) · `Enter` (Salin) · `Delete` (Hapus riwayat) · `Esc` (Tutup)

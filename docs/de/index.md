@@ -377,6 +377,20 @@ Erforderliche Abhängigkeiten: `argvus-session`, `argvus-appearance`, `argvus`, 
 
 `/launcher/application_sort`: `recent` (zuletzt geöffnet, Standard) oder `alphabetical` (A–Z).
 
+Wähle die Darstellung des Starters unter Kontrollzentrum > Einstellungen > Starter und Suche > Anzeigemodus des Starters:
+
+- **Klassisch** — der aktuelle Starter. Er bleibt für Konfigurationen ausgewählt, die vor dieser Option erstellt wurden.
+- **Fenstergitter** — ein schwebender Starter mit einem anpassungsfähigen Raster Suchergebnisse. Er ist der Standard für Neuinstallationen.
+- **Vollbildgitter** — ein Vollbildraster mit Suchergebnissen im GNOME-Stil, gezeichnet auf einer nativen Layer-Shell-Oberfläche.
+
+Alle drei Modi verwenden dieselbe Rust-Suchmaschine, dieselben Ergebnisse, dieselbe Rangfolge und dieselben Aktionen. Der Modus wird in `$XDG_CONFIG_HOME/argvus/config/launcher.json` gespeichert und sofort angewendet, ohne die Sitzung neu zu starten oder einen zweiten Starter zu öffnen. In den Rastermodi bewegen die Pfeiltasten die Auswahl räumlich über die aktuellen Spalten, Eingabe öffnet die Auswahl, Esc schließt den Starter und Tippen filtert das Raster.
+
+Wenn die Quelle Dateien aktiviert ist, durchsucht die Dateisuche automatisch das HOME-Verzeichnis des Benutzers und schließt Systemordner wie .config und .cache aus.
+
+Die im Control Center ausgewählten Suchquellen gelten für alle drei Modi: Anwendungen, Fenster, Einstellungen, Aktionen, Projekte, SSH, Dateien und Hilfe. Wird eine Quelle deaktiviert, verschwindet sie in allen Modi.
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (Standard) oder `fullscreen_grid`.
+
 Anwendungstexte folgen Applications Font unter Control Center → Appearance → Desktop Style → Fonts. GTK-Anwendungen erben gtk-font-name; Größen für Zahlen und Überschriften bleiben erhalten. Der Launcher liest das erzeugte apps_family und verfolgt Änderungen.
 
 **ARGVUS Zwischenablage** · `argvus clipboard` · `Super + H` · `↑` `↓` (Navigieren) · `/` (Suchen) · `Enter` (Kopieren) · `Delete` (Verlauf löschen) · `Esc` (Schließen)

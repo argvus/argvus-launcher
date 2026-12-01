@@ -4,7 +4,7 @@ description: Launcher e Pesquisa — Quickshell/QML + Rust.
 slug: de/argvus-launcher/docs/pt-br/index.md
 ---
 
-O launcher principal usa Quickshell/QML com um motor local de busca em Rust. Pesquisa aplicativos, janelas abertas, configurações, ações, projetos, hosts SSH, arquivos e atalhos. A indexação começa desativada; escolha as pastas explicitamente. Somente nomes e caminhos são indexados, nunca o conteúdo dos documentos. Arquivos recentes dependem do registro XDG. Arquivos ocultos são excluídos por padrão e links simbólicos de diretórios não são seguidos. SSH e Snippets usam GTK 4. Em Launcher and Search, escolha a ordem A–Z ou Abertos recentemente; Abertos recentemente é o padrão. A categoria salva continua filtrando os demais resultados; desative a fonte Windows nas configurações de pesquisa para ocultar esse grupo.
+O launcher principal usa Quickshell/QML com um motor local de busca em Rust. Pesquisa aplicativos, janelas abertas, configurações, ações, projetos, hosts SSH, arquivos e atalhos. Com a fonte arquivos habilitada, a busca de arquivos varre automaticamente a HOME do usuário e ignora pastas do sistema como .config e .cache. Somente nomes e caminhos são indexados, nunca o conteúdo dos documentos. Arquivos recentes dependem do registro XDG. Arquivos ocultos são excluídos por padrão e links simbólicos de diretórios não são seguidos. SSH e Snippets usam GTK 4. Em Launcher and Search, escolha a ordem A–Z ou Abertos recentemente; Abertos recentemente é o padrão. A categoria salva continua filtrando os demais resultados; desative a fonte Windows nas configurações de pesquisa para ocultar esse grupo.
 
 - o lançador de aplicativos (`SUPER + D`);
 - o seletor de projetos, o seletor de hosts SSH e o seletor de snippets (`argvus projects`, `argvus ssh`, `argvus snippets`);
@@ -29,7 +29,7 @@ Os atalhos são declarados pelo `argvus-hyprland`. Este pacote fornece os comand
 
 ## Launcher e Pesquisa
 
-O launcher principal usa Quickshell/QML com um motor local de busca em Rust. Pesquisa aplicativos, janelas abertas, configurações, ações, projetos, hosts SSH, arquivos e atalhos. A indexação começa desativada; escolha as pastas explicitamente. Somente nomes e caminhos são indexados, nunca o conteúdo dos documentos. Arquivos recentes dependem do registro XDG. Arquivos ocultos são excluídos por padrão e links simbólicos de diretórios não são seguidos. SSH e Snippets usam GTK 4. Em Launcher and Search, escolha a ordem A–Z ou Abertos recentemente; Abertos recentemente é o padrão. **Open now** vem desativado; ative em Control Center > Preferences > Launcher and Search para mostrar as janelas atuais quando a busca estiver vazia. O histórico de uso pode ser apagado nessa mesma página.
+O launcher principal usa Quickshell/QML com um motor local de busca em Rust. Pesquisa aplicativos, janelas abertas, configurações, ações, projetos, hosts SSH, arquivos e atalhos. Com a fonte arquivos habilitada, a busca de arquivos varre automaticamente a HOME do usuário e ignora pastas do sistema como .config e .cache. Somente nomes e caminhos são indexados, nunca o conteúdo dos documentos. Arquivos recentes dependem do registro XDG. Arquivos ocultos são excluídos por padrão e links simbólicos de diretórios não são seguidos. SSH e Snippets usam GTK 4. Em Launcher and Search, escolha a ordem A–Z ou Abertos recentemente; Abertos recentemente é o padrão. **Open now** vem desativado; ative em Control Center > Preferences > Launcher and Search para mostrar as janelas atuais quando a busca estiver vazia. O histórico de uso pode ser apagado nessa mesma página.
 
 O launcher usa um layout TUI compacto: texto monoespaçado, busca e categorias alinhadas, favoritos compactos e rodapé de ajuda separado. A espessura e o arredondamento das bordas seguem as configurações de layout ativas do ARGVUS.
 
@@ -388,6 +388,18 @@ Dependências obrigatórias: `argvus-session`, `argvus-appearance`, `argvus`, `b
 `/launcher/selected_category`: `""` (All), `applications`, `windows`, `settings`, `actions`, `projects`, `ssh`, `files`, `help`.
 
 `/launcher/application_sort`: `recent` (Abertos recentemente, padrão) ou `alphabetical` (A–Z).
+
+Escolha a apresentação do lançador em Central de Controle > Preferências > Lançador e Pesquisa > Modo de exibição do lançador:
+
+- **Clássico** — o lançador atual. Permanece selecionado para configurações criadas antes desta opção existir.
+- **Grade em janela** — um lançador flutuante com grade responsiva de resultados de pesquisa. É o padrão para instalações novas.
+- **Grade em tela cheia** — uma grade de resultados de pesquisa em tela cheia inspirada no GNOME, desenhada em uma superfície layer-shell nativa.
+
+Todos os três modos compartilham o mesmo motor de busca Rust, resultados, classificação e ações. O modo é armazenado em `$XDG_CONFIG_HOME/argvus/config/launcher.json` e é aplicado imediatamente, sem reiniciar a sessão nem iniciar um segundo lançador. Nos modos de grade, as setas movem a seleção espacialmente pelas colunas atuais, Enter abre a seleção, Esc fecha o lançador e digitar filtra a grade.
+
+As fontes de pesquisa selecionadas na Central de Controle são obedecidas pelos três modos: aplicativos, janelas, configurações, ações, projetos, SSH, arquivos e ajuda. Desativar uma fonte a remove de todos os modos.
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (padrão) ou `fullscreen_grid`.
 
 Os textos dos aplicativos seguem Applications Font em Control Center → Appearance → Desktop Style → Fonts. Aplicativos GTK herdam gtk-font-name; os tamanhos específicos de números e títulos são preservados. O launcher lê apps_family gerado e acompanha alterações.
 

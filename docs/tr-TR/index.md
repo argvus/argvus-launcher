@@ -395,6 +395,20 @@ Gerekli bağımlılıklar: `argvus-session`, `argvus-appearance`, `argvus`, `bas
 
 `/launcher/application_sort`: `recent` (Son açılanlar, varsayılan) veya `alphabetical` (A–Z).
 
+Başlatıcının sunumunu Kontrol Merkezi > Tercihler > Başlatıcı ve Arama > Başlatıcı Görüntüleme Modu bölümünde seçin:
+
+- **Klasik** — geçerli başlatıcı. Bu ayar var olmadan önce oluşturulan yapılandırmalarda seçili kalır.
+- **Pencere Izgarası** — arama sonuçları için uyarlanabilir ızgaraya sahip yüzen başlatıcı. Yeni kurulumlar için varsayılandır.
+- **Tam Ekran Izgarası** — GNOME'dan esinlenen arama sonuçları tam ekran ızgarası, yerel bir layer-shell yüzeyine çizilir.
+
+Üç mod da aynı Rust arama motorunu, sonuçları, sıralamayı ve eylemleri paylaşır. Mod `$XDG_CONFIG_HOME/argvus/config/launcher.json` içinde saklanır ve oturum yeniden başlatılmadan veya ikinci bir başlatıcı açılmadan hemen uygulanır. Izgara modlarında ok tuşları seçimi geçerli sütun sayısına göre uzamsal olarak taşır, Enter seçimi açar, Esc başlatıcıyı kapatır ve yazmak ızgarayı süzer.
+
+files kaynağı etkinleştirildiğinde dosya araması kullanıcının HOME klasörünü otomatik tarar ve .config, .cache gibi sistem klasörlerini hariç tutar.
+
+Control Center'da seçilen arama kaynakları üç modun tamamında geçerlidir: uygulamalar, pencereler, ayarlar, eylemler, projeler, SSH, dosyalar ve yardım. Bir kaynağı devre dışı bırakmak onu tüm modlardan kaldırır.
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (varsayılan) veya `fullscreen_grid`.
+
 Uygulama metni Control Center → Appearance → Desktop Style → Fonts içindeki Applications Font ayarını izler. GTK gtk-font-name değerini devralır; sayı ve başlık boyutları korunur. Başlatıcı üretilen apps_family değerini okur ve değişiklikleri izler.
 
 **ARGVUS Pano** · `argvus clipboard` · `Super + H` · `↑` `↓` (Gezin) · `/` (Ara) · `Enter` (Kopyala) · `Delete` (Geçmişi temizle) · `Esc` (Kapat)

@@ -378,6 +378,20 @@ Dépendances requises : `argvus-session`, `argvus-appearance`, `argvus`, `bash`,
 
 `/launcher/application_sort` : `recent` (Récemment ouvertes, par défaut) ou `alphabetical` (A–Z).
 
+Choisissez la présentation du lanceur dans Centre de contrôle > Préférences > Lanceur et recherche > Mode d'affichage du lanceur :
+
+- **Classique** — le lanceur actuel. Il reste sélectionné pour les configurations créées avant l'existence de cette option.
+- **Grille en fenêtre** — un lanceur flottant avec une grille adaptative de résultats de recherche. C'est la valeur par défaut pour les nouvelles installations.
+- **Grille plein écran** — une grille de résultats de recherche plein écran inspirée de GNOME, dessinée sur une surface layer-shell native.
+
+Les trois modes partagent le même moteur de recherche Rust, les mêmes résultats, le même classement et les mêmes actions. Le mode est stocké dans `$XDG_CONFIG_HOME/argvus/config/launcher.json` et s'applique immédiatement, sans redémarrer la session ni lancer un second lanceur. Dans les modes grille, les flèches déplacent la sélection spatialement selon le nombre actuel de colonnes, Entrée ouvre la sélection, Échap ferme le lanceur et la saisie filtre la grille.
+
+Lorsque la source Fichiers est activée, la recherche de fichiers analyse automatiquement le dossier HOME de l'utilisateur et exclut les dossiers système comme .config et .cache.
+
+Les sources de recherche sélectionnées dans le Centre de contrôle sont respectées par les trois modes : applications, fenêtres, paramètres, actions, projets, SSH, fichiers et aide. Désactiver une source la supprime partout.
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (par défaut) ou `fullscreen_grid`.
+
 Le texte suit Applications Font dans Control Center → Appearance → Desktop Style → Fonts. Les applications GTK héritent de gtk-font-name ; les tailles des nombres et titres sont conservées. Le lanceur lit apps_family généré et suit les modifications.
 
 **ARGVUS Presse-papiers** · `argvus clipboard` · `Super + H` · `↑` `↓` (Naviguer) · `/` (Rechercher) · `Enter` (Copier) · `Delete` (Effacer l’historique) · `Esc` (Fermer)

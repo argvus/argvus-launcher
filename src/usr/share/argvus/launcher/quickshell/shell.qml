@@ -8,6 +8,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import org.argvus.i18n 1.0
+import "grid.js" as GridNav
 
 ShellRoot {
     id: root
@@ -16,6 +17,9 @@ ShellRoot {
     property bool submenu: false
     property bool resetSelection: true
     property int sequence: 0
+    property int selectedIndex: 0
+    property int selectionEpoch: 0
+    property string queryText: ""
     property string category: ""
     property var results: []
     property var preferences: ({
@@ -44,7 +48,18 @@ ShellRoot {
     property string textFont: Qt.application.font.family
     property int windowRadius: radius
     property int borderWidth: 1
-    readonly property bool home: search.text.trim() === "" && category === "" && !submenu
+    readonly property bool home: queryText.trim() === "" && category === "" && !submenu
+    readonly property string displayMode: {
+        const mode = preferences && preferences.display_mode ? preferences.display_mode : "classic";
+        return ["classic", "windowed_grid", "fullscreen_grid"].includes(mode) ? mode : "classic";
+    }
+    onDisplayModeChanged: {
+        if (!opened)
+            return;
+        if (displayMode === "classic" && search.text !== queryText)
+            search.text = queryText;
+        focusSearch();
+    }
     SystemPalette {
         id: palette
     }
@@ -93,13 +108,41 @@ ShellRoot {
         send({
             op: "query",
             sequence: sequence,
-            query: search.text,
+            query: queryText,
             category: category
         });
+    }
+    function updateQuery() {
+        resetSelection = true;
+        sequence += 1;
+        status = "";
+        debounce.restart();
+    }
+    function setQueryText(text) {
+        if (queryText === text)
+            return;
+        queryText = text;
+        updateQuery();
+    }
+    function focusSearch() {
+        if (displayMode === "classic")
+            search.forceActiveFocus();
+        else if (displayMode === "windowed_grid")
+            windowedGrid.forceFocus();
+        else
+            fullscreenGrid.forceFocus();
+    }
+    function navigateGrid(columns, dx, dy) {
+        const next = GridNav.navigate(selectedIndex, results.length, columns, dx, dy);
+        if (next !== selectedIndex) {
+            selectedIndex = next;
+            selectionEpoch += 1;
+        }
     }
     function close() {
         opened = false;
         submenu = false;
+        queryText = "";
         search.text = "";
     }
     function show() {
@@ -110,11 +153,12 @@ ShellRoot {
         });
         synchronizeClients();
         query();
-        search.forceActiveFocus();
+        focusSearch();
     }
     function back() {
         if (submenu) {
             submenu = false;
+            queryText = "";
             search.text = "";
             send({
                 op: "back"
@@ -207,7 +251,7 @@ ShellRoot {
             synchronizeClients();
             query();
         } else if (message.event === "results" && message.sequence === sequence) {
-            const selectedId = results[view.currentIndex] ? results[view.currentIndex].id : "";
+            const selectedId = results[selectedIndex] ? results[selectedIndex].id : "";
             // Keep categories contiguous, preserving relevance within each group.
             const groups = {}, order = [];
             for (const entry of message.entries) {
@@ -223,9 +267,13 @@ ShellRoot {
             results = next;
             const previous = resetSelection ? -1 : results.findIndex(entry => entry.id === selectedId);
             resetSelection = false;
-            view.currentIndex = previous >= 0 ? previous : 0;
+            const index = previous >= 0 ? previous : 0;
+            selectedIndex = index;
+            view.currentIndex = index;
+            selectionEpoch += 1;
         } else if (message.event === "submenu") {
             submenu = true;
+            queryText = "";
             search.text = "";
             query();
         } else if (message.event === "close")
@@ -452,11 +500,11 @@ ShellRoot {
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
         onVisibleChanged: if (visible)
-            search.forceActiveFocus()
+            root.focusSearch()
         Shortcut {
             sequence: "Ctrl+D"
-            enabled: root.opened && !dockPin.running && root.canPinToDock(root.results[view.currentIndex])
-            onActivated: root.pinToDock(root.results[view.currentIndex])
+            enabled: root.opened && !dockPin.running && root.canPinToDock(root.results[root.selectedIndex])
+            onActivated: root.pinToDock(root.results[root.selectedIndex])
         }
         MouseArea {
             anchors.fill: parent
@@ -464,6 +512,7 @@ ShellRoot {
         }
         Rectangle {
             id: panel
+            visible: root.displayMode === "classic"
             LayoutMirroring.enabled: root.rightToLeft
             LayoutMirroring.childrenInherit: true
             anchors.horizontalCenter: parent.horizontalCenter
@@ -566,10 +615,7 @@ ShellRoot {
                             border.color: root.accent
                         }
                         onTextChanged: {
-                            root.resetSelection = true;
-                            root.sequence += 1;
-                            root.status = "";
-                            debounce.restart();
+                            root.setQueryText(text);
                         }
                         Keys.onPressed: event => {
                             if (event.key === Qt.Key_Down) {
@@ -696,6 +742,7 @@ ShellRoot {
                     currentIndex: 0
                     boundsBehavior: Flickable.StopAtBounds
                     ScrollBar.vertical: ScrollBar {}
+                    onCurrentIndexChanged: root.selectedIndex = currentIndex
                     delegate: Item {
                         id: resultRow
                         readonly property int groupHeight: index <= 0 || !root.results[index - 1] || root.results[index - 1].category !== resultRow.modelData.category ? 30 : 0
@@ -885,6 +932,22 @@ ShellRoot {
                     font.pixelSize: 12
                 }
             }
+        }
+
+        GridMode {
+            id: windowedGrid
+            anchors.fill: parent
+            visible: root.opened && root.displayMode === "windowed_grid"
+            launcher: root
+            fullscreen: false
+        }
+
+        GridMode {
+            id: fullscreenGrid
+            anchors.fill: parent
+            visible: root.opened && root.displayMode === "fullscreen_grid"
+            launcher: root
+            fullscreen: true
         }
     }
 }

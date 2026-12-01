@@ -20,8 +20,10 @@ build it.
 
 `argvus launcher` opens a central panel for applications, windows, settings,
 actions, projects, SSH, files and shortcut help. Configure sources, priorities,
-favorites and indexing with `argvus control-center launcher`. File indexing is
-opt-in and stores names and paths only; recent files use the XDG registry.
+favorites and indexing with `argvus control-center launcher`. File search scans
+HOME automatically when the files source is enabled, ignoring system folders
+such as .config and .cache; it stores names and paths only. Recent files use
+the XDG registry.
 Application results can be ordered A–Z or by recent launcher activations in
 Control Center; Recently opened is the default, while typed queries keep text
 relevance as the primary ranking. **Open now** is disabled by default; enable it in Control Center to show current windows for an
@@ -34,6 +36,8 @@ the launcher entry point, theme templates and the existing specialized GTK picke
 Rasi `--config` overrides are no longer accepted by the main launcher.
 
 The launcher uses a compact TUI layout: monospaced text, aligned search and category controls, compact favorites and a separate help footer. Border thickness and rounding follow the active ARGVUS layout settings.
+
+Control Center > Preferences > Launcher and Search offers three display modes: Classic (the current launcher), Windowed Grid (floating icon grid, default for new installations) and Fullscreen Grid (fullscreen GNOME-inspired grid on a native layer-shell surface). All modes share the same Rust engine and apply immediately from `/launcher/display_mode` without restarting the session. Search sources selected in Control Center are honored by all three modes: applications, windows, settings, actions, projects, SSH, files and help. Disabling a source removes it everywhere.
 
 ## Build and install
 

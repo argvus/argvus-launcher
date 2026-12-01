@@ -377,6 +377,20 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 `/launcher/application_sort`: `recent`(최근 열림, 기본값) 또는 `alphabetical`(A–Z).
 
+런처 표시는 제어 센터 > 환경 설정 > 런처 및 검색 > 런처 표시 모드에서 선택합니다.
+
+- **클래식** — 현재 런처입니다. 이 설정이 생기기 전에 만든 구성에서도 선택된 상태로 유지됩니다.
+- **창 그리드** — 검색 결과를 보여주는 반응형 그리드가 있는 떠 있는 런처입니다. 새 설치에서는 기본값입니다.
+- **전체 화면 그리드** — GNOME에서 영감을 받은 검색 결과 전체 화면 그리드로, 네이티브 layer-shell 표면에 그려집니다.
+
+세 모드 모두 동일한 Rust 검색 엔진, 결과, 순위 및 작업을 공유합니다. 모드는 `$XDG_CONFIG_HOME/argvus/config/launcher.json`에 저장되며 세션을 다시 시작하거나 두 번째 런처를 시작하지 않고 즉시 적용됩니다. 그리드 모드에서는 화살표 키가 현재 열 수에 따라 선택을 공간적으로 이동하고, Enter가 선택을 열고, Esc가 런처를 닫고, 입력하면 그리드가 필터링됩니다.
+
+files 소스가 활성화되면 파일 검색이 사용자의 HOME 폴더를 자동으로 검색하고 .config, .cache 등의 시스템 폴더를 제외합니다.
+
+컨트롤 센터에서 선택한 검색 소스는 세 모드 모두에 적용됩니다: 애플리케이션, 창, 설정, 작업, 프로젝트, SSH, 파일, 도움말. 소스를 비활성화하면 모든 모드에서 제거됩니다.
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (기본값) 또는 `fullscreen_grid`.
+
 앱 텍스트는 Control Center → Appearance → Desktop Style → Fonts의 Applications Font를 따릅니다. GTK는 gtk-font-name을 상속하며 숫자와 제목 크기는 유지합니다. 런처는 생성된 apps_family를 읽고 변경을 감시합니다.
 
 **ARGVUS 클립보드** · `argvus clipboard` · `Super + H` · `↑` `↓` (이동) · `/` (검색) · `Enter` (복사) · `Delete` (기록 지우기) · `Esc` (닫기)

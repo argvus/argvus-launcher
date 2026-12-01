@@ -3,7 +3,7 @@ title: Launcher and Search
 description: Launcher and Search — Quickshell/QML + Rust.
 ---
 
-The main launcher uses Quickshell/QML with a local Rust search engine. It searches applications, open windows, settings, actions, projects, SSH hosts, files and shortcuts. File indexing starts disabled; select folders explicitly. Only names and paths are indexed, never document contents. Recent files depend on the XDG recent-file registry. Hidden files are excluded by default, and directory symlinks are not followed. SSH and Snippets use GTK 4. In Launcher and Search, choose A–Z or Recently opened; Recently opened is the default. The saved category continues to filter other results; disable the Windows source in search settings to hide this group.
+The main launcher uses Quickshell/QML with a local Rust search engine. It searches applications, open windows, settings, actions, projects, SSH hosts, files and shortcuts. With the files source enabled, file search scans the user's HOME folder automatically and excludes system folders such as .config and .cache. Only names and paths are indexed, never document contents. Recent files depend on the XDG recent-file registry. Hidden files are excluded by default, and directory symlinks are not followed. SSH and Snippets use GTK 4. In Launcher and Search, choose A–Z or Recently opened; Recently opened is the default. The saved category continues to filter other results; disable the Windows source in search settings to hide this group.
 
 - the application launcher (`SUPER + D`);
 - the project switcher, SSH picker and snippet picker (`argvus projects`, `argvus ssh`, `argvus snippets`);
@@ -28,9 +28,19 @@ The shortcuts are declared by `argvus-hyprland`. This package provides the comma
 
 ## Launcher and Search
 
-The main launcher uses Quickshell/QML with a local Rust search engine. It searches applications, open windows, settings, actions, projects, SSH hosts, files and shortcuts. File indexing starts disabled; select folders explicitly. Only names and paths are indexed, never document contents. Recent files depend on the XDG recent-file registry. Hidden files are excluded by default, and directory symlinks are not followed. SSH and Snippets use GTK 4. In Launcher and Search, choose A–Z or Recently opened; Recently opened is the default. **Open now** is off by default; enable it in Control Center > Preferences > Launcher and Search to show current windows when the query is empty. Clear application usage history from the same page.
+The main launcher uses Quickshell/QML with a local Rust search engine. It searches applications, open windows, settings, actions, projects, SSH hosts, files and shortcuts. With the files source enabled, file search scans the user's HOME folder automatically and excludes system folders such as .config and .cache. Only names and paths are indexed, never document contents. Recent files depend on the XDG recent-file registry. Hidden files are excluded by default, and directory symlinks are not followed. SSH and Snippets use GTK 4. In Launcher and Search, choose A–Z or Recently opened; Recently opened is the default. **Open now** is off by default; enable it in Control Center > Preferences > Launcher and Search to show current windows when the query is empty. Clear application usage history from the same page.
 
 The launcher uses a compact TUI layout: monospaced text, aligned search and category controls, compact favorites and a separate help footer. Border thickness and rounding follow the active ARGVUS layout settings.
+
+Choose the launcher presentation in Control Center > Preferences > Launcher and Search > Launcher Display Mode:
+
+- **Classic** — the current launcher. It stays selected for configurations created before this setting existed.
+- **Windowed Grid** — a floating launcher with a responsive grid of search results. It is the default for new installations.
+- **Fullscreen Grid** — a fullscreen grid of search results inspired by GNOME, drawn on a native layer-shell surface.
+
+All three modes share the same Rust search engine, results, ranking and actions. The mode is stored in `$XDG_CONFIG_HOME/argvus/config/launcher.json` and applies immediately, without restarting the session or starting a second launcher. In the grid modes, the arrow keys move the selection spatially across the current number of columns, Enter opens the selection, Esc closes the launcher, and typing filters the grid.
+
+Search sources selected in Control Center are honored by all three modes: applications, windows, settings, actions, projects, SSH, files and help. Disabling a source removes it everywhere.
 
 The launcher follows the ARGVUS interface language selected in Control Center.
 
@@ -387,6 +397,8 @@ Required dependencies: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, 
 `/launcher/selected_category`: `""` (All), `applications`, `windows`, `settings`, `actions`, `projects`, `ssh`, `files`, `help`.
 
 `/launcher/application_sort`: `recent` (Recently opened, default) or `alphabetical` (A–Z).
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (default) or `fullscreen_grid`.
 
 Application text follows Applications Font in Control Center → Appearance → Desktop Style → Fonts. GTK applications inherit gtk-font-name; local sizes for numbers and headings remain. The launcher reads the generated apps_family and watches for changes.
 

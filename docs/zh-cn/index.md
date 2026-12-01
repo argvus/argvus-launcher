@@ -377,6 +377,20 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 `/launcher/application_sort`：`recent`（最近打开，默认）或 `alphabetical`（A–Z）。
 
+在 控制中心 > 偏好设置 > 启动器与搜索 > 启动器显示模式 中选择启动器的呈现方式：
+
+- **经典** — 当前启动器。在此设置存在之前创建的配置也会保持选中它。
+- **窗口网格** — 带响应式搜索结果网格的浮动启动器。它是新安装的默认模式。
+- **全屏网格** — 灵感来自 GNOME 的全屏搜索结果网格，绘制在原生 layer-shell 表面上。
+
+三种模式共享同一个 Rust 搜索引擎、结果、排序和操作。模式保存在 `$XDG_CONFIG_HOME/argvus/config/launcher.json` 中，并立即生效，无需重启会话或启动第二个启动器。在网格模式下，方向键按当前列数在空间中移动选择，Enter 打开所选项目，Esc 关闭启动器，输入即可筛选网格。
+
+启用 files 来源后，文件搜索会自动扫描用户的 HOME 目录，并排除 .config、.cache 等系统目录。
+
+在控制中心选择的搜索来源对三种模式均生效：应用程序、窗口、设置、操作、项目、SSH、文件和帮助。禁用某个来源后，它在所有模式中都不会出现。
+
+`/launcher/display_mode`: `classic`、`windowed_grid`（默认） 或 `fullscreen_grid`。
+
 应用文本使用 Control Center → Appearance → Desktop Style → Fonts 中的 Applications Font。GTK 应用继承 gtk-font-name，保留数字和标题的独立字号。启动器读取生成的 apps_family 并监听更改。
 
 **ARGVUS 剪贴板** · `argvus clipboard` · `Super + H` · `↑` `↓` (导航) · `/` (搜索) · `Enter` (复制) · `Delete` (清除历史记录) · `Esc` (关闭)

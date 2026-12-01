@@ -377,6 +377,20 @@ Dipendenze richieste: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `
 
 `/launcher/application_sort`: `recent` (Aperte di recente, predefinito) oppure `alphabetical` (A–Z).
 
+Scegli la presentazione del lanciatore in Centro di controllo > Preferenze > Lanciatore e ricerca > Modalità di visualizzazione del lanciatore:
+
+- **Classica** — il lanciatore attuale. Resta selezionata per le configurazioni create prima dell'esistenza di questa opzione.
+- **Griglia in finestra** — un lanciatore fluttuante con una griglia adattiva di risultati di ricerca. È l'impostazione predefinita per le nuove installazioni.
+- **Griglia a schermo intero** — una griglia di risultati di ricerca a schermo intero ispirata a GNOME, disegnata su una superficie layer-shell nativa.
+
+Tutte e tre le modalità condividono lo stesso motore di ricerca Rust, risultati, ordinamento e azioni. La modalità è salvata in `$XDG_CONFIG_HOME/argvus/config/launcher.json` e viene applicata subito, senza riavviare la sessione né avviare un secondo lanciatore. Nelle modalità a griglia le frecce spostano la selezione nello spazio secondo le colonne correnti, Invio apre la selezione, Esc chiude il lanciatore e la digitazione filtra la griglia.
+
+Con la fonte File attivata, la ricerca di file analizza automaticamente la cartella HOME dell'utente ed esclude cartelle di sistema come .config e .cache.
+
+Le fonti di ricerca selezionate nel Control Center valgono per tutti e tre i modi: applicazioni, finestre, impostazioni, azioni, progetti, SSH, file e aiuto. Disattivare una fonte la rimuove ovunque.
+
+`/launcher/display_mode`: `classic`, `windowed_grid` (predefinito) o `fullscreen_grid`.
+
 Il testo segue Applications Font in Control Center → Appearance → Desktop Style → Fonts. Le applicazioni GTK ereditano gtk-font-name; le dimensioni di numeri e titoli restano. Il launcher legge apps_family generato e segue le modifiche.
 
 **ARGVUS Appunti** · `argvus clipboard` · `Super + H` · `↑` `↓` (Naviga) · `/` (Cerca) · `Enter` (Copia) · `Delete` (Cancella cronologia) · `Esc` (Chiudi)

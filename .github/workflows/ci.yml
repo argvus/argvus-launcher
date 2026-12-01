@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Install validation tools
         run: |
-          pacman -Syu --noconfirm --needed base-devel git namcap pacman-contrib shellcheck sudo
+          pacman -Syu --noconfirm --needed base-devel git namcap pacman-contrib shellcheck sudo qt6-declarative
 
       - name: Checkout source
         uses: actions/checkout@v7
