@@ -409,3 +409,17 @@ files উৎস সক্রিয় থাকলে ফাইল অনুস�
 লগইনের সময় Launcher আড়ালে চালু হয় এবং পটভূমিতে অ্যাপের তালিকা লোড করে।
 
 **Floating Windows** · `Ctrl+D` / 📌 · ডকে পিন করুন.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

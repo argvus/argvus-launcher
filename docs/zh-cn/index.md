@@ -398,3 +398,17 @@ ARGVUS_GIT_TUI=gitui argvus git
 Launcher 在登录时隐藏启动，并在后台加载应用列表。
 
 **Floating Windows** · `Ctrl+D` / 📌 · 固定到 Dock.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

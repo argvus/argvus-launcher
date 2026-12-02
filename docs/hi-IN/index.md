@@ -406,3 +406,17 @@ files स्रोत सक्षम होने पर फ़ाइल खो
 लॉगिन पर Launcher छिपे हुए शुरू होता है और ऐप सूची पृष्ठभूमि में लोड करता है।
 
 **Floating Windows** · `Ctrl+D` / 📌 · डॉक में पिन करें.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

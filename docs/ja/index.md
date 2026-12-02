@@ -398,3 +398,17 @@ files ソースが有効な場合、ファイル検索はユーザーの HOME �
 Launcher はログイン時に非表示で起動し、アプリ一覧をバックグラウンドで読み込みます。
 
 **Floating Windows** · `Ctrl+D` / 📌 · Dock に固定.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

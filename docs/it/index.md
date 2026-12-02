@@ -398,3 +398,17 @@ Il testo segue Applications Font in Control Center → Appearance → Desktop St
 Il launcher si avvia nascosto all’accesso e carica l’elenco delle applicazioni in background.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Fissa nel Dock.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

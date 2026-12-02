@@ -436,3 +436,17 @@ ARGVUS_GIT_TUI=gitui argvus git
 لاگ اِن پر Launcher پوشیدہ حالت میں شروع ہوتا ہے اور ایپس کی فہرست پس منظر میں لوڈ کرتا ہے۔
 
 **Floating Windows** · `Ctrl+D` / 📌 · ڈاک پر پن کریں.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

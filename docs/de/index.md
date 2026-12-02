@@ -398,3 +398,17 @@ Anwendungstexte folgen Applications Font unter Control Center → Appearance →
 Der Launcher startet bei der Anmeldung im Hintergrund und lädt die Anwendungsliste.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Am Dock anheften.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

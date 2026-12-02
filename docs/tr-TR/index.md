@@ -416,3 +416,17 @@ Uygulama metni Control Center → Appearance → Desktop Style → Fonts içinde
 Launcher oturum açıldığında gizli başlar ve uygulama listesini arka planda yükler.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Dock’a sabitle.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

@@ -419,3 +419,17 @@ Văn bản ứng dụng theo Applications Font trong Control Center → Appearan
 Launcher khởi động ẩn khi đăng nhập và tải danh sách ứng dụng trong nền.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Ghim vào Dock.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

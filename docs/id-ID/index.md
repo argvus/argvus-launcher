@@ -429,3 +429,17 @@ Teks aplikasi mengikuti Applications Font di Control Center → Appearance → D
 Launcher dimulai dalam keadaan tersembunyi saat masuk dan memuat daftar aplikasi di latar belakang.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Sematkan ke Dock.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

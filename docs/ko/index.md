@@ -398,3 +398,17 @@ files 소스가 활성화되면 파일 검색이 사용자의 HOME 폴더를 자
 Launcher는 로그인 시 숨겨진 상태로 시작하여 백그라운드에서 앱 목록을 불러옵니다.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Dock에 고정.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

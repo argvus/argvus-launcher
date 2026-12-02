@@ -398,3 +398,17 @@ ARGVUS_GIT_TUI=gitui argvus git
 При входе в сеанс Launcher запускается в скрытом режиме и загружает список приложений в фоне.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Закрепить в доке.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

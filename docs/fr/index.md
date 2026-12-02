@@ -399,3 +399,17 @@ Le texte suit Applications Font dans Control Center → Appearance → Desktop S
 Le lanceur démarre masqué à la connexion et charge la liste des applications en arrière-plan.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Épingler au Dock.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

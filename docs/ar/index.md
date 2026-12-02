@@ -470,3 +470,17 @@ Required dependencies:
 يبدأ Launcher مخفيًا عند تسجيل الدخول ويحمّل قائمة التطبيقات في الخلفية.
 
 **Floating Windows** · `Ctrl+D` / 📌 · تثبيت في شريط التطبيقات.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

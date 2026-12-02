@@ -407,3 +407,17 @@ Application text follows Applications Font in Control Center → Appearance → 
 The Launcher starts hidden at login and loads the application list in the background.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Pin to Dock.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```

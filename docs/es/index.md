@@ -400,3 +400,17 @@ Los textos siguen Applications Font en Control Center → Appearance → Desktop
 El Launcher se inicia oculto al iniciar sesión y carga la lista de aplicaciones en segundo plano.
 
 **Floating Windows** · `Ctrl+D` / 📌 · Fijar al Dock.
+
+### ARGVUS Launcher (TUI)
+
+```sh
+argvus launcher --tui
+argvus launcher --gui
+```
+
+### ARGVUS Snippets (TUI)
+
+```sh
+argvus snippets --tui
+argvus snippets --gui
+```
