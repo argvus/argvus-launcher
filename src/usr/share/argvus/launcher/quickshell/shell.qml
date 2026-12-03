@@ -265,7 +265,9 @@ ShellRoot {
             const initializing = !ready;
             supportsSuspend = message.suspend === true;
             ready = true;
-            root.locale = message.locale || "en-US";
+            const nextLocale = message.locale || "en-US";
+            const localeChanged = root.locale !== nextLocale;
+            root.locale = nextLocale;
             root.rightToLeft = message.rtl === true;
             I18n.locale = root.locale;
             preferences = message.settings;
@@ -275,7 +277,7 @@ ShellRoot {
             root.category = next;
             if (opened && initializing)
                 synchronizeClients();
-            if (opened && (initializing || changed))
+            if (opened && (initializing || changed || localeChanged))
                 query();
             if (!opened && supportsSuspend)
                 send({op: "suspend"});
