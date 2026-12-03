@@ -420,3 +420,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+लॉन्चर डेस्कटॉप की ऐनिमेशन सेटिंग का पालन करता है। आप केवल लॉन्चर में भी गति कम कर सकते हैं।
+
+`argvus accessibility contrast on|off`

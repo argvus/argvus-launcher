@@ -422,3 +422,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+O launcher segue o ajuste de animações do desktop. Também é possível reduzir o movimento apenas no launcher.
+
+`argvus accessibility contrast on|off`

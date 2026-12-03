@@ -412,3 +412,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+启动器遵循桌面的动画设置。你也可以仅减少启动器中的动态效果。
+
+`argvus accessibility contrast on|off`

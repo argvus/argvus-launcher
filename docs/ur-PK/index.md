@@ -450,3 +450,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+لانچر ڈیسک ٹاپ کی اینیمیشن کی ترتیب پر عمل کرتا ہے۔ آپ صرف لانچر میں بھی حرکت کم کر سکتے ہیں۔
+
+`argvus accessibility contrast on|off`

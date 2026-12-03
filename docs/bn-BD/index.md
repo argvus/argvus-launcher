@@ -423,3 +423,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+লঞ্চার ডেস্কটপের অ্যানিমেশন কমানোর সেটিং অনুসরণ করে। শুধু লঞ্চারের জন্যও অ্যানিমেশন কমানো যায়।
+
+`argvus accessibility contrast on|off`

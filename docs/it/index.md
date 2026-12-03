@@ -412,3 +412,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+Il lanciatore rispetta l’impostazione delle animazioni del desktop. Puoi anche ridurre il movimento nel solo lanciatore.
+
+`argvus accessibility contrast on|off`

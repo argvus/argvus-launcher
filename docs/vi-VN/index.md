@@ -433,3 +433,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+Trình khởi chạy tuân theo cài đặt hiệu ứng của môi trường máy tính. Bạn cũng có thể giảm chuyển động riêng cho trình khởi chạy.
+
+`argvus accessibility contrast on|off`

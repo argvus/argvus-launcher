@@ -412,3 +412,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+Der Launcher berücksichtigt die Einstellung für reduzierte Bewegung des Desktops. Bewegungen lassen sich auch nur im Launcher reduzieren.
+
+`argvus accessibility contrast on|off`

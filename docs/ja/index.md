@@ -412,3 +412,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+ランチャーはデスクトップのアニメーション設定に従います。ランチャーだけの動きを減らすこともできます。
+
+`argvus accessibility contrast on|off`

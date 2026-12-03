@@ -430,3 +430,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+Başlatıcı, masaüstünün animasyon ayarına uyar. Hareketi yalnızca başlatıcıda da azaltabilirsiniz.
+
+`argvus accessibility contrast on|off`

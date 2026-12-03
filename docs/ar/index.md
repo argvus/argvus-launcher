@@ -484,3 +484,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+يتبع المشغّل إعداد الحركة المخفّضة لسطح المكتب، مع إمكانية تقليل الحركة في المشغّل وحده.
+
+`argvus accessibility contrast on|off`

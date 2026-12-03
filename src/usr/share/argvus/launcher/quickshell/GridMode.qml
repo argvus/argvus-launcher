@@ -56,7 +56,7 @@ Item {
         Keys.onEscapePressed: mode.launcher.back()
         Behavior on opacity {
             NumberAnimation {
-                duration: mode.launcher.preferences.reduced_motion ? 0 : 100
+                duration: mode.launcher.reducedMotion ? 0 : 100
             }
         }
         MouseArea {

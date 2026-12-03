@@ -22,6 +22,10 @@ ShellRoot {
     property string queryText: ""
     property string category: ""
     property var results: []
+    property bool highContrast: false
+    property bool desktopAnimationsEnabled: true
+    readonly property bool reducedMotion: !desktopAnimationsEnabled || preferences.reduced_motion
+
     property var preferences: ({
             sources: [],
             favorites: [],
@@ -37,11 +41,11 @@ ShellRoot {
     readonly property string configHome: Quickshell.env("ARGVUS_CONFIG_HOME") || StandardPaths.writableLocation(StandardPaths.GenericConfigLocation)
     readonly property string dataHome: Quickshell.env("ARGVUS_DATA_HOME") || configHome + "/argvus/data"
     readonly property string systemRoot: Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus"
-    readonly property color background: themeObject ? themeObject.background : palette.window
-    readonly property color foreground: themeObject ? themeObject.foreground : palette.windowText
-    readonly property color muted: themeObject ? themeObject.muted : palette.placeholderText
-    readonly property color accent: themeObject ? themeObject.accent : palette.highlight
-    readonly property color selected: themeObject ? themeObject.selected : palette.alternateBase
+    readonly property color background: highContrast ? "#000000" : (themeObject ? themeObject.background : palette.window)
+    readonly property color foreground: highContrast ? "#ffffff" : (themeObject ? themeObject.foreground : palette.windowText)
+    readonly property color muted: highContrast ? "#cdcdcd" : (themeObject ? themeObject.muted : palette.placeholderText)
+    readonly property color accent: highContrast ? "#ffdf70" : (themeObject ? themeObject.accent : palette.highlight)
+    readonly property color selected: highContrast ? "#404040" : (themeObject ? themeObject.selected : palette.alternateBase)
     readonly property int radius: themeObject ? themeObject.radius : 0
     readonly property int controlHeight: 40
     readonly property int rowHeight: 48
@@ -355,6 +359,26 @@ ShellRoot {
         }
     }
     FileView {
+        path: root.configHome + "/argvus/config/effects.json"
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onTextChanged: {
+            try {
+                const effects = JSON.parse(text());
+                root.desktopAnimationsEnabled = effects.animations !== false;
+                root.highContrast = effects.high_contrast === true;
+            } catch (error) {
+                root.desktopAnimationsEnabled = true;
+                root.highContrast = false;
+            }
+        }
+        onLoadFailed: {
+            root.desktopAnimationsEnabled = true;
+            root.highContrast = false;
+        }
+    }
+    FileView {
         id: iconMode
         path: root.dataHome + "/.gtk-mode"
         printErrors: false
@@ -559,7 +583,7 @@ ShellRoot {
                     opacity: root.opened ? 1 : 0
                     Behavior on opacity {
                         NumberAnimation {
-                            duration: root.preferences.reduced_motion ? 0 : 100
+                            duration: root.reducedMotion ? 0 : 100
                         }
                     }
                     MouseArea {
@@ -700,6 +724,10 @@ ShellRoot {
                             onCurrentIndexChanged: root.selectedIndex = currentIndex
                             delegate: Item {
                                 id: resultRow
+                                Accessible.role: Accessible.ListItem
+                                Accessible.name: resultRow.modelData.title || resultRow.modelData.label || ""
+                                Accessible.selected: view.currentIndex === resultRow.index
+                                Accessible.onPressAction: root.choose(resultRow.index)
                                 readonly property int groupHeight: index <= 0 || !root.results[index - 1] || root.results[index - 1].category !== resultRow.modelData.category ? 30 : 0
                                 required property var modelData
                                 required property int index

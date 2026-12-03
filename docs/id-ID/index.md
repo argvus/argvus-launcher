@@ -443,3 +443,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+Peluncur mengikuti pengaturan animasi desktop. Anda juga dapat mengurangi gerakan hanya di peluncur.
+
+`argvus accessibility contrast on|off`

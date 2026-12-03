@@ -48,6 +48,11 @@ Item {
             id: cell
             required property var modelData
             required property int index
+            Accessible.role: Accessible.ListItem
+            Accessible.name: cell.modelData.title
+            Accessible.description: cell.modelData.description || ""
+            Accessible.selected: view.currentIndex === cell.index
+            Accessible.onPressAction: grid.activated(cell.index)
             width: view.cellWidth
             height: view.cellHeight
             Rectangle {

@@ -422,3 +422,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+O lançador segue a definição de animações do ambiente de trabalho. Também pode reduzir o movimento apenas no lançador.
+
+`argvus accessibility contrast on|off`

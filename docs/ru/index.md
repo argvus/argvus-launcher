@@ -412,3 +412,7 @@ argvus launcher --gui
 argvus snippets --tui
 argvus snippets --gui
 ```
+
+Лаунчер учитывает настройку анимации рабочего стола. Движение можно уменьшить и только в лаунчере.
+
+`argvus accessibility contrast on|off`
