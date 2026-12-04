@@ -426,3 +426,5 @@ argvus snippets --gui
 O launcher segue o ajuste de animações do desktop. Também é possível reduzir o movimento apenas no launcher.
 
 `argvus accessibility contrast on|off`
+
+Os aplicativos abertos são atualizados ao alternar o Alto contraste. Desativá-lo restaura a aparência configurada.

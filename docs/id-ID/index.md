@@ -447,3 +447,5 @@ argvus snippets --gui
 Peluncur mengikuti pengaturan animasi desktop. Anda juga dapat mengurangi gerakan hanya di peluncur.
 
 `argvus accessibility contrast on|off`
+
+Aplikasi yang terbuka diperbarui saat kontras tinggi diubah. Menonaktifkannya memulihkan tampilan yang telah dikonfigurasi.

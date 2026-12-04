@@ -434,3 +434,5 @@ argvus snippets --gui
 Başlatıcı, masaüstünün animasyon ayarına uyar. Hareketi yalnızca başlatıcıda da azaltabilirsiniz.
 
 `argvus accessibility contrast on|off`
+
+Yüksek kontrast değiştirildiğinde açık uygulamalar güncellenir. Kapatıldığında yapılandırılmış görünüm geri yüklenir.

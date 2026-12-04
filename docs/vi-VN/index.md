@@ -437,3 +437,5 @@ argvus snippets --gui
 Trình khởi chạy tuân theo cài đặt hiệu ứng của môi trường máy tính. Bạn cũng có thể giảm chuyển động riêng cho trình khởi chạy.
 
 `argvus accessibility contrast on|off`
+
+Các ứng dụng đang mở cập nhật khi chế độ tương phản cao thay đổi. Tắt chế độ này sẽ khôi phục giao diện đã cấu hình.

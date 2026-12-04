@@ -425,3 +425,5 @@ argvus snippets --gui
 The launcher follows the desktop animation setting. You can also reduce motion in the launcher alone.
 
 `argvus accessibility contrast on|off`
+
+Open applications update when you toggle High Contrast. Turning it off restores the configured appearance.

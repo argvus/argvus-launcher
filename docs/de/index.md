@@ -416,3 +416,5 @@ argvus snippets --gui
 Der Launcher berücksichtigt die Einstellung für reduzierte Bewegung des Desktops. Bewegungen lassen sich auch nur im Launcher reduzieren.
 
 `argvus accessibility contrast on|off`
+
+Geöffnete Anwendungen werden beim Umschalten des hohen Kontrasts aktualisiert. Beim Ausschalten wird das konfigurierte Erscheinungsbild wiederhergestellt.

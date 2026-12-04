@@ -132,6 +132,8 @@ Item {
                 rightPadding: 14
                 color: mode.launcher.foreground
                 placeholderTextColor: mode.launcher.muted
+                selectionColor: mode.launcher.highContrast ? mode.launcher.accent : palette.highlight
+                selectedTextColor: mode.launcher.highContrast ? mode.launcher.background : palette.highlightedText
                 placeholderText: mode.launcher.tr(mode.launcher.submenu ? "choose_device" : "placeholder")
                 background: Rectangle {
                     color: mode.launcher.selected

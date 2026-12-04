@@ -416,3 +416,5 @@ argvus snippets --gui
 启动器遵循桌面的动画设置。你也可以仅减少启动器中的动态效果。
 
 `argvus accessibility contrast on|off`
+
+切换高对比度时，已打开的应用会更新。关闭后恢复已配置的外观。

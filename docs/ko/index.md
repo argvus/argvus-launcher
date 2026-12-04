@@ -416,3 +416,5 @@ argvus snippets --gui
 런처는 데스크톱의 애니메이션 설정을 따릅니다. 런처에서만 움직임을 줄일 수도 있습니다.
 
 `argvus accessibility contrast on|off`
+
+고대비를 전환하면 열려 있는 앱의 표시가 갱신됩니다. 끄면 설정된 모양으로 돌아갑니다.

@@ -426,3 +426,5 @@ argvus snippets --gui
 O lançador segue a definição de animações do ambiente de trabalho. Também pode reduzir o movimento apenas no lançador.
 
 `argvus accessibility contrast on|off`
+
+As aplicações abertas são atualizadas ao alternar o Alto contraste. Desativá-lo repõe a aparência configurada.

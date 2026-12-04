@@ -22,8 +22,16 @@ ShellRoot {
     property string queryText: ""
     property string category: ""
     property var results: []
-    property bool highContrast: false
-    property bool desktopAnimationsEnabled: true
+    readonly property var desktopEffects: {
+        const contents = effectsFile.text();
+        try {
+            return JSON.parse(contents) ?? {};
+        } catch (error) {
+            return {};
+        }
+    }
+    readonly property bool highContrast: desktopEffects.high_contrast === true
+    readonly property bool desktopAnimationsEnabled: desktopEffects.animations !== false
     readonly property bool reducedMotion: !desktopAnimationsEnabled || preferences.reduced_motion
 
     property var preferences: ({
@@ -51,7 +59,8 @@ ShellRoot {
     readonly property int rowHeight: 48
     property string textFont: Qt.application.font.family
     property int windowRadius: radius
-    property int borderWidth: 1
+    property int configuredBorderWidth: 1
+    readonly property int borderWidth: highContrast ? Math.max(1, configuredBorderWidth) : configuredBorderWidth
     readonly property bool home: queryText.trim() === "" && category === "" && !submenu
     readonly property string displayMode: {
         const mode = preferences && preferences.display_mode ? preferences.display_mode : "classic";
@@ -361,24 +370,11 @@ ShellRoot {
         }
     }
     FileView {
+        id: effectsFile
         path: root.configHome + "/argvus/config/effects.json"
         printErrors: false
         watchChanges: true
         onFileChanged: reload()
-        onTextChanged: {
-            try {
-                const effects = JSON.parse(text());
-                root.desktopAnimationsEnabled = effects.animations !== false;
-                root.highContrast = effects.high_contrast === true;
-            } catch (error) {
-                root.desktopAnimationsEnabled = true;
-                root.highContrast = false;
-            }
-        }
-        onLoadFailed: {
-            root.desktopAnimationsEnabled = true;
-            root.highContrast = false;
-        }
     }
     FileView {
         id: iconMode
@@ -467,7 +463,7 @@ ShellRoot {
             const configuredRounding = Number(settings.rounding);
             const configuredThickness = Number(settings.thickness);
             root.windowRadius = settings.rounded === "1" ? Math.max(2, Math.min(10, Number.isFinite(configuredRounding) ? configuredRounding : root.radius)) : 0;
-            root.borderWidth = Math.max(0, Math.min(10, Number.isFinite(configuredThickness) ? configuredThickness : 1));
+            root.configuredBorderWidth = Math.max(0, Math.min(10, Number.isFinite(configuredThickness) ? configuredThickness : 1));
         }
     }
     FileView {
@@ -665,6 +661,8 @@ ShellRoot {
                                 rightPadding: 12
                                 color: root.foreground
                                 placeholderTextColor: root.muted
+                                selectionColor: root.highContrast ? root.accent : search.palette.highlight
+                                selectedTextColor: root.highContrast ? root.background : search.palette.highlightedText
                                 placeholderText: root.submenu ? root.tr("choose_device") : root.tr("placeholder")
                                 background: Rectangle {
                                     color: root.selected

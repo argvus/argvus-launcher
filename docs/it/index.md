@@ -416,3 +416,5 @@ argvus snippets --gui
 Il lanciatore rispetta l’impostazione delle animazioni del desktop. Puoi anche ridurre il movimento nel solo lanciatore.
 
 `argvus accessibility contrast on|off`
+
+Le applicazioni aperte si aggiornano quando si cambia il contrasto elevato. Disattivandolo si ripristina l’aspetto configurato.

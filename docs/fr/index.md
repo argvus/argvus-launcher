@@ -417,3 +417,5 @@ argvus snippets --gui
 Le lanceur respecte le réglage d’animation du bureau. Vous pouvez aussi réduire les animations uniquement dans le lanceur.
 
 `argvus accessibility contrast on|off`
+
+Les applications ouvertes se mettent à jour lorsque le contraste élevé change. Sa désactivation rétablit l’apparence configurée.
