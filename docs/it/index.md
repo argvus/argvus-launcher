@@ -346,7 +346,6 @@ Il pacchetto `argvus-launcher` è indipendente dall'architettura e installa:
 
 Dipendenze richieste: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` e `pinentry` (che fornisce `pinentry-gtk`). Dipendenze opzionali: `openssh`, per il selettore SSH e il gestore di chiavi SSH; `lazygit` e `gitui`, per il TUI di git.
 
-
 ## Risoluzione dei problemi
 
 | Sintomo | Causa e soluzione |
@@ -368,8 +367,6 @@ Dipendenze richieste: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `
 | `argvus` (`argvus widget-telemetry`) | Legge il progetto attivo scritto da `argvus projects`. |
 | `argvus` (`argvus i18n`) | Fornisce i messaggi tradotti utilizzati dagli script del launcher. |
 | `argvus` (`argvus control-center`) | Modifica la lista dei progetti tramite `argvus projects`. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -418,3 +415,5 @@ Il lanciatore rispetta l’impostazione delle animazioni del desktop. Puoi anche
 `argvus accessibility contrast on|off`
 
 Le applicazioni aperte si aggiornano quando si cambia il contrasto elevato. Disattivandolo si ripristina l’aspetto configurato.
+
+La griglia a schermo intero occupa tutto lo schermo con lo sfondo scelto in ARGVUS Appearance. Lo sfondo viene mostrato con la tonalità e la trasparenza configurate per il launcher; la sfocatura globale viene applicata se attiva. La griglia resta sulla superficie layer-shell nativa.

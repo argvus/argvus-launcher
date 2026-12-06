@@ -346,7 +346,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 Необходимые зависимости: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` и `pinentry` (который предоставляет `pinentry-gtk`). Необязательные зависимости: `openssh` для SSH-пикера и менеджера SSH-ключей; `lazygit` и `gitui` для git TUI.
 
-
 ## Устранение неполадок
 
 | Симптом | Причина и решение |
@@ -368,8 +367,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 | `argvus` (`argvus widget-telemetry`) | Считывает активный проект, записанный `argvus projects`. |
 | `argvus` (`argvus i18n`) | Предоставляет переведённые сообщения, используемые скриптами запуска. |
 | `argvus` (`argvus control-center`) | Редактирует список проектов через `argvus projects`. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -418,3 +415,5 @@ argvus snippets --gui
 `argvus accessibility contrast on|off`
 
 Открытые приложения обновляются при переключении высокой контрастности. Отключение восстанавливает настроенный внешний вид.
+
+Полноэкранная сетка занимает весь экран и показывает обои, выбранные в ARGVUS Appearance. К обоям применяются заданные оттенок и прозрачность лаунчера; глобальное размытие включается, если оно разрешено. Сетка остаётся на нативной поверхности layer-shell.

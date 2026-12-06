@@ -3,7 +3,6 @@ title: Trình khởi chạy và tìm kiếm
 description: Trình khởi chạy và tìm kiếm — Quickshell/QML + Rust.
 ---
 
-
 - trình khởi chạy ứng dụng (`SUPER + D`);
 - trình chuyển đổi dự án, trình chọn SSH và trình chọn đoạn mã (`argvus projects`, `argvus ssh`, `argvus snippets`);
 - trình quản lý khóa SSH (`argvus keys`), tạo, liệt kê, tải và xóa các cặp khóa;
@@ -26,7 +25,6 @@ Các phím tắt được khai báo bởi `argvus-hyprland`. Gói này cung cấ
 | `SUPER + C` | Máy tính | `argvus calculator` | Máy tính |
 
 ## Trình khởi chạy và tìm kiếm
-
 
 Trình khởi chạy dùng bố cục TUI gọn: chữ đơn cách, tìm kiếm và danh mục thẳng hàng, mục yêu thích gọn và phần trợ giúp riêng bên dưới. Độ dày và bo góc viền theo thiết lập ARGVUS hiện hành.
 
@@ -367,7 +365,6 @@ Gói `argvus-launcher` là không phụ thuộc kiến trúc và cài đặt:
 
 Các phụ thuộc bắt buộc: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` và `pinentry` (cung cấp `pinentry-gtk`). Các phụ thuộc tùy chọn: `openssh`, cho trình chọn SSH và trình quản lý khóa SSH; `lazygit` và `gitui`, cho giao diện TUI của git.
 
-
 ## Khắc phục sự cố
 
 | Triệu chứng | Nguyên nhân và cách khắc phục |
@@ -389,8 +386,6 @@ Các phụ thuộc bắt buộc: `argvus-session`, `argvus-appearance`, `argvus`
 | `argvus` (`argvus widget-telemetry`) | Đọc dự án đang hoạt động được viết bởi `argvus projects`. |
 | `argvus` (`argvus i18n`) | Cung cấp các thông báo đã dịch được sử dụng bởi tập lệnh khởi chạy. |
 | `argvus` (`argvus control-center`) | Chỉnh sửa danh sách dự án thông qua `argvus projects`. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -439,3 +434,5 @@ Trình khởi chạy tuân theo cài đặt hiệu ứng của môi trường m�
 `argvus accessibility contrast on|off`
 
 Các ứng dụng đang mở cập nhật khi chế độ tương phản cao thay đổi. Tắt chế độ này sẽ khôi phục giao diện đã cấu hình.
+
+Lưới toàn màn hình phủ kín màn hình bằng hình nền được chọn trong ARGVUS Appearance. Hình nền hiển thị với sắc độ và độ trong suốt của trình khởi chạy đã cấu hình; hiệu ứng làm mờ toàn cục được áp dụng nếu bật. Lưới vẫn nằm trên bề mặt layer-shell gốc.

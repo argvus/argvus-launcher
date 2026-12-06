@@ -14,6 +14,7 @@ depends=(
   'jq'
   'hyprland'
   'libnotify'
+  'kimageformats'
   'quickshell'
   'qt6-declarative'
   'wl-clipboard'

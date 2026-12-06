@@ -346,7 +346,6 @@ Das Paket `argvus-launcher` ist architekturunabhängig und installiert:
 
 Erforderliche Abhängigkeiten: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` und `pinentry` (welches `pinentry-gtk` bereitstellt). Optionale Abhängigkeiten: `openssh`, für den SSH-Auswähler und den SSH-Schlüsselmanager; `lazygit` und `gitui`, für die git-TUI.
 
-
 ## Fehlerbehebung
 
 | Symptom | Ursache und Lösung |
@@ -368,8 +367,6 @@ Erforderliche Abhängigkeiten: `argvus-session`, `argvus-appearance`, `argvus`, 
 | `argvus` (`argvus widget-telemetry`) | Liest das aktive Projekt, das von `argvus projects` geschrieben wurde. |
 | `argvus` (`argvus i18n`) | Stellt die übersetzten Nachrichten bereit, die von den Launcher-Skripten verwendet werden. |
 | `argvus` (`argvus control-center`) | Bearbeitet die Projektliste über `argvus projects`. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -418,3 +415,5 @@ Der Launcher berücksichtigt die Einstellung für reduzierte Bewegung des Deskto
 `argvus accessibility contrast on|off`
 
 Geöffnete Anwendungen werden beim Umschalten des hohen Kontrasts aktualisiert. Beim Ausschalten wird das konfigurierte Erscheinungsbild wiederhergestellt.
+
+Das Vollbildraster füllt den Bildschirm mit dem in ARGVUS Appearance ausgewählten Hintergrundbild. Es zeigt den Hintergrund mit der eingestellten Launcher-Tönung und Transparenz; die globale Unschärfe wird angewendet, wenn sie aktiviert ist. Das Raster bleibt auf der nativen layer-shell-Oberfläche.

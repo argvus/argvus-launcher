@@ -358,7 +358,6 @@ O pacote `argvus-launcher` é independente de arquitetura e instala:
 
 Dependências obrigatórias: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` e `pinentry` (que fornece o `pinentry-gtk`). Dependências opcionais: `openssh`, para o seletor SSH e o gestor de chaves; `lazygit` e `gitui`, para a TUI de git.
 
-
 ## Solução de problemas
 
 | Sintoma | Causa e solução |
@@ -380,8 +379,6 @@ Dependências obrigatórias: `argvus-session`, `argvus-appearance`, `argvus`, `b
 | `argvus` (`argvus widget-telemetry`) | Lê o projeto ativo gravado pelo `argvus projects`. |
 | `argvus` (`argvus i18n`) | Fornece as mensagens traduzidas usadas pelos scripts do launcher. |
 | `argvus` (`argvus control-center`) | Edita a lista de projetos por meio do `argvus projects`. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -428,3 +425,5 @@ O lançador segue a definição de animações do ambiente de trabalho. Também 
 `argvus accessibility contrast on|off`
 
 As aplicações abertas são atualizadas ao alternar o Alto contraste. Desativá-lo repõe a aparência configurada.
+
+A grelha em ecrã inteiro ocupa todo o ecrã com o wallpaper selecionado em ARGVUS Appearance. Apresenta o wallpaper com a tonalidade e transparência configuradas para o lançador; aplica o desfoque global quando está ativado. A grelha permanece na superfície nativa layer-shell.

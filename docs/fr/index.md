@@ -346,7 +346,6 @@ Le paquet `argvus-launcher` est indépendant de l'architecture et installe :
 
 Dépendances requises : `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` et `pinentry` (qui fournit `pinentry-gtk`). Dépendances optionnelles : `openssh`, pour le sélecteur SSH et le gestionnaire de clés SSH ; `lazygit` et `gitui`, pour le TUI git.
 
-
 ## Dépannage
 
 | Symptôme | Cause et solution |
@@ -369,8 +368,6 @@ Dépendances requises : `argvus-session`, `argvus-appearance`, `argvus`, `bash`,
 | `argvus` (`argvus widget-telemetry`) | Lit le projet actif écrit par `argvus projects`. |
 | `argvus` (`argvus i18n`) | Fournit les messages traduits utilisés par les scripts du lanceur. |
 | `argvus` (`argvus control-center`) | Modifie la liste des projets via `argvus projects`. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -419,3 +416,5 @@ Le lanceur respecte le réglage d’animation du bureau. Vous pouvez aussi rédu
 `argvus accessibility contrast on|off`
 
 Les applications ouvertes se mettent à jour lorsque le contraste élevé change. Sa désactivation rétablit l’apparence configurée.
+
+La grille plein écran occupe tout l’écran avec le fond d’écran choisi dans ARGVUS Appearance. Elle affiche ce fond avec la teinte et la transparence configurées pour le lanceur ; le flou global est appliqué s’il est activé. La grille reste sur la surface native layer-shell.

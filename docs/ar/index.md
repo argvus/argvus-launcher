@@ -3,7 +3,6 @@ title: المشغّل والبحث
 description: المشغّل والبحث — Quickshell/QML + Rust.
 ---
 
-
 -                                            ؛(`SUPER + D`) ﺕﺎﻘﻴﺒﻄﺘﻟﺍ ﻞﻐﺸﻣ
 - ;(`argvus projects`، `argvus ssh`، `argvus snippets`) ﺕﺎﺻﺎﺼﻘﻟﺍ ﻲﻘﺘﻨﻣﻭ SSH
 - ؛ﺢﻴﺗﺎﻔﻤﻟﺍ ﺝﺍﻭﺯﺃ ﻑﺬﺤﻳﻭ ﻞّﻤﺤﻳﻭ ﺽﺮﻌﻳﻭ ﺊﺸﻨﻳ ﻱﺬﻟﺍ ،SSH (`argvus keys`) ﺢﻴﺗﺎﻔﻣ ﺮﻳ
@@ -26,7 +25,6 @@ description: المشغّل والبحث — Quickshell/QML + Rust.
 | `SUPER + C` | حاسبة | `argvus calculator` | حاسبة |
 
 ## المشغّل والبحث
-
 
 يستخدم المشغّل تخطيط TUI مدمجًا بخط ثابت العرض وبحث وفئات متراصة ومفضلة مدمجة وتذييل مساعدة منفصل. تتبع سماكة الحدود واستدارتها إعدادات ARGVUS الحالية.
 
@@ -51,28 +49,18 @@ Quickshell: `launcher/Theme.qml`
 
 ##                                                            ﻲﻓﻭﺭ ﺕﺎﻤﻴﺛﻭ ﺕﺍﺩﺍﺪﻋﺇ
 
-
 | ملف | الدور |
 | --- | --- |
 
 ﺩ
 
-
-
-
-
 .ﺔﺨﺴﻨﻟﺍ ءﺎﺸﻧﺈﺑ ﺮﻬﻈﻤﻟﺍ ﻲﻓ ﻝﻭﻷ﻿ﺍ ﺮﻴ
 
 ### ﺔﻤﺴﻟﺍ ﺮﻴﻴﻐﺗ
 
-
-
-
 ##                                               (`SUPER + O`) ﻉﻭﺮﺸﻤﻟﺍ ﻝﺪﺒﻣ
 
 `argvus projects` (`SUPER + O` ﻊﻣ ،Hyprland ﻲﻓ ﺔﺻﺎﺨﻟﺍ ﻪﻠﻤﻋ ﺔﺣﺎﺴﻣ ﻲﻓ ﺩﺪﺤﻤﻟﺍ ﻉﻭﺮﺸﻤﻟﺍ ﺢﺘﻔﻳﻭ ﺎﻬﺘﻔﺿﺃ ﻲﺘﻟﺍ ﻊﻳﺭﺎﺸﻤﻟ`argvus terminal`   .ﻂﻘﻓ ﺎﻬﻴﻠﻋ ﺰﻴﻛﺮﺘﻟﺍ ﺮﺼﺘﻘﻳ ،ﻞﻌﻔﻟﺎﺑ ﺓﺩﻮﺟﻮﻣ ﻉﻭﺮﺸﻤﻟﺍ ﻞﻤﻋ ﺔﺣﺎﺴﻣ ﻥﺎﻛ ﺍﺫﺇ .ﻪﻠﻴﻟﺩ ﻲﻓ
-
-
 
 قائمة المشاريع الفعالة محددة بـ 9، نظرًا لأن هذا هو كل مشاريع argvus المفتوحة <الرقم أو اسم الدليل> SUPER + ALT + 9 `SUPER + ALT + 1` `SUPER + ALT + 9` `argvus projects open <number or directory name>` `SUPER + ALT + 1..9` يمكن معالجتها. `argvus projects add` (وصفحة المشاريع في مركز التحكم، التي تستدعيها) يرفض إضافة مشروع أو جذر من شأنه أن يدفع الإجمالي إلى ما بعد 9، ويبلغ عن الخطأ بدلاً من ذلك.
 
@@ -125,8 +113,6 @@ Host myhost
 1. اضغط على `SUPER + ALT + S`.
 2.                               .ﻢﻬﺴﻟﺍ ﺢﻴﺗﺎﻔﻣ ﻡﺪﺨﺘﺳﺍ ﻭﺃ ،ﻒﻴﻀﻤﻟﺍ ﻢﺳﺍ ﻦﻣ ﺍًءﺰﺟ ﺐﺘﻛﺍ
 3.                    . `Enter` `ssh <host>` ﻞﻐﺸﻳﻭ ﻑﺮﻄﻟﺍ ﺢﺘﻔﻳ . `ssh exited with status 0. Press Enter to close.` `Enter` ﻂﻐﺿﺍ
-
-
 
 ### القواعد
 
@@ -390,7 +376,6 @@ The package
 
  is architecture-independent and installs:
 
-
 Required dependencies:
 
 ,
@@ -417,8 +402,6 @@ Required dependencies:
 
 ,
 
-
-
 ## استكشاف الأخطاء وإصلاحها
 
 | العَرَض | السبب والإصلاح |
@@ -440,8 +423,6 @@ Required dependencies:
 | `argvus` (`argvus widget-telemetry`) | يقرأ المشروع النشط الذي كتبه `argvus projects`. |
 | `argvus` (`argvus i18n`                    | .ﻞﻐﺸﻤﻟﺍ ﺕﺎﺘﺒﻳﺮﻜﺳ ﺎﻬﻣﺪﺨﺘﺴﺗ ﻲﺘﻟﺍ ﺔﻤﺟﺮﺘﻤﻟﺍ ﻞﺋﺎﺳﺮﻟﺍ ﺮﻓﻮﻳ | (
 | `argvus` (`argvus control-center`) | يقوم بتحرير قائمة المشاريع من خلال `argvus projects`. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -490,3 +471,5 @@ argvus snippets --gui
 `argvus accessibility contrast on|off`
 
 تتحدث التطبيقات المفتوحة عند تبديل التباين العالي. يؤدي إيقافه إلى استعادة المظهر المهيأ.
+
+تملأ شبكة ملء الشاشة الشاشة بخلفية ARGVUS المحددة في إعدادات المظهر. تُعرض الخلفية مع صبغة المشغّل وشفافيته المضبوطتين، ويُطبّق التمويه العام عند تفعيله. وتظل الشبكة على سطح layer-shell الأصلي.

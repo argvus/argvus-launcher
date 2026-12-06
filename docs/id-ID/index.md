@@ -3,7 +3,6 @@ title: Peluncur dan Pencarian
 description: Peluncur dan Pencarian — Quickshell/QML + Rust.
 ---
 
-
 - peluncur aplikasi (`SUPER + D`);
 - pengalih proyek, pemilih SSH dan pemilih snippet (`argvus projects`, `argvus ssh`, `argvus snippets`);
 - pengelola kunci SSH (`argvus keys`), yang membuat, mencantumkan, memuat dan menghapus pasangan kunci;
@@ -26,7 +25,6 @@ Pintasan dideklarasikan oleh `argvus-hyprland`. Paket ini menyediakan perintah-p
 | `SUPER + C` | Kalkulator | `argvus calculator` | Kalkulator |
 
 ## Peluncur dan Pencarian
-
 
 Launcher memakai tata letak TUI ringkas: teks monospace, pencarian dan kategori sejajar, favorit ringkas serta bantuan terpisah di bawah. Ketebalan dan lengkungan bingkai mengikuti pengaturan ARGVUS aktif.
 
@@ -377,7 +375,6 @@ Paket `argvus-launcher` bersifat independen terhadap arsitektur dan menginstal:
 
 Dependensi yang dibutuhkan: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` dan `pinentry` (yang menyediakan `pinentry-gtk`). Dependensi opsional: `openssh`, untuk pemilih SSH dan manajer kunci SSH; `lazygit` dan `gitui`, untuk TUI git.
 
-
 ## Pemecahan masalah
 
 | Gejala | Penyebab dan perbaikan |
@@ -399,8 +396,6 @@ Dependensi yang dibutuhkan: `argvus-session`, `argvus-appearance`, `argvus`, `ba
 | `argvus` (`argvus widget-telemetry`) | Membaca proyek aktif yang ditulis oleh `argvus projects`. |
 | `argvus` (`argvus i18n`) | Menyediakan pesan yang diterjemahkan yang digunakan oleh skrip peluncur. |
 | `argvus` (`argvus control-center`) | Mengedit daftar proyek melalui `argvus projects`. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -449,3 +444,5 @@ Peluncur mengikuti pengaturan animasi desktop. Anda juga dapat mengurangi geraka
 `argvus accessibility contrast on|off`
 
 Aplikasi yang terbuka diperbarui saat kontras tinggi diubah. Menonaktifkannya memulihkan tampilan yang telah dikonfigurasi.
+
+Grid Layar Penuh memenuhi layar dengan wallpaper yang dipilih di ARGVUS Appearance. Wallpaper ditampilkan dengan rona dan transparansi launcher yang dikonfigurasi; blur global diterapkan jika aktif. Grid tetap berada di permukaan layer-shell native.

@@ -3,7 +3,6 @@ title: লঞ্চার ও অনুসন্ধান
 description: লঞ্চার ও অনুসন্ধান — Quickshell/QML + Rust.
 ---
 
-
 - অ্যাপ্লিকেশন লঞ্চার (`SUPER + D`);
 - রফি কনফিগারেশন এবং থিমগুলি যা প্রতিটি ARGVUS রফি মেনু দ্বারা শেয়ার করা হয়;
 - প্রজেক্ট সুইচার, এসএসএইচ পিকার এবং স্নিপেট পিকার (`argvus projects`, `argvus ssh`, `argvus snippets`);
@@ -27,7 +26,6 @@ description: লঞ্চার ও অনুসন্ধান — Quickshell/Q
 | `SUPER + C` | ক্যালকুলেটর | `argvus calculator` | ক্যালকুলেটর |
 
 ## লঞ্চার ও অনুসন্ধান
-
 
 লঞ্চারে কমপ্যাক্ট TUI বিন্যাস রয়েছে: মনোস্পেস লেখা, সারিবদ্ধ অনুসন্ধান ও বিভাগ, ছোট প্রিয় বোতাম এবং আলাদা সহায়তা ফুটার। বর্ডারের পুরুত্ব ও গোলাকার কোণ সক্রিয় ARGVUS সেটিং অনুসরণ করে।
 
@@ -356,7 +354,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 প্রয়োজনীয় নির্ভরতা: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` এবং `pinentry` (যা `pinentry-gtk` প্রদান করে)। ঐচ্ছিক নির্ভরতা: `openssh`, SSH পিকার এবং SSH কী ম্যানেজারের জন্য; `lazygit` এবং `gitui`, git TUI-এর জন্য।
 
-
 ## সমস্যা সমাধান
 
 | উপসর্গ | কারণ এবং সংশোধন |
@@ -379,8 +376,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 | `argvus` (`argvus widget-telemetry`) | `argvus projects` দ্বারা লিখিত সক্রিয় প্রকল্প পড়ে। |
 | `argvus` (`argvus i18n`) | লঞ্চার স্ক্রিপ্টগুলিতে ব্যবহৃত অনুবাদিত বার্তাগুলি সরবরাহ করে। |
 | `argvus` (`argvus control-center`) | `argvus projects` এর মাধ্যমে প্রকল্প তালিকা সম্পাদনা করে। |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -429,3 +424,5 @@ argvus snippets --gui
 `argvus accessibility contrast on|off`
 
 উচ্চ কনট্রাস্টের সেটিং বদলালে খোলা অ্যাপগুলি হালনাগাদ হয়। এটি বন্ধ করলে নির্ধারিত চেহারা ফিরে আসে।
+
+Fullscreen Grid পর্দাজুড়ে ARGVUS Appearance-এ নির্বাচিত ওয়ালপেপার দেখায়। ওয়ালপেপারে কনফিগার করা লঞ্চার টিন্ট ও স্বচ্ছতা প্রয়োগ হয়; গ্লোবাল ব্লার চালু থাকলে সেটিও প্রয়োগ হয়। গ্রিডটি নেটিভ layer-shell সারফেসেই থাকে.

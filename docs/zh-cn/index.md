@@ -344,8 +344,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 - `argvus launcher`、`argvus-snippets`、`argvus-ssh` 和 `argvus-git`，在同一目录下；
 
-
-
 ## 故障排解
 
 | 症状 | 原因与解决方法 |
@@ -368,8 +366,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 | `argvus` (`argvus widget-telemetry`) | 读取由 `argvus projects` 写入的活动项目。 |
 | `argvus` (`argvus i18n`) | 提供启动器脚本使用的已翻译消息。 |
 | `argvus` (`argvus control-center`) | 通过 `argvus projects` 编辑项目列表。 |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -418,3 +414,5 @@ argvus snippets --gui
 `argvus accessibility contrast on|off`
 
 切换高对比度时，已打开的应用会更新。关闭后恢复已配置的外观。
+
+全屏网格使用 ARGVUS Appearance 中选定的壁纸铺满屏幕。壁纸会应用已配置的启动器色调和透明度；启用全局模糊时也会应用模糊效果。网格仍显示在原生 layer-shell 表面上。

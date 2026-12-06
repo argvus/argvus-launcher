@@ -49,7 +49,6 @@ description: ランチャーと検索 — Quickshell/QML + Rust.
 
 Quickshell: `launcher/Theme.qml`
 
-
 ## プロジェクトスイッチャー (`SUPER + O`)
 
 `argvus projects`（`SUPER + O`）は、追加したプロジェクトを一覧表示し、選択したプロジェクトを独自のHyprlandワークスペースで開き、そのディレクトリ内に`argvus terminal`があります。プロジェクトのワークスペースが既に存在する場合、スイッチャーはそれにフォーカスするだけです。
@@ -345,7 +344,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 必要な依存関係: `argvus-session`、`argvus-appearance`、`argvus`、`bash`、`jq`、`hyprland`、`libnotify`、`wl-clipboard`、`wtype`、`gnupg`、および`pinentry`（`pinentry-gtk`を提供）。オプションの依存関係: SSHピッカーおよびSSHキー管理用の`openssh`; git TUI用の`lazygit`および`gitui`。
 
-
 ## トラブルシューティング
 
 | 症状 | 原因と解決方法 |
@@ -368,8 +366,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 | `argvus` (`argvus widget-telemetry`) | `argvus projects`によって書き込まれたアクティブプロジェクトを読み取ります。 |
 | `argvus` (`argvus i18n`) | ランチャースクリプトで使用される翻訳済みメッセージを提供します。 |
 | `argvus` (`argvus control-center`) | `argvus projects`を通じてプロジェクトリストを編集します。 |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -418,3 +414,5 @@ argvus snippets --gui
 `argvus accessibility contrast on|off`
 
 ハイコントラストを切り替えると、開いているアプリの表示が更新されます。無効にすると設定済みの外観に戻ります。
+
+全画面グリッドは ARGVUS Appearance で選択した壁紙を画面全体に表示します。設定されたランチャーの色合いと透明度を壁紙に適用し、グローバルブラーが有効な場合はぼかしも適用します。グリッドはネイティブの layer-shell サーフェス上に表示されます。

@@ -3,7 +3,6 @@ title: Başlatıcı ve Arama
 description: Başlatıcı ve Arama — Quickshell/QML + Rust.
 ---
 
-
 - uygulama başlatıcıyı (`SUPER + D`);
 - proje değiştirici, SSH seçici ve snippet seçici (`argvus projects`, `argvus ssh`, `argvus snippets`);
 - SSH anahtar yöneticisi (`argvus keys`), anahtar çiftlerini oluşturur, listeler, yükler ve siler;
@@ -26,7 +25,6 @@ Kısayollar `argvus-hyprland` tarafından beyan edilmiştir. Bu paket, komutlar�
 | `SUPER + C` | Hesap Makinesi | `argvus calculator` | Hesap Makinesi |
 
 ## Başlatıcı ve Arama
-
 
 Başlatıcı; eş aralıklı metin, hizalanmış arama ve kategoriler, kompakt favoriler ve ayrı yardım altbilgisiyle kompakt TUI düzenini kullanır. Kenarlık kalınlığı ve yuvarlama etkin ARGVUS ayarlarını izler.
 
@@ -363,7 +361,6 @@ Seçici Tümü sekmesinde açılır. Tab kategoriler arasında geçiş yapar, ok
 
 Gerekli bağımlılıklar: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` ve `pinentry` (`pinentry-gtk` sağlar). İsteğe bağlı bağımlılıklar: `openssh`, SSH seçici ve SSH anahtar yöneticisi için; `lazygit` ve `gitui`, git TUI için.
 
-
 ## Sorun giderme
 
 | Belirti | Nedeni ve çözümü |
@@ -386,8 +383,6 @@ Gerekli bağımlılıklar: `argvus-session`, `argvus-appearance`, `argvus`, `bas
 | `argvus` (`argvus widget-telemetry`) | `argvus projects` tarafından yazılan aktif projeyi okur. |
 | `argvus` (`argvus i18n`) | Başlatıcı komut dosyaları tarafından kullanılan çevrilmiş mesajları sağlar. |
 | `argvus` (`argvus control-center`) | Proje listesini `argvus projects` aracılığıyla düzenler. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -436,3 +431,5 @@ Başlatıcı, masaüstünün animasyon ayarına uyar. Hareketi yalnızca başlat
 `argvus accessibility contrast on|off`
 
 Yüksek kontrast değiştirildiğinde açık uygulamalar güncellenir. Kapatıldığında yapılandırılmış görünüm geri yüklenir.
+
+Tam ekran ızgara, ARGVUS Appearance’da seçilen duvar kâğıdını ekranın tamamında gösterir. Duvar kâğıdına yapılandırılmış başlatıcı tonu ve saydamlığı uygulanır; genel bulanıklaştırma etkinse kullanılır. Izgara yerel layer-shell yüzeyinde kalır.

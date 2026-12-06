@@ -346,7 +346,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 필수 종속성: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` 및 `pinentry` (이것은 `pinentry-gtk`를 제공합니다). 선택적 종속성: `openssh`, SSH 선택기 및 SSH 키 관리자를 위해; `lazygit` 및 `gitui`, git TUI용.
 
-
 ## 문제 해결
 
 | 증상 | 원인 및 해결 방법 |
@@ -368,8 +367,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 | `argvus` (`argvus widget-telemetry`) | `argvus projects`에서 작성한 활성 프로젝트를 읽습니다. |
 | `argvus` (`argvus i18n`) | 런처 스크립트에서 사용되는 번역된 메시지를 제공합니다. |
 | `argvus` (`argvus control-center`) | `argvus projects`를 통해 프로젝트 목록을 편집합니다. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -418,3 +415,5 @@ argvus snippets --gui
 `argvus accessibility contrast on|off`
 
 고대비를 전환하면 열려 있는 앱의 표시가 갱신됩니다. 끄면 설정된 모양으로 돌아갑니다.
+
+전체 화면 그리드는 ARGVUS Appearance에서 선택한 배경 화면으로 화면 전체를 채웁니다. 설정된 런처 색조와 투명도를 배경 화면에 적용하고, 전역 블러가 켜져 있으면 블러도 적용합니다. 그리드는 네이티브 layer-shell 표면에 표시됩니다.

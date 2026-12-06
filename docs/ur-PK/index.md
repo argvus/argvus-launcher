@@ -3,7 +3,6 @@ title: لانچر اور تلاش
 description: لانچر اور تلاش — Quickshell/QML + Rust.
 ---
 
-
 -                                            ;(`SUPER + D`) ﺮﭽﻧﻻ﻿ ﻦﺸﯿﮑﯿﻠﭙﯾﺍ
 - ;(`argvus projects`, `argvus ssh`, `argvus snippets`) ﺮﮑﯿﭘ ﭦﺎﺷ ﭗﯿﻨﺳﺍ ﺭﻭﺍ
 -                                                         ) ﺮﺠﯿﻨﻣ ﯽﮐ ﭻﯾﺍ ﺲﯾﺍ ﺲﯾﺍ`argvus keys`          ؛ﮯﮨ ﺎﺗﺮﮐ ﻑﺬﺣ ﺭﻭﺍ ﮯﮨ ﺎﺗﺮﮐ ﮈﻮﻟ ،ﮯﮨ ﺎﺗﺎﻨﺑ ﺖﺳﺮﮩﻓ ،ﮯﮨ ﺎﺗﺎﻨﺑ ﺯﺮﺌﯿﭘ ﯽﮐ ﻮﺟ ،
@@ -26,7 +25,6 @@ description: لانچر اور تلاش — Quickshell/QML + Rust.
 | `SUPER + C` | کیلکولیٹر | `argvus calculator` | کیلکولیٹر |
 
 ## لانچر اور تلاش
-
 
 لانچر میں یکساں چوڑائی کا متن، ہم آہنگ تلاش اور زمرے، مختصر پسندیدہ بٹن اور الگ مدد کا فوٹر والا مختصر TUI لے آؤٹ ہے۔ سرحد کی موٹائی اور گولائی موجودہ ARGVUS ترتیبات کے مطابق ہیں۔
 
@@ -52,8 +50,6 @@ Quickshell: `launcher/Theme.qml`
 ##                                              (`SUPER + O`) ﺮﭽﺋﻮﺳ ﭧﮑﯿﺟﻭﺮﭘ
 
 `argvus projects` (`SUPER + O` ﮏﯾﺍ ﮫﺗﺎﺳ ﮯﮐ ،ﮯﮨ ﺎﺘﻟﻮﮭﮐ ﮟﯿﻣ ﺲﯿﭙﺳﺍ ﮎﺭﻭ Hyprland ﮯﻨﭘﺍ ﮯﮐ ﺱﺍ ﻮﮐ ﭧﮑﯿﺟﻭﺮﭘ ﮦﺪﺷ ﺐﺨﺘﻨﻣ`argvus terminal`۔ﮯﮨ ﺎﺗﺮﮐ ﺯﻮﮐﺮﻣ ﮧﺟﻮﺗ ﺮﭘ ﺱﺍ ﻑﺮﺻ ﺮﭽﺋﻮﺳ ﻮﺗ ،ﮯﮨ ﺩﻮﺟﻮﻣ ﮯﺳ ﮯﻠﮩﭘ ﺲﯿﭙﺳﺍ ﮎﺭﻭ ﺎﮐ ﭧﮑﯿﺟﻭﺮﭘ
-
-
 
 مؤثر پروجیکٹ کی فہرست 9 پر محدود ہے، کیونکہ یہ تمام argvus پروجیکٹس کھلے ہیں <نمبر یا ڈائریکٹری کا نام> SUPER + ALT + 9 `SUPER + ALT + 1` `SUPER + ALT + 9` `argvus projects open <number or directory name>` `SUPER + ALT + 1..9` ایڈریس کر سکتے ہیں۔ `argvus projects add` (اور کنٹرول سینٹر کا پروجیکٹس صفحہ، جو اسے کہتے ہیں) کسی پروجیکٹ یا روٹ کو شامل کرنے سے انکار کرتا ہے جو کل ماضی 9 کو آگے بڑھاتا ہے، اور اس کی بجائے غلطی کی اطلاع دیتا ہے۔
 
@@ -106,8 +102,6 @@ Host myhost
 1. `SUPER + ALT + S` دبائیں۔
 2.                         ۔ﮟﯾﺮﮐ ﻝﺎﻤﻌﺘﺳﺍ ﻦﭩﺑ ﮯﮐ ﺮﯿﺗ ﺎﯾ ،ﮟﯾﺮﮐ ﭗﺋﺎﭨ ﮧﺼﺣ ﺎﮐ ﻡﺎﻧ ﭧﺳﻮﮨ
 3. `Enter` ﺭﻭﺍ ﮯﮨ ﺎﺘﻠﮭﮐ ﻞﻨﯿﻣﺮﭨ ۔ﮟﯿﺋﺎﺑﺩ `ssh <host>` ۔ﮯﮨ ﺎﺘﻠﭼ
-
-
 
 ### قواعد
 
@@ -232,8 +226,6 @@ argvus gpg keyserver recv FINGERPRINT             # fetches the key from that ke
 -   `--bits`  `1024`  `2048`  `3072` `4096`   `4096`  `1024` `2048`  `3072`  `2048`  1024  `4096`  4096  3072  2048  1024  --bits `--expire` takes `0` for no expiry, a number followed by `d`, `w`, `m` or `y` (such as `2y`), or an ISO date `YYYY-MM-DD`, which must be a real date.
 - `--passphrase-stdin` ۔ﯽﺗﺎﺟ ﯽﮐ ﮟﯿﮩﻧ ﻝﻮﺒﻗ ﻦﺋﻻ﻿ ﯽﻟﺎﺧ ﮏﯾﺍ ۔ﮯﮨ ﺎﺗﺮﮐ ﻝﺎﻤﻌﺘﺳﺍ ﺎﮐ ﺱﺍ ﺮﭩﻨﯿﺳ
 - `--no-passphrase --yes` ۔ﺎﺘﮑﺳ ﺎﺟ ﺎﯿﮐ ﮟﯿﮩﻧ ﻝﺎﻤﻌﺘﺳﺍ ﮫﺗﺎﺳ ﮏﯾﺍ ﻮﮐ ﺯﮈﻮﻣ ﮯﮐ ﺰﯾﺮﻓ ﺱﺎﭘ ﻭﺩ ۔ﮯ
-
-
 
                                          :ﮟﯿﮨ ﮯﺗﻮﮨ ﻮﮔﻻ﻿ ﺮﭘ ﻢﮑﺣ ﺮﮨ ﻮﺟ ﺪﻋﺍﻮﻗ ﮯﺴﯾﺍ
 
@@ -381,9 +373,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 - `argvus launcher`, `argvus-snippets`, `argvus-ssh` ﺭﻭﺍ `argvus-git`،
 
-
-
-
 ## خرابی کا سراغ لگانا
 
 | علامت | وجہ اور درست کریں |
@@ -406,8 +395,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 | `argvus` (`argvus widget-telemetry`) | `argvus projects` کا لکھا ہوا ایکٹو پروجیکٹ پڑھتا ہے۔ |
 | `argvus` (`argvus i18n`) | لانچر اسکرپٹس کے ذریعہ استعمال کردہ ترجمہ شدہ پیغامات فراہم کرتا ہے۔ |
 | `argvus` (`argvus control-center`) | `argvus projects` کے ذریعے پروجیکٹ کی فہرست میں ترمیم کرتا ہے۔ |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -456,3 +443,5 @@ argvus snippets --gui
 `argvus accessibility contrast on|off`
 
 زیادہ کنٹراسٹ کی ترتیب بدلنے پر کھلی ایپس کی ظاہری صورت اپ ڈیٹ ہوتی ہے۔ اسے بند کرنے پر ترتیب دیا گیا انداز واپس آ جاتا ہے۔
+
+فل سکرین گرڈ پوری اسکرین پر ARGVUS Appearance میں منتخب وال پیپر دکھاتا ہے۔ وال پیپر پر لانچر کی مقررہ رنگت اور شفافیت لگتی ہے؛ عالمی دھندلاہٹ فعال ہونے پر لگائی جاتی ہے۔ گرڈ مقامی layer-shell سطح پر رہتا ہے۔

@@ -347,7 +347,6 @@ El paquete `argvus-launcher` es independiente de la arquitectura e instala:
 
 Dependencias requeridas: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` y `pinentry` (que proporciona `pinentry-gtk`). Dependencias opcionales: `openssh`, para el selector SSH y el gestor de claves SSH; `lazygit` y `gitui`, para la interfaz TUI de git.
 
-
 ## Solución de problemas
 
 | Síntoma | Causa y solución |
@@ -370,8 +369,6 @@ Dependencias requeridas: `argvus-session`, `argvus-appearance`, `argvus`, `bash`
 | `argvus` (`argvus widget-telemetry`) | Lee el proyecto activo escrito por `argvus projects`. |
 | `argvus` (`argvus i18n`) | Proporciona los mensajes traducidos usados por los scripts del lanzador. |
 | `argvus` (`argvus control-center`) | Edita la lista de proyectos a través de `argvus projects`. |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -420,3 +417,5 @@ El lanzador respeta el ajuste de animaciones del escritorio. También puedes red
 `argvus accessibility contrast on|off`
 
 Las aplicaciones abiertas se actualizan al cambiar el alto contraste. Al desactivarlo se restaura la apariencia configurada.
+
+La cuadrícula a pantalla completa ocupa toda la pantalla con el fondo seleccionado en ARGVUS Appearance. Muestra el fondo con el tinte y la transparencia configurados para el lanzador; aplica el desenfoque global si está activado. La cuadrícula permanece en la superficie nativa de layer-shell.

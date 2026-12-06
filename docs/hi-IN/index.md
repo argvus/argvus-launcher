@@ -3,7 +3,6 @@ title: लॉन्चर और खोज
 description: लॉन्चर और खोज — Quickshell/QML + Rust.
 ---
 
-
 - एप्लिकेशन लॉन्चर (`SUPER + D`);
 - प्रोजेक्ट स्विचर, SSH पिकर और स्निपेट पिकर (`argvus projects`, `argvus ssh`, `argvus snippets`);
 - SSH की मैनेजर (`argvus keys`), जो की जोड़े बनाता है, सूचीबद्ध करता है, लोड करता है और हटाता है;
@@ -26,7 +25,6 @@ description: लॉन्चर और खोज — Quickshell/QML + Rust.
 | `SUPER + C` | कैलकुलेटर | `argvus calculator` | कैलकुलेटर |
 
 ## लॉन्चर और खोज
-
 
 लॉन्चर में मोनोस्पेस पाठ, संरेखित खोज और श्रेणियाँ, छोटे पसंदीदा बटन और अलग सहायता पादलेख वाला कॉम्पैक्ट TUI लेआउट है। बॉर्डर की मोटाई और गोलाई सक्रिय ARGVUS सेटिंग का पालन करती हैं।
 
@@ -353,7 +351,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 आवश्यक निर्भरताएँ: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` और `pinentry` (जो `pinentry-gtk` प्रदान करता है)। वैकल्पिक निर्भरताएँ: `openssh`, SSH पिकर और SSH की मैनेजर के लिए; `lazygit` और `gitui`, git TUI के लिए।
 
-
 ## समस्या निवारण
 
 | लक्षण | कारण और निवारण |
@@ -376,8 +373,6 @@ ARGVUS_GIT_TUI=gitui argvus git
 | `argvus` (`argvus widget-telemetry`) | `argvus projects` द्वारा लिखित सक्रिय प्रोजेक्ट पढ़ता है। |
 | `argvus` (`argvus i18n`) | लॉन्चर स्क्रिप्ट्स द्वारा उपयोग किए जाने वाले अनुवादित संदेश प्रदान करता है। |
 | `argvus` (`argvus control-center`) | `argvus projects` के माध्यम से प्रोजेक्ट सूची संपादित करता है। |
-
-
 
 `/launcher/show_icons`: `true` / `false`.
 
@@ -426,3 +421,5 @@ argvus snippets --gui
 `argvus accessibility contrast on|off`
 
 उच्च कंट्रास्ट बदलने पर खुले ऐप अपडेट होते हैं। इसे बंद करने पर कॉन्फ़िगर किया गया रूप वापस आता है।
+
+Fullscreen Grid पूरी स्क्रीन पर ARGVUS Appearance में चुना गया वॉलपेपर दिखाता है। वॉलपेपर पर कॉन्फ़िगर किया गया लॉन्चर टिंट और पारदर्शिता लागू होती है; ग्लोबल ब्लर चालू होने पर लगाया जाता है। ग्रिड नेटिव layer-shell सतह पर रहता है।

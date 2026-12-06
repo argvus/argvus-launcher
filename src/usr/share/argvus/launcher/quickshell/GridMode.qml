@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Effects
+import Quickshell.Io
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -26,14 +28,43 @@ Item {
         }
     }
 
-    // Opaque, full-surface background for the fullscreen grid. The overlay is
-    // already an exclusive layer-shell surface anchored to every edge, so this
-    // fills the real screen instead of a maximized window.
     Rectangle {
         id: surface
         anchors.fill: parent
         visible: mode.fullscreen
         color: mode.launcher.background
+        Loader {
+            anchors.fill: parent
+            active: mode.fullscreen && mode.launcher.opened && !mode.launcher.highContrast
+                    && mode.launcher.desktopEffects.transparency_launchers_enabled !== false
+            sourceComponent: Image {
+                FileView {
+                    id: appearance
+                    path: mode.launcher.configHome + "/argvus/config/appearance.json"
+                    watchChanges: true
+                    printErrors: false
+                    onFileChanged: reload()
+                }
+                source: {
+                    try {
+                        const path = JSON.parse(appearance.text()).wallpaper;
+                        return path.startsWith("/") ? "file://" + path.split("/").map(encodeURIComponent).join("/") : "";
+                    } catch (error) {
+                        return "";
+                    }
+                }
+                asynchronous: true
+                fillMode: Image.PreserveAspectCrop
+                clip: true
+                opacity: Math.min(1, Math.max(0, (mode.launcher.desktopEffects.transparency_launchers_value ?? 15) / 100))
+                layer.enabled: status === Image.Ready && mode.launcher.desktopEffects.blur_global_enabled !== false
+                layer.effect: MultiEffect {
+                    blurEnabled: true
+                    blur: 0.65
+                    autoPaddingEnabled: false
+                }
+            }
+        }
         Keys.onEscapePressed: mode.launcher.back()
         MouseArea {
             anchors.fill: parent
