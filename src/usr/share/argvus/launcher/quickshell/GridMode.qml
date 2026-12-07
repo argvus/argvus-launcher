@@ -35,7 +35,9 @@ Item {
         color: mode.launcher.background
         Loader {
             anchors.fill: parent
-            active: mode.fullscreen && mode.launcher.opened && !mode.launcher.highContrast
+            // The decoded wallpaper stays loaded between openings, so it is on
+            // screen with the first frame instead of after an asynchronous load.
+            active: mode.fullscreen && mode.launcher.prepared && !mode.launcher.highContrast
                     && mode.launcher.desktopEffects.transparency_launchers_enabled !== false
             sourceComponent: Image {
                 FileView {
@@ -46,6 +48,10 @@ Item {
                     onFileChanged: reload()
                 }
                 source: {
+                    // Wait for the surface size, so the first decode already
+                    // uses the final source size.
+                    if (width <= 0 || height <= 0)
+                        return "";
                     try {
                         const path = JSON.parse(appearance.text()).wallpaper;
                         return path.startsWith("/") ? "file://" + path.split("/").map(encodeURIComponent).join("/") : "";
@@ -55,6 +61,9 @@ Item {
                 }
                 asynchronous: true
                 fillMode: Image.PreserveAspectCrop
+                // Decode at the surface size: the wallpaper is only shown
+                // scaled to cover it, so full resolution is wasted work.
+                sourceSize: Qt.size(Math.max(1, width), Math.max(1, height))
                 clip: true
                 opacity: Math.min(1, Math.max(0, (mode.launcher.desktopEffects.transparency_launchers_value ?? 15) / 100))
                 layer.enabled: status === Image.Ready && mode.launcher.desktopEffects.blur_global_enabled !== false
@@ -83,13 +92,7 @@ Item {
         color: mode.launcher.background
         border.color: mode.launcher.borderWidth > 0 ? mode.launcher.accent : "transparent"
         border.width: mode.launcher.borderWidth
-        opacity: mode.launcher.opened ? 1 : 0
         Keys.onEscapePressed: mode.launcher.back()
-        Behavior on opacity {
-            NumberAnimation {
-                duration: mode.launcher.reducedMotion ? 0 : 100
-            }
-        }
         MouseArea {
             anchors.fill: parent
         }

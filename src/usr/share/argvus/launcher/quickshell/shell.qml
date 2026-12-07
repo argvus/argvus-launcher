@@ -22,6 +22,13 @@ ShellRoot {
     property string queryText: ""
     property string category: ""
     property var results: []
+    // The last home screen answer (empty query) for one category. The next
+    // opening shows it at once, and the engine's fresh answer replaces it.
+    property var homeResults: []
+    property string homeCategory: ""
+    // Set once the resident engine and the presentation were prepared after
+    // the service started, so the first opening does not pay for them.
+    property bool prepared: opened
     readonly property var desktopEffects: {
         const contents = effectsFile.text();
         try {
@@ -158,18 +165,22 @@ ShellRoot {
         sequence += 1;
         submenu = false;
         queryText = "";
-        results = [];
+        results = category === homeCategory ? homeResults : [];
         resetSelection = true;
         selectedIndex = 0;
-        lastClients = "";
+        selectionEpoch += 1;
+        // A suspended engine keeps the clients it already received.
         if (ready && supportsSuspend)
             send({op: "suspend"});
-        else
+        else {
+            lastClients = "";
             engine.running = false;
+        }
     }
     function show() {
         if (opened)
             return;
+        prepared = true;
         opened = true;
         status = "";
         if (ready) {
@@ -201,9 +212,9 @@ ShellRoot {
     }
     property bool supportsSuspend: false
     property string lastClients: ""
-    readonly property var clientSnapshot: {
-        if (!opened || !ready)
-            return [];
+    // Applications change only with the desktop files, so their entries are
+    // built once and reused by every opening; windows are read while open.
+    readonly property var applicationSnapshot: {
         let entries = [];
         for (const app of DesktopEntries.applications.values) {
             entries.push({
@@ -219,6 +230,12 @@ ShellRoot {
                 }
             });
         }
+        return entries;
+    }
+    readonly property var clientSnapshot: {
+        if (!opened || !ready)
+            return [];
+        let entries = applicationSnapshot.slice();
         for (const window of Hyprland.toplevels.values) {
             // The window service expects the 0x prefix used by Hyprland IPC.
             const address = window.address.replace(/^0x/, "");
@@ -305,6 +322,10 @@ ShellRoot {
             for (const group of order)
                 next = next.concat(groups[group]);
             results = next;
+            if (queryText.trim() === "" && !submenu) {
+                homeResults = next;
+                homeCategory = category;
+            }
             const previous = resetSelection ? -1 : results.findIndex(entry => entry.id === selectedId);
             resetSelection = false;
             const index = previous >= 0 ? previous : 0;
@@ -324,7 +345,16 @@ ShellRoot {
             if (action.kind === "application") {
                 const app = DesktopEntries.byId(action.value);
                 if (app && !app.noDisplay) {
-                    app.execute();
+                    // The engine sends the language saved now: this resident
+                    // process keeps the environment of the login, so a
+                    // language changed since then would not reach the app.
+                    if (message.environment) {
+                        applicationProcess.command = app.command;
+                        applicationProcess.workingDirectory = app.workingDirectory;
+                        applicationProcess.environment = message.environment;
+                        applicationProcess.startDetached();
+                    } else
+                        app.execute();
                     close();
                 } else
                     status = tr("action_error");
@@ -382,6 +412,12 @@ ShellRoot {
         printErrors: false
         watchChanges: true
         onFileChanged: reload()
+    }
+    // Starts applications detached, like DesktopEntry.execute(), with the
+    // language variables the engine sends. Quickshell 0.3 does not convert a
+    // context object passed to Quickshell.execDetached().
+    Process {
+        id: applicationProcess
     }
     Timer {
         id: reconnectDock
@@ -509,6 +545,17 @@ ShellRoot {
             }
         }
     }
+    // Prepare the engine and the presentation shortly after the service
+    // starts, away from the busiest part of the login.
+    Timer {
+        interval: 3000
+        running: !root.prepared
+        onTriggered: {
+            root.prepared = true;
+            if (!engine.running)
+                engine.running = true;
+        }
+    }
     Timer {
         id: engineRestart
         interval: 250
@@ -556,7 +603,7 @@ ShellRoot {
         Loader {
             id: presentation
             anchors.fill: parent
-            active: root.opened
+            active: root.opened || root.prepared
             sourceComponent: root.displayMode === "classic" ? classicMode : gridMode
             onLoaded: root.focusSearch()
         }
@@ -578,12 +625,6 @@ ShellRoot {
                     color: root.background
                     border.color: root.borderWidth > 0 ? root.accent : "transparent"
                     border.width: root.borderWidth
-                    opacity: root.opened ? 1 : 0
-                    Behavior on opacity {
-                        NumberAnimation {
-                            duration: root.reducedMotion ? 0 : 100
-                        }
-                    }
                     MouseArea {
                         anchors.fill: parent
                     }
