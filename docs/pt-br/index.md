@@ -33,7 +33,7 @@ O launcher principal usa Quickshell/QML com um motor local de busca em Rust. Pes
 
 O launcher usa um layout TUI compacto: texto monoespaçado, busca e categorias alinhadas, favoritos compactos e rodapé de ajuda separado. A espessura e o arredondamento das bordas seguem as configurações de layout ativas do ARGVUS.
 
-O launcher segue o idioma da interface do ARGVUS escolhido no Control Center.
+O launcher segue o idioma da interface do ARGVUS escolhido no Control Center. Aplicativos abertos pelo launcher também iniciam no idioma selecionado no momento, sem precisar sair da sessão.
 
 `argvus launcher` · `argvus control-center launcher`
 
@@ -392,7 +392,7 @@ Escolha a apresentação do lançador em Central de Controle > Preferências > L
 - **Grade em janela** — um lançador flutuante com grade responsiva de resultados de pesquisa. É o padrão para instalações novas.
 - **Grade em tela cheia** — uma grade de resultados de pesquisa em tela cheia inspirada no GNOME, desenhada em uma superfície layer-shell nativa.
 
-Todos os três modos compartilham o mesmo motor de busca Rust, resultados, classificação e ações. O modo é armazenado em `$XDG_CONFIG_HOME/argvus/config/launcher.json` e é aplicado imediatamente, sem reiniciar a sessão nem iniciar um segundo lançador. Nos modos de grade, as setas movem a seleção espacialmente pelas colunas atuais, Enter abre a seleção, Esc fecha o lançador e digitar filtra a grade.
+Todos os três modos compartilham o mesmo motor de busca Rust, resultados, classificação e ações. O motor de busca continua em execução com o launcher fechado (ocioso, sem uso de CPU), então o launcher abre na hora com os últimos resultados e os atualiza. Aparência e configurações não mudam. O modo é armazenado em `$XDG_CONFIG_HOME/argvus/config/launcher.json` e é aplicado imediatamente, sem reiniciar a sessão nem iniciar um segundo lançador. Nos modos de grade, as setas movem a seleção espacialmente pelas colunas atuais, Enter abre a seleção, Esc fecha o lançador e digitar filtra a grade.
 
 As fontes de pesquisa selecionadas na Central de Controle são obedecidas pelos três modos: aplicativos, janelas, configurações, ações, projetos, SSH, arquivos e ajuda. Desativar uma fonte a remove de todos os modos.
 

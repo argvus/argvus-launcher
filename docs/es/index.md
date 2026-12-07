@@ -32,7 +32,7 @@ description: Lanzador y búsqueda — Quickshell/QML + Rust.
 
 El lanzador usa un diseño TUI compacto: texto monoespaciado, búsqueda y categorías alineadas, favoritos compactos y un pie de ayuda separado. El grosor y el redondeo de los bordes siguen la configuración activa de ARGVUS.
 
-El lanzador utiliza el idioma de interfaz de ARGVUS elegido en el Centro de control.
+El lanzador utiliza el idioma de interfaz de ARGVUS elegido en el Centro de control. Las aplicaciones abiertas desde el lanzador también se inician en el idioma seleccionado actualmente, sin cerrar sesión.
 
 `argvus launcher` · `argvus control-center launcher`
 
@@ -382,7 +382,7 @@ Elige la presentación del lanzador en Centro de Control > Preferencias > Lanzad
 - **Cuadrícula en ventana** — un lanzador flotante con una cuadrícula adaptable de resultados de búsqueda. Es el predeterminado para las instalaciones nuevas.
 - **Cuadrícula a pantalla completa** — una cuadrícula de resultados de búsqueda a pantalla completa inspirada en GNOME, dibujada sobre una superficie layer-shell nativa.
 
-Los tres modos comparten el mismo motor de búsqueda Rust, resultados, clasificación y acciones. El modo se guarda en `$XDG_CONFIG_HOME/argvus/config/launcher.json` y se aplica de inmediato, sin reiniciar la sesión ni iniciar un segundo lanzador. En los modos de cuadrícula, las flechas mueven la selección espacialmente por las columnas actuales, Enter abre la selección, Esc cierra el lanzador y escribir filtra la cuadrícula.
+Los tres modos comparten el mismo motor de búsqueda Rust, resultados, clasificación y acciones. El motor de búsqueda sigue en ejecución con el lanzador cerrado (inactivo, sin uso de CPU), así que el lanzador se abre al instante con los últimos resultados y los actualiza. La apariencia y los ajustes no cambian. El modo se guarda en `$XDG_CONFIG_HOME/argvus/config/launcher.json` y se aplica de inmediato, sin reiniciar la sesión ni iniciar un segundo lanzador. En los modos de cuadrícula, las flechas mueven la selección espacialmente por las columnas actuales, Enter abre la selección, Esc cierra el lanzador y escribir filtra la cuadrícula.
 
 Cuando la fuente Archivos está activada, la búsqueda de archivos recorre automáticamente la carpeta HOME del usuario y excluye carpetas del sistema como .config y .cache. En todos los modos, selecciona Todo para buscar en las fuentes habilitadas o Archivos para buscar solo archivos. El índice en disco se actualiza bajo demanda y abarca HOME o las carpetas configuradas.
 

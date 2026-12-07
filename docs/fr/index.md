@@ -32,7 +32,7 @@ description: Lanceur et recherche — Quickshell/QML + Rust.
 
 Le lanceur utilise une présentation TUI compacte : texte à chasse fixe, recherche et catégories alignées, favoris compacts et aide séparée en bas. Les bordures suivent les réglages actifs d’ARGVUS.
 
-Le lanceur utilise la langue d’interface d’ARGVUS choisie dans le Centre de contrôle.
+Le lanceur utilise la langue d’interface d’ARGVUS choisie dans le Centre de contrôle. Les applications ouvertes depuis le lanceur démarrent aussi dans la langue actuellement choisie, sans se déconnecter.
 
 `argvus launcher` · `argvus control-center launcher`
 
@@ -381,7 +381,7 @@ Choisissez la présentation du lanceur dans Centre de contrôle > Préférences 
 - **Grille en fenêtre** — un lanceur flottant avec une grille adaptative de résultats de recherche. C'est la valeur par défaut pour les nouvelles installations.
 - **Grille plein écran** — une grille de résultats de recherche plein écran inspirée de GNOME, dessinée sur une surface layer-shell native.
 
-Les trois modes partagent le même moteur de recherche Rust, les mêmes résultats, le même classement et les mêmes actions. Le mode est stocké dans `$XDG_CONFIG_HOME/argvus/config/launcher.json` et s'applique immédiatement, sans redémarrer la session ni lancer un second lanceur. Dans les modes grille, les flèches déplacent la sélection spatialement selon le nombre actuel de colonnes, Entrée ouvre la sélection, Échap ferme le lanceur et la saisie filtre la grille.
+Les trois modes partagent le même moteur de recherche Rust, les mêmes résultats, le même classement et les mêmes actions. Le moteur de recherche continue de tourner lorsque le lanceur est fermé (inactif, sans utiliser de CPU), si bien que le lanceur s'ouvre aussitôt avec les derniers résultats et les actualise. L'apparence et les réglages ne changent pas. Le mode est stocké dans `$XDG_CONFIG_HOME/argvus/config/launcher.json` et s'applique immédiatement, sans redémarrer la session ni lancer un second lanceur. Dans les modes grille, les flèches déplacent la sélection spatialement selon le nombre actuel de colonnes, Entrée ouvre la sélection, Échap ferme le lanceur et la saisie filtre la grille.
 
 Lorsque la source Fichiers est activée, la recherche de fichiers analyse automatiquement le dossier HOME de l'utilisateur et exclut les dossiers système comme .config et .cache. Dans tous les modes, choisissez Tout pour rechercher dans les sources activées ou Fichiers pour limiter la recherche aux fichiers. L’index sur disque est actualisé à la demande et couvre HOME ou les dossiers configurés.
 

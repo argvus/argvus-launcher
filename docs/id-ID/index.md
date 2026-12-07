@@ -28,7 +28,7 @@ Pintasan dideklarasikan oleh `argvus-hyprland`. Paket ini menyediakan perintah-p
 
 Launcher memakai tata letak TUI ringkas: teks monospace, pencarian dan kategori sejajar, favorit ringkas serta bantuan terpisah di bawah. Ketebalan dan lengkungan bingkai mengikuti pengaturan ARGVUS aktif.
 
-Peluncur menggunakan bahasa antarmuka ARGVUS yang dipilih di Pusat Kontrol.
+Peluncur menggunakan bahasa antarmuka ARGVUS yang dipilih di Pusat Kontrol. Aplikasi yang dibuka dari peluncur juga dimulai dalam bahasa yang sedang dipilih, tanpa keluar dari sesi.
 
 `argvus launcher` · `argvus control-center launcher`
 
@@ -409,7 +409,7 @@ Pilih tampilan peluncur di Pusat Kontrol > Preferensi > Peluncur dan Pencarian >
 - **Kisi Jendela** — peluncur mengambang dengan kisi hasil pencarian yang responsif. Ini adalah bawaan untuk instalasi baru.
 - **Kisi Layar Penuh** — kisi hasil pencarian layar penuh yang terinspirasi GNOME, digambar pada permukaan layer-shell asli.
 
-Ketiga mode berbagi mesin pencarian Rust, hasil, peringkat, dan tindakan yang sama. Mode disimpan di `$XDG_CONFIG_HOME/argvus/config/launcher.json` dan diterapkan segera, tanpa memulai ulang sesi atau menjalankan peluncur kedua. Dalam mode kisi, tombol panah memindahkan pilihan secara spasial sesuai jumlah kolom saat ini, Enter membuka pilihan, Esc menutup peluncur, dan mengetik menyaring kisi.
+Ketiga mode berbagi mesin pencarian Rust, hasil, peringkat, dan tindakan yang sama. Mesin pencarian tetap berjalan saat peluncur ditutup (diam, tanpa penggunaan CPU), sehingga peluncur langsung terbuka dengan hasil terakhir dan memperbaruinya. Tampilan dan pengaturan tidak berubah. Mode disimpan di `$XDG_CONFIG_HOME/argvus/config/launcher.json` dan diterapkan segera, tanpa memulai ulang sesi atau menjalankan peluncur kedua. Dalam mode kisi, tombol panah memindahkan pilihan secara spasial sesuai jumlah kolom saat ini, Enter membuka pilihan, Esc menutup peluncur, dan mengetik menyaring kisi.
 
 Saat sumber files diaktifkan, pencarian berkas memindai folder HOME pengguna secara otomatis dan mengecualikan folder sistem seperti .config dan .cache. Di setiap mode tampilan, pilih Semua untuk mencari di sumber yang aktif atau Berkas untuk mencari berkas saja. Indeks di disk diperbarui sesuai kebutuhan dan mencakup HOME atau folder yang dikonfigurasi.
 

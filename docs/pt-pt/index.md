@@ -33,7 +33,7 @@ O launcher principal usa Quickshell/QML com um motor local de pesquisa em Rust. 
 
 O lançador usa um layout TUI compacto: texto monoespaçado, pesquisa e categorias alinhadas, favoritos compactos e rodapé de ajuda separado. A espessura e o arredondamento das margens seguem as definições de layout ativas do ARGVUS.
 
-O launcher segue o idioma da interface do ARGVUS escolhido no Control Center.
+O launcher segue o idioma da interface do ARGVUS escolhido no Control Center. As aplicações abertas pelo launcher também iniciam no idioma selecionado neste momento, sem terminar a sessão.
 
 `argvus launcher` · `argvus control-center launcher`
 
@@ -392,7 +392,7 @@ Escolha a apresentação do lançador em Centro de Controlo > Preferências > La
 - **Grelha em janela** — um lançador flutuante com uma grelha responsiva de resultados de pesquisa. É a predefinição para instalações novas.
 - **Grelha em ecrã inteiro** — uma grelha de resultados de pesquisa em ecrã inteiro inspirada no GNOME, desenhada numa superfície layer-shell nativa.
 
-Os três modos partilham o mesmo motor de pesquisa Rust, resultados, classificação e ações. O modo é guardado em `$XDG_CONFIG_HOME/argvus/config/launcher.json` e aplica-se imediatamente, sem reiniciar a sessão nem iniciar um segundo lançador. Nos modos de grelha, as setas movem a seleção espacialmente pelas colunas atuais, Enter abre a seleção, Esc fecha o lançador e escrever filtra a grelha.
+Os três modos partilham o mesmo motor de pesquisa Rust, resultados, classificação e ações. O motor de pesquisa continua em execução com o launcher fechado (inativo, sem uso de CPU), pelo que o launcher abre de imediato com os últimos resultados e os atualiza. A aparência e as definições não mudam. O modo é guardado em `$XDG_CONFIG_HOME/argvus/config/launcher.json` e aplica-se imediatamente, sem reiniciar a sessão nem iniciar um segundo lançador. Nos modos de grelha, as setas movem a seleção espacialmente pelas colunas atuais, Enter abre a seleção, Esc fecha o lançador e escrever filtra a grelha.
 
 As fontes de pesquisa selecionadas no Control Center são respeitadas pelos três modos: aplicações, janelas, definições, ações, projectos, SSH, ficheiros e ajuda. Desativar uma fonte remove-a de todos os modos.
 

@@ -32,7 +32,7 @@ description: Lanciatore e ricerca — Quickshell/QML + Rust.
 
 Il launcher usa un layout TUI compatto: testo monospaziato, ricerca e categorie allineate, preferiti compatti e aiuto separato in basso. Spessore e arrotondamento dei bordi seguono le impostazioni attive di ARGVUS.
 
-Il launcher usa la lingua dell’interfaccia ARGVUS scelta nel Centro di controllo.
+Il launcher usa la lingua dell’interfaccia ARGVUS scelta nel Centro di controllo. Le applicazioni aperte dal launcher si avviano anche nella lingua attualmente selezionata, senza effettuare il logout.
 
 `argvus launcher` · `argvus control-center launcher`
 
@@ -380,7 +380,7 @@ Scegli la presentazione del lanciatore in Centro di controllo > Preferenze > Lan
 - **Griglia in finestra** — un lanciatore fluttuante con una griglia adattiva di risultati di ricerca. È l'impostazione predefinita per le nuove installazioni.
 - **Griglia a schermo intero** — una griglia di risultati di ricerca a schermo intero ispirata a GNOME, disegnata su una superficie layer-shell nativa.
 
-Tutte e tre le modalità condividono lo stesso motore di ricerca Rust, risultati, ordinamento e azioni. La modalità è salvata in `$XDG_CONFIG_HOME/argvus/config/launcher.json` e viene applicata subito, senza riavviare la sessione né avviare un secondo lanciatore. Nelle modalità a griglia le frecce spostano la selezione nello spazio secondo le colonne correnti, Invio apre la selezione, Esc chiude il lanciatore e la digitazione filtra la griglia.
+Tutte e tre le modalità condividono lo stesso motore di ricerca Rust, risultati, ordinamento e azioni. Il motore di ricerca resta in esecuzione quando il lanciatore è chiuso (inattivo, senza uso di CPU), così il lanciatore si apre subito con gli ultimi risultati e li aggiorna. Aspetto e impostazioni non cambiano. La modalità è salvata in `$XDG_CONFIG_HOME/argvus/config/launcher.json` e viene applicata subito, senza riavviare la sessione né avviare un secondo lanciatore. Nelle modalità a griglia le frecce spostano la selezione nello spazio secondo le colonne correnti, Invio apre la selezione, Esc chiude il lanciatore e la digitazione filtra la griglia.
 
 Con la fonte File attivata, la ricerca di file analizza automaticamente la cartella HOME dell'utente ed esclude cartelle di sistema come .config e .cache. In ogni modalità, scegli Tutto per cercare nelle fonti abilitate o File per cercare solo file. L’indice su disco viene aggiornato su richiesta e copre HOME o le cartelle configurate.
 

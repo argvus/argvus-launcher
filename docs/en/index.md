@@ -40,11 +40,11 @@ Choose the launcher presentation in Control Center > Preferences > Launcher and 
 
 Fullscreen Grid fills the screen with the wallpaper selected in ARGVUS Appearance. The wallpaper is shown with the configured launcher tint and transparency; global blur is applied when enabled. The grid remains on the native layer-shell surface.
 
-All three modes share the same Rust search engine, results, ranking and actions. The mode is stored in `$XDG_CONFIG_HOME/argvus/config/launcher.json` and applies immediately, without restarting the session or starting a second launcher. In the grid modes, the arrow keys move the selection spatially across the current number of columns, Enter opens the selection, Esc closes the launcher, and typing filters the grid.
+All three modes share the same Rust search engine, results, ranking and actions. The search engine keeps running while the launcher is closed (idle, with no CPU use), so the launcher opens with the last results at once and refreshes them. Appearance and settings are unchanged. The mode is stored in `$XDG_CONFIG_HOME/argvus/config/launcher.json` and applies immediately, without restarting the session or starting a second launcher. In the grid modes, the arrow keys move the selection spatially across the current number of columns, Enter opens the selection, Esc closes the launcher, and typing filters the grid.
 
 Search sources selected in Control Center are honored by all three modes: applications, windows, settings, actions, projects, SSH, files and help. Disabling a source removes it everywhere.
 
-The launcher follows the ARGVUS interface language selected in Control Center.
+The launcher follows the ARGVUS interface language selected in Control Center. Applications opened from the launcher also start in the currently selected language, without logging out.
 
 `argvus launcher` · `argvus control-center launcher`
 

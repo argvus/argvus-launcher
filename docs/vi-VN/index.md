@@ -28,7 +28,7 @@ Các phím tắt được khai báo bởi `argvus-hyprland`. Gói này cung cấ
 
 Trình khởi chạy dùng bố cục TUI gọn: chữ đơn cách, tìm kiếm và danh mục thẳng hàng, mục yêu thích gọn và phần trợ giúp riêng bên dưới. Độ dày và bo góc viền theo thiết lập ARGVUS hiện hành.
 
-Trình khởi chạy dùng ngôn ngữ giao diện ARGVUS được chọn trong Trung tâm điều khiển.
+Trình khởi chạy dùng ngôn ngữ giao diện ARGVUS được chọn trong Trung tâm điều khiển. Ứng dụng mở từ trình khởi chạy cũng khởi động bằng ngôn ngữ đang được chọn, không cần đăng xuất.
 
 `argvus launcher` · `argvus control-center launcher`
 
@@ -399,7 +399,7 @@ Chọn cách trình bày trình khởi chạy trong Trung tâm điều khiển >
 - **Lưới cửa sổ** — trình khởi chạy nổi với lưới kết quả tìm kiếm thích ứng. Đây là mặc định cho các cài đặt mới.
 - **Lưới toàn màn hình** — lưới kết quả tìm kiếm toàn màn hình lấy cảm hứng từ GNOME, được vẽ trên bề mặt layer-shell gốc.
 
-Cả ba chế độ dùng chung một công cụ tìm kiếm Rust, kết quả, thứ hạng và hành động. Chế độ được lưu trong `$XDG_CONFIG_HOME/argvus/config/launcher.json` và áp dụng ngay, không cần khởi động lại phiên hay chạy trình khởi chạy thứ hai. Ở chế độ lưới, các phím mũi tên di chuyển lựa chọn theo không gian dựa trên số cột hiện tại, Enter mở lựa chọn, Esc đóng trình khởi chạy và gõ sẽ lọc lưới.
+Cả ba chế độ dùng chung một công cụ tìm kiếm Rust, kết quả, thứ hạng và hành động. Công cụ tìm kiếm vẫn chạy khi trình khởi chạy đóng (nhàn rỗi, không dùng CPU), nên trình khởi chạy mở ngay với kết quả gần nhất và làm mới chúng. Giao diện và cài đặt không thay đổi. Chế độ được lưu trong `$XDG_CONFIG_HOME/argvus/config/launcher.json` và áp dụng ngay, không cần khởi động lại phiên hay chạy trình khởi chạy thứ hai. Ở chế độ lưới, các phím mũi tên di chuyển lựa chọn theo không gian dựa trên số cột hiện tại, Enter mở lựa chọn, Esc đóng trình khởi chạy và gõ sẽ lọc lưới.
 
 Khi nguồn files được bật, tính năng tìm tệp tự động quét thư mục HOME của người dùng và loại trừ các thư mục hệ thống như .config và .cache. Trong mọi chế độ hiển thị, chọn Tất cả để tìm trong các nguồn đã bật hoặc chọn Tệp để chỉ tìm tệp. Chỉ mục trên đĩa được cập nhật khi cần và bao gồm HOME hoặc các thư mục đã cấu hình.
 

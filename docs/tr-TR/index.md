@@ -396,7 +396,7 @@ Başlatıcının sunumunu Kontrol Merkezi > Tercihler > Başlatıcı ve Arama > 
 - **Pencere Izgarası** — arama sonuçları için uyarlanabilir ızgaraya sahip yüzen başlatıcı. Yeni kurulumlar için varsayılandır.
 - **Tam Ekran Izgarası** — GNOME'dan esinlenen arama sonuçları tam ekran ızgarası, yerel bir layer-shell yüzeyine çizilir.
 
-Üç mod da aynı Rust arama motorunu, sonuçları, sıralamayı ve eylemleri paylaşır. Mod `$XDG_CONFIG_HOME/argvus/config/launcher.json` içinde saklanır ve oturum yeniden başlatılmadan veya ikinci bir başlatıcı açılmadan hemen uygulanır. Izgara modlarında ok tuşları seçimi geçerli sütun sayısına göre uzamsal olarak taşır, Enter seçimi açar, Esc başlatıcıyı kapatır ve yazmak ızgarayı süzer.
+Üç mod da aynı Rust arama motorunu, sonuçları, sıralamayı ve eylemleri paylaşır. Başlatıcı kapalıyken arama motoru çalışmaya devam eder (boşta, CPU kullanmadan); bu yüzden başlatıcı son sonuçlarla hemen açılır ve bunları yeniler. Görünüm ve ayarlar değişmez. Mod `$XDG_CONFIG_HOME/argvus/config/launcher.json` içinde saklanır ve oturum yeniden başlatılmadan veya ikinci bir başlatıcı açılmadan hemen uygulanır. Izgara modlarında ok tuşları seçimi geçerli sütun sayısına göre uzamsal olarak taşır, Enter seçimi açar, Esc başlatıcıyı kapatır ve yazmak ızgarayı süzer.
 
 files kaynağı etkinleştirildiğinde dosya araması kullanıcının HOME klasörünü otomatik tarar ve .config, .cache gibi sistem klasörlerini hariç tutar. Tüm görünüm modlarında etkin kaynaklarda aramak için Tümü, yalnızca dosyaları aramak için Dosyalar seçeneğini kullanın. Disk dizini gerektiğinde güncellenir ve HOME veya yapılandırılan klasörleri kapsar.
 
