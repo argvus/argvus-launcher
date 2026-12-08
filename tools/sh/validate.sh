@@ -40,7 +40,8 @@ bash tests/config-bin.sh
 bash tests/git.sh
 
 "$qmllint_bin" src/usr/share/argvus/launcher/quickshell/*.qml
-"$qml_test_runner" -input tests/qml
+# CI containers have no display.
+QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}" "$qml_test_runner" -input tests/qml
 
 metadata() {
 	bash -c '

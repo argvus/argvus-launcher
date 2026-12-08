@@ -61,7 +61,7 @@ run_git() {
 
 # 1. A directory argument opens the TUI there, without the picker.
 out="$(run_git FAKE_PICK_STATUS=9 sh "$BIN_DIR/argvus-git" "$REPO" 2>&1)" && rc=0 || rc=$?
-if [ "$rc" -eq 0 ] && printf '%s\n' "$out" | grep -qxF "[$REPO]"; then
+if [ "$rc" -eq 0 ] && grep -qxF "[$REPO]" <<<"$out"; then
   pass "argvus git DIR opens the TUI in DIR without the picker"
 else
   fail "argvus git DIR opens the TUI in DIR (rc $rc, output: $out)"
@@ -69,7 +69,7 @@ fi
 
 # 2. No argument: the picked project is used, with spaces intact.
 out="$(run_git FAKE_PICK_OUT="$REPO" sh "$BIN_DIR/argvus-git" 2>&1)" && rc=0 || rc=$?
-if [ "$rc" -eq 0 ] && printf '%s\n' "$out" | grep -qxF "[$REPO]"; then
+if [ "$rc" -eq 0 ] && grep -qxF "[$REPO]" <<<"$out"; then
   pass "argvus git opens the TUI in the picked project"
 else
   fail "argvus git opens the TUI in the picked project (rc $rc, output: $out)"
@@ -77,7 +77,7 @@ fi
 
 # 3. Cancelling the picker exits 0 and opens nothing.
 out="$(run_git FAKE_PICK_OUT="" sh "$BIN_DIR/argvus-git" 2>&1)" && rc=0 || rc=$?
-if [ "$rc" -eq 0 ] && ! printf '%s\n' "$out" | grep -q 'tui-terminal'; then
+if [ "$rc" -eq 0 ] && ! grep -q 'tui-terminal' <<<"$out"; then
   pass "a cancelled picker opens nothing"
 else
   fail "a cancelled picker opens nothing (rc $rc, output: $out)"
@@ -85,7 +85,7 @@ fi
 
 # 4. A picker failure is propagated and nothing opens.
 out="$(run_git FAKE_PICK_STATUS=1 sh "$BIN_DIR/argvus-git" 2>&1)" && rc=0 || rc=$?
-if [ "$rc" -ne 0 ] && ! printf '%s\n' "$out" | grep -q 'tui-terminal'; then
+if [ "$rc" -ne 0 ] && ! grep -q 'tui-terminal' <<<"$out"; then
   pass "a picker failure stops argvus git"
 else
   fail "a picker failure stops argvus git (rc $rc, output: $out)"
@@ -93,7 +93,7 @@ fi
 
 # 5. A directory that is not a git repository is refused.
 out="$(run_git sh "$BIN_DIR/argvus-git" "$PLAIN" 2>&1)" && rc=0 || rc=$?
-if [ "$rc" -ne 0 ] && ! printf '%s\n' "$out" | grep -q 'tui-terminal'; then
+if [ "$rc" -ne 0 ] && ! grep -q 'tui-terminal' <<<"$out"; then
   pass "a non-repository is refused"
 else
   fail "a non-repository is refused (rc $rc, output: $out)"
@@ -101,7 +101,7 @@ fi
 
 # 6. Without any TUI installed, the command stops with an error.
 out="$(run_git ARGVUS_GIT_TUI=no-such-tui sh "$BIN_DIR/argvus-git" "$REPO" 2>&1)" && rc=0 || rc=$?
-if [ "$rc" -ne 0 ] && ! printf '%s\n' "$out" | grep -q 'tui-terminal'; then
+if [ "$rc" -ne 0 ] && ! grep -q 'tui-terminal' <<<"$out"; then
   pass "a missing TUI stops argvus git"
 else
   fail "a missing TUI stops argvus git (rc $rc, output: $out)"
