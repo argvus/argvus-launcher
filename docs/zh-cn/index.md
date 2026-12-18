@@ -402,6 +402,8 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
+启动器 TUI 窗口以 115 × 25 个单元格打开，水平居中，距离任务栏 40 px。任务栏在顶部时窗口从上方滑下，在底部时从下方滑上。窗口打开期间在所有工作区中可见。
+
 ### ARGVUS Snippets (TUI)
 
 ```sh

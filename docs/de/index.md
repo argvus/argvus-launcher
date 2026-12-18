@@ -403,6 +403,8 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
+Das Launcher-TUI-Fenster öffnet sich mit 115 × 25 Zellen, horizontal zentriert und 40 px von der Taskleiste entfernt. Liegt die Taskleiste oben, gleitet es von oben herein, liegt sie unten, von unten. Solange es geöffnet ist, bleibt es auf allen Arbeitsflächen sichtbar.
+
 ### ARGVUS Snippets (TUI)
 
 ```sh

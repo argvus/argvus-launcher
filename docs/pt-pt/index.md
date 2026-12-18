@@ -413,6 +413,8 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
+A janela TUI do Launcher abre com 115 × 25 células, centrada na horizontal e a 40 px da barra de tarefas. Com a barra no topo, desliza de cima; com a barra em baixo, desliza de baixo. Enquanto estiver aberta, fica visível em todos os espaços de trabalho.
+
 ### ARGVUS Snippets (TUI)
 
 ```sh

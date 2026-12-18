@@ -432,6 +432,8 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
+Jendela TUI Launcher terbuka dengan ukuran 115 × 25 sel, terpusat secara horizontal dan berjarak 40 px dari taskbar. Jika taskbar di atas, jendela meluncur dari atas; jika di bawah, meluncur dari bawah. Selama terbuka, jendela tetap terlihat di semua workspace.
+
 ### ARGVUS Snippets (TUI)
 
 ```sh

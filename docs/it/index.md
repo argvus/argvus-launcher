@@ -403,6 +403,8 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
+La finestra TUI del Launcher si apre di 115 × 25 celle, centrata orizzontalmente e a 40 px dalla barra delle applicazioni. Con la barra in alto scorre dall'alto, con la barra in basso dal basso. Mentre è aperta resta visibile su tutti gli spazi di lavoro.
+
 ### ARGVUS Snippets (TUI)
 
 ```sh

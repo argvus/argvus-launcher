@@ -417,6 +417,8 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
+The Launcher TUI window opens at 115 × 25 cells, horizontally centered and 40 px from the taskbar. It slides down from a top taskbar and up from a bottom taskbar, and it stays visible on every workspace while it is open.
+
 ### ARGVUS Snippets (TUI)
 
 ```sh

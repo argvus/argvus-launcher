@@ -422,6 +422,8 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
+Cửa sổ TUI của Launcher mở với kích thước 115 × 25 ô, căn giữa theo chiều ngang và cách thanh tác vụ 40 px. Khi thanh tác vụ ở trên, cửa sổ trượt xuống từ trên; khi ở dưới, trượt lên từ dưới. Khi đang mở, cửa sổ luôn hiển thị trên mọi không gian làm việc.
+
 ### ARGVUS Snippets (TUI)
 
 ```sh

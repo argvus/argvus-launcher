@@ -403,6 +403,8 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
+런처 TUI 창은 115 × 25 셀 크기로 열리며, 가로는 가운데, 작업 표시줄에서 40 px 떨어진 위치에 놓입니다. 작업 표시줄이 위에 있으면 위에서, 아래에 있으면 아래에서 나타납니다. 열려 있는 동안에는 모든 작업 공간에서 보입니다.
+
 ### ARGVUS Snippets (TUI)
 
 ```sh

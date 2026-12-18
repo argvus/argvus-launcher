@@ -419,6 +419,8 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
+Başlatıcının TUI penceresi 115 × 25 hücre boyutunda açılır, yatayda ortalanır ve görev çubuğundan 40 px uzakta durur. Görev çubuğu üstteyse yukarıdan, altta ise aşağıdan kayarak açılır. Açık olduğu sürece tüm çalışma alanlarında görünür.
+
 ### ARGVUS Snippets (TUI)
 
 ```sh

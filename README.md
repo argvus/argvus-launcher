@@ -18,8 +18,8 @@ build it.
 
 ## Universal search
 
-`argvus launcher` opens a central panel for applications, windows, settings,
-actions, projects, SSH, files and shortcut help. Configure sources, priorities,
+`argvus launcher` opens a panel for applications, windows, settings,
+actions, projects, SSH, files and shortcut help. The TUI window (`argvus launcher --tui`) opens next to the taskbar edge, not vertically centred. Configure sources, priorities,
 favorites and indexing with `argvus control-center launcher`. In every display
 mode, choose All to search enabled sources or Files to search only files. The
 disk index covers eligible names and paths in HOME or the configured folders.
