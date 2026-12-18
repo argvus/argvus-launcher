@@ -31,7 +31,7 @@ report_error() {
   message=$1
   printf 'argvus-git: %s\n' "$message" >&2
   if command -v notify-send >/dev/null 2>&1; then
-    notify-send -a argvus-git "$message" || true
+    notify-send -a 'ARGVUS Git' -i git "$message" || true
   fi
 }
 
