@@ -405,7 +405,7 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
-La ventana TUI del lanzador se abre de 115 × 25 celdas, centrada horizontalmente y a 40 px de la barra de tareas. Con la barra arriba desciende desde arriba; con la barra abajo sube desde abajo. Mientras está abierta, permanece visible en todas las áreas de trabajo.
+El TUI del lanzador funciona como el lanzador GTK: un panel de Kitty en la capa overlay de layer-shell que cubre todo el monitor, incluida la barra de tareas. No es una ventana, así que no se aplican reglas de ventana, borde, sombra, esquinas redondeadas ni animación de ventana. El fondo alrededor del panel es completamente transparente; con el desenfoque activado, Hyprland difumina todo lo que hay detrás, incluida la barra de tareas, sin tinte; con el desenfoque desactivado, el escritorio se ve sin difuminar. La TUI dibuja su propio panel con borde de 115 × 25 celdas, centrado horizontalmente y con un tercio del espacio vertical libre por encima. El panel es opaco, como el panel del lanzador GTK, así que el ajuste de transparencia del lanzador no se aplica. El teclado queda capturado mientras el lanzador está abierto. Hacer clic en el fondo o pulsar Esc cierra el lanzador.
 
 ### ARGVUS Snippets (TUI)
 

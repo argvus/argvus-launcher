@@ -403,7 +403,7 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
-Das Launcher-TUI-Fenster öffnet sich mit 115 × 25 Zellen, horizontal zentriert und 40 px von der Taskleiste entfernt. Liegt die Taskleiste oben, gleitet es von oben herein, liegt sie unten, von unten. Solange es geöffnet ist, bleibt es auf allen Arbeitsflächen sichtbar.
+Der Launcher-TUI läuft wie der GTK-Launcher: als Kitty-Panel auf der Layer-Shell-Overlay-Ebene, das den gesamten Monitor abdeckt, einschließlich der Taskleiste. Er ist kein Fenster, daher gelten keine Fensterregeln, kein Rahmen, Schatten, keine Ecken und keine Fensteranimation. Der Hintergrund um das Panel ist vollständig transparent; ist Unschärfe aktiviert, macht Hyprland alles dahinter unscharf, einschließlich der Taskleiste, ohne Tönung; ist sie deaktiviert, scheint der Desktop unverschwommen durch. Die TUI zeichnet ein eigenes Panel mit Rahmen, 115 × 25 Zellen groß, horizontal zentriert und mit einem Drittel des freien vertikalen Platzes darüber. Das Panel ist undurchsichtig wie das GTK-Launcher-Panel; die Transparenz-Einstellung des Launchers gilt dafür nicht. Während der Launcher geöffnet ist, wird die Tastatur abgefangen. Ein Klick auf den Hintergrund oder Esc schließt den Launcher.
 
 ### ARGVUS Snippets (TUI)
 

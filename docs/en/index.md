@@ -417,7 +417,7 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
-The Launcher TUI window opens at 115 × 25 cells, horizontally centered and 40 px from the taskbar. It slides down from a top taskbar and up from a bottom taskbar, and it stays visible on every workspace while it is open.
+The Launcher TUI runs like the GTK Launcher: a Kitty panel on the layer-shell overlay layer that covers the whole monitor, taskbar included. It is not a window, so no window rule, border, shadow, rounding or window animation applies. The backdrop around the panel is fully transparent. When blur is enabled, Hyprland blurs everything behind it, taskbar included, without any tint; with blur disabled, the desktop shows through unblurred. The TUI draws its own bordered 115 × 25 cell panel, horizontally centered with a third of the free vertical space above it. The panel is opaque, like the GTK Launcher panel, so the launcher transparency setting does not apply to it. The keyboard is grabbed while the Launcher is open. Clicking the backdrop or pressing Esc closes the Launcher.
 
 ### ARGVUS Snippets (TUI)
 

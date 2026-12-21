@@ -19,7 +19,7 @@ build it.
 ## Universal search
 
 `argvus launcher` opens a panel for applications, windows, settings,
-actions, projects, SSH, files and shortcut help. The TUI window (`argvus launcher --tui`) opens next to the taskbar edge, not vertically centred. Configure sources, priorities,
+actions, projects, SSH, files and shortcut help. The TUI (`argvus launcher --tui`) runs as a Kitty panel on the layer-shell overlay layer, covering the whole monitor like the GTK Launcher; the TUI draws its 115 × 25 cell panel centred horizontally, and Hyprland blurs the background, taskbar included, when blur is enabled. Configure sources, priorities,
 favorites and indexing with `argvus control-center launcher`. In every display
 mode, choose All to search enabled sources or Files to search only files. The
 disk index covers eligible names and paths in HOME or the configured folders.

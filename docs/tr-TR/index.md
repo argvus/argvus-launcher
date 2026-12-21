@@ -419,7 +419,7 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
-Başlatıcının TUI penceresi 115 × 25 hücre boyutunda açılır, yatayda ortalanır ve görev çubuğundan 40 px uzakta durur. Görev çubuğu üstteyse yukarıdan, altta ise aşağıdan kayarak açılır. Açık olduğu sürece tüm çalışma alanlarında görünür.
+Başlatıcının TUI'si GTK başlatıcısı gibi çalışır: panel çubuğu dahil tüm monitörü kaplayan layer-shell overlay katmanında bir Kitty paneli. Pencere değildir; bu yüzden pencere kuralları, kenarlık, gölge, yuvarlak köşe ve pencere animasyonu uygulanmaz. Panelin çevresindeki arka plan tamamen saydamdır; bulanıklaştırma etkinken Hyprland, görev çubuğu dahil arkadaki her şeyi tonsuz bulanıklaştırır; kapalıyken masaüstü bulanıklaştırılmadan görünür. TUI, 115 × 25 hücrelik kenarlıklı kendi panelini çizer; panel yatayda ortalanır ve üstteki boş dikey alanın üçte biri kadar boşluk bırakılır. Panel GTK başlatıcı paneli gibi opaktır; başlatıcının saydamlık ayarı buna uygulanmaz. Başlatıcı açıkken klavye yakalanır. Arka plana tıklamak ya da Esc tuşuna basmak başlatıcıyı kapatır.
 
 ### ARGVUS Snippets (TUI)
 

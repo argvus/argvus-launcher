@@ -413,7 +413,7 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
-A janela TUI do Launcher abre com 115 × 25 células, centrada na horizontal e a 40 px da barra de tarefas. Com a barra no topo, desliza de cima; com a barra em baixo, desliza de baixo. Enquanto estiver aberta, fica visível em todos os espaços de trabalho.
+A TUI do Launcher funciona como o Launcher GTK: um painel Kitty na camada overlay do layer-shell que cobre o monitor inteiro, incluindo a barra de tarefas. Não é uma janela, pelo que não se aplicam regras de janela, contorno, sombra, cantos arredondados nem animação de janela. O fundo à volta do painel é totalmente transparente; com o desfoque ativo, o Hyprland desfoca tudo o que está atrás, incluindo a barra de tarefas, sem tom; com o desfoque desativado, o ambiente de trabalho aparece sem desfoque. A TUI desenha o seu próprio painel com contorno de 115 × 25 células, centrado na horizontal e com um terço do espaço vertical livre por cima. O painel é opaco, como o painel do Launcher GTK, pelo que a definição de transparência do Launcher não se aplica. O teclado fica capturado enquanto o Launcher estiver aberto. Clicar no fundo ou premir Esc fecha o Launcher.
 
 ### ARGVUS Snippets (TUI)
 

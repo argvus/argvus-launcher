@@ -422,7 +422,7 @@ argvus launcher --tui
 argvus launcher --gui
 ```
 
-Cửa sổ TUI của Launcher mở với kích thước 115 × 25 ô, căn giữa theo chiều ngang và cách thanh tác vụ 40 px. Khi thanh tác vụ ở trên, cửa sổ trượt xuống từ trên; khi ở dưới, trượt lên từ dưới. Khi đang mở, cửa sổ luôn hiển thị trên mọi không gian làm việc.
+TUI của Launcher chạy giống Launcher GTK: dưới dạng bảng Kitty trên lớp overlay của layer-shell, phủ kín toàn màn hình, kể cả thanh tác vụ. Nó không phải cửa sổ nên không áp dụng quy tắc cửa sổ, viền, bóng đổ, góc bo tròn hay hiệu ứng cửa sổ. Nền quanh bảng hoàn toàn trong suốt; khi bật làm mờ, Hyprland làm mờ mọi thứ phía sau, kể cả thanh tác vụ, không có lớp màu; khi tắt, màn hình nền hiện ra không bị mờ. TUI tự vẽ bảng có viền 115 × 25 ô, căn giữa theo chiều ngang và chừa một phần ba khoảng trống phía trên. Bảng đục như bảng Launcher GTK, nên cài đặt độ trong suốt của Launcher không áp dụng cho nó. Bàn phím được giữ khi Launcher đang mở. Nhấp vào nền hoặc nhấn Esc để đóng Launcher.
 
 ### ARGVUS Snippets (TUI)
 
