@@ -17,7 +17,7 @@ description: ランチャーと検索 — Quickshell/QML + Rust.
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | アプリケーションランチャー |
 | `SUPER + O` | プロジェクト切り替え | `argvus projects` | プロジェクト切り替え |
-| `SUPER + ALT + 1` から `9` | その位置のプロジェクトを開く | `argvus projects open N` | プロジェクト切り替え |
+| `SUPER + CTRL + 1` から `9` | その位置のプロジェクトを開く | `argvus projects open N` | プロジェクト切り替え |
 | `SUPER + ALT + S` | SSHホストピッカー | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | スニペットピッカー | `argvus snippets` | スニペット |
 | `SUPER + ALT + G` | プロジェクトピッカー、その後 git TUI | `argvus git` | Git |
@@ -53,9 +53,9 @@ Quickshell: `launcher/Theme.qml`
 
 `argvus projects`（`SUPER + O`）は、追加したプロジェクトを一覧表示し、選択したプロジェクトを独自のHyprlandワークスペースで開き、そのディレクトリ内に`argvus terminal`があります。プロジェクトのワークスペースが既に存在する場合、スイッチャーはそれにフォーカスするだけです。
 
-キーボードのみでアクセスするには、`SUPER + ALT + 1`から`SUPER + ALT + 9`を使用して、メニューなしでリスト内のその位置のプロジェクトを開きます。位置はメニューに表示されている番号です。リストの順序に従うため、プロジェクトの追加や削除により変わることがあります。`argvus projects open <number or directory name>`はターミナルから同じことを行い、失敗した場合は通知として表示されます。
+キーボードのみでアクセスするには、`SUPER + CTRL + 1`から`SUPER + CTRL + 9`を使用して、メニューなしでリスト内のその位置のプロジェクトを開きます。位置はメニューに表示されている番号です。リストの順序に従うため、プロジェクトの追加や削除により変わることがあります。`argvus projects open <number or directory name>`はターミナルから同じことを行い、失敗した場合は通知として表示されます。
 
-実際のプロジェクトリストは9件に制限されています。これは`SUPER + ALT + 1..9`が対応できる数がそれだけだからです。`argvus projects add`（およびそれを呼び出すコントロールセンターのプロジェクトページ）は、合計が9を超えるプロジェクトまたはルートを追加することを拒否し、代わりにエラーを報告します。
+実際のプロジェクトリストは9件に制限されています。これは`SUPER + CTRL + 1..9`が対応できる数がそれだけだからです。`argvus projects add`（およびそれを呼び出すコントロールセンターのプロジェクトページ）は、合計が9を超えるプロジェクトまたはルートを追加することを拒否し、代わりにエラーを報告します。
 
 プロジェクトは、argvus-config の `projects` セクションの 2 か所から来ます：
 
@@ -82,7 +82,9 @@ argvus projects list                    # prints the roots and paths
 
 ## SSH (`SUPER + ALT + S`)
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH にはローカルの SSH サービスが必要です。`sshd.service` も `sshd.socket` も有効でない場合は何も開かず、通知で「SSH サービスが無効です。」と表示されます。`sudo systemctl enable --now sshd` で起動してください。ピッカーは ARGVUS SSH に選択したインターフェースで開きます（既定は GTK 4）。TUI はホストのアドレス、ユーザー、ポート、ID ファイルを表示し、ボタンは **接続** と **コマンドをコピー** です。
 
 `SUPER + ALT + S` は、`~/.ssh/config` で定義されたホストを持つピッカーを開きます。選択されたホストは、現在のワークスペースで `ssh <host>` を実行する新しい ARGVUS ターミナルで開きます。
 
@@ -119,6 +121,8 @@ Host myhost
 ### コマンド
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -127,6 +131,7 @@ argvus ssh open myhost   # opens a specific host without the picker
 | 症状 | 原因と解決方法 |
 | --- | --- |
 | 通知「~/.ssh/config にホストが見つかりません」 | ファイルが存在しないか、`Host` の行がありません。`argvus ssh list` を実行して確認してください。 |
+| 通知「SSH サービスが無効です。」 | sshd が停止しています。`sudo systemctl enable --now sshd` で起動してください。 |
 | ピッカーにホストが表示されない | ワイルドカードで指定されている、`Include` ファイルから来ている、または許可されていない文字が含まれています。通常のエイリアスでメインファイルに追加してください。 |
 | ウィンドウがすぐにエラー状態を表示する | 通常のターミナルで `ssh <host>` を実行して、完全なメッセージを確認してください（ホストに到達できない、キーが間違っているなど）。 |
 | ウィンドウにテキストの代わりに `message.ssh_session_ended` が表示される | インストールされている `argvus` パッケージがこのバージョンより古いです。`argvus` を更新してください。 |
@@ -340,9 +345,9 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 パッケージ`argvus-launcher`はアーキテクチャに依存せず、以下をインストールします：
 
-- 同じディレクトリに`argvus launcher`、`argvus-snippets`、`argvus-ssh`、`argvus-git`
+- 同じディレクトリに`argvus launcher`、`argvus-snippets`、`argvus-git`
 
-必要な依存関係: `argvus-session`、`argvus-appearance`、`argvus`、`bash`、`jq`、`hyprland`、`libnotify`、`wl-clipboard`、`wtype`、`gnupg`、および`pinentry`（`pinentry-gtk`を提供）。オプションの依存関係: SSHピッカーおよびSSHキー管理用の`openssh`; git TUI用の`lazygit`および`gitui`。
+必要な依存関係: `argvus-session`、`argvus-appearance`、`argvus`、`bash`、`jq`、`hyprland`、`libnotify`、`wl-clipboard`、`wtype`、`gnupg`、および`pinentry`（`pinentry-gtk`を提供）。オプションの依存関係: git TUI用の`lazygit`および`gitui`。
 
 ## トラブルシューティング
 

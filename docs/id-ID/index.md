@@ -17,7 +17,7 @@ Pintasan dideklarasikan oleh `argvus-hyprland`. Paket ini menyediakan perintah-p
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | Peluncur aplikasi |
 | `SUPER + O` | Pengalih proyek | `argvus projects` | Pengalih proyek |
-| `SUPER + ALT + 1` to `9` | Buka proyek di posisi itu | `argvus projects open N` | Pengalih proyek |
+| `SUPER + CTRL + 1` to `9` | Buka proyek di posisi itu | `argvus projects open N` | Pengalih proyek |
 | `SUPER + ALT + S` | Pemilih host SSH | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | Pemilih cuplikan | `argvus snippets` | Cuplikan |
 | `SUPER + ALT + G` | Pemilih proyek, lalu git TUI | `argvus git` | Git |
@@ -51,9 +51,9 @@ Atur pencarian → `argvus control-center launcher`.
 
 `argvus projects` (`SUPER + O`) mencantumkan proyek yang Anda tambahkan dan membuka proyek yang dipilih di workspace Hyprland-nya sendiri, dengan `argvus terminal` di direktori-nya. Jika workspace proyek sudah ada, switcher hanya memfokuskannya.
 
-Untuk akses hanya dengan keyboard, `SUPER + ALT + 1` hingga `SUPER + ALT + 9` membuka proyek pada posisi itu dalam daftar, tanpa menu. Posisi adalah angka yang ditampilkan di menu. Mereka mengikuti urutan daftar, jadi menambah atau menghapus proyek dapat mengubahnya. `argvus projects open <number or directory name>` melakukan hal yang sama dari terminal, dan kegagalan ditampilkan sebagai notifikasi.
+Untuk akses hanya dengan keyboard, `SUPER + CTRL + 1` hingga `SUPER + CTRL + 9` membuka proyek pada posisi itu dalam daftar, tanpa menu. Posisi adalah angka yang ditampilkan di menu. Mereka mengikuti urutan daftar, jadi menambah atau menghapus proyek dapat mengubahnya. `argvus projects open <number or directory name>` melakukan hal yang sama dari terminal, dan kegagalan ditampilkan sebagai notifikasi.
 
-Daftar proyek yang efektif dibatasi hingga 9, karena itu adalah jumlah maksimum yang dapat diakses oleh `SUPER + ALT + 1..9`. `argvus projects add` (dan halaman Proyek di Pusat Kontrol, yang memanggilnya) menolak untuk menambahkan proyek atau akar yang akan membuat total melebihi 9, dan melaporkan kesalahan sebagai gantinya.
+Daftar proyek yang efektif dibatasi hingga 9, karena itu adalah jumlah maksimum yang dapat diakses oleh `SUPER + CTRL + 1..9`. `argvus projects add` (dan halaman Proyek di Pusat Kontrol, yang memanggilnya) menolak untuk menambahkan proyek atau akar yang akan membuat total melebihi 9, dan melaporkan kesalahan sebagai gantinya.
 
 Sebuah proyek berasal dari dua tempat di bagian `projects` dari `argvus-config`:
 
@@ -81,7 +81,9 @@ Membuka sebuah proyek juga mencatat jalurnya sebagai proyek aktif untuk sesi ter
 
 ## SSH(`SUPER+ALT+S`)
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH memerlukan layanan SSH lokal. Jika `sshd.service` maupun `sshd.socket` tidak aktif, tidak ada yang terbuka dan notifikasi menampilkan "Layanan SSH dinonaktifkan.". Jalankan dengan `sudo systemctl enable --now sshd`. Pemilih terbuka dalam antarmuka yang dipilih untuk ARGVUS SSH (GTK secara default); TUI menampilkan alamat, pengguna, port, dan file identitas host, dengan tombol **Hubungkan** dan **Salin perintah**.
 
 `SUPER + ALT + S` membuka pemilih dengan host yang ditentukan dalam `~/.ssh/config`. Host yang dipilih terbuka di terminal ARGVUS baru yang menjalankan `ssh <host>`, di ruang kerja saat ini.
 
@@ -119,6 +121,8 @@ Saat sesi berakhir, jendela tetap terbuka dan menampilkan status keluar, misalny
 ### Perintah
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -128,6 +132,7 @@ argvus ssh open myhost   # opens a specific host without the picker
 | Gejala | Penyebab dan perbaikan |
 | --- | --- |
 | Notifikasi "tidak ada host yang ditemukan di ~/.ssh/config" | File tersebut hilang atau tidak memiliki`Host`baris. Jalankan`argvus ssh list`untuk memeriksa. |
+| Notifikasi "Layanan SSH dinonaktifkan." | sshd berhenti. Jalankan dengan `sudo systemctl enable --now sshd`. |
 | Seorang host hilang dari pemilih | Ini adalah karakter bebas, berasal dari sebuah `Include`file, atau memiliki karakter di luar set yang diperbolehkan. Letakkan di file utama dengan alias biasa. |
 | Jendela menunjukkan status kesalahan segera | Jalankan `ssh <host>`di terminal normal untuk melihat pesan lengkap (host tidak dapat dijangkau, kunci salah, dan sebagainya). |
 | Jendela menampilkan `message.ssh_session_ended`alih-alih teks | Yang terpasang`argvus`paket lebih lama daripada versi ini. Perbarui`argvus`. |
@@ -371,9 +376,9 @@ Pemilih dibuka pada tab Semua. Tab berpindah kategori dan tombol panah menavigas
 
 Paket `argvus-launcher` bersifat independen terhadap arsitektur dan menginstal:
 
-- `argvus launcher`, `argvus-snippets`, `argvus-ssh` dan `argvus-git`, di bawah direktori yang sama;
+- `argvus launcher`, `argvus-snippets`, `argvus-git`, di bawah direktori yang sama;
 
-Dependensi yang dibutuhkan: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` dan `pinentry` (yang menyediakan `pinentry-gtk`). Dependensi opsional: `openssh`, untuk pemilih SSH dan manajer kunci SSH; `lazygit` dan `gitui`, untuk TUI git.
+Dependensi yang dibutuhkan: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` dan `pinentry` (yang menyediakan `pinentry-gtk`). Dependensi opsional: `lazygit` dan `gitui`, untuk TUI git.
 
 ## Pemecahan masalah
 

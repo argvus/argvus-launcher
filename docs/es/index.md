@@ -17,7 +17,7 @@ Los atajos se declaran mediante `argvus-hyprland`. Este paquete proporciona los 
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | Lanzador de aplicaciones |
 | `SUPER + O` | Cambiador de proyectos | `argvus projects` | Cambiador de proyectos |
-| `SUPER + ALT + 1` a `9` | Abrir el proyecto en esa posición | `argvus projects open N` | Cambiador de proyectos |
+| `SUPER + CTRL + 1` a `9` | Abrir el proyecto en esa posición | `argvus projects open N` | Cambiador de proyectos |
 | `SUPER + ALT + S` | Selector de host SSH | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | Selector de fragmentos | `argvus snippets` | Fragmentos |
 | `SUPER + ALT + G` | Selector de proyectos, luego TUI de git | `argvus git` | Git |
@@ -55,9 +55,9 @@ Configurar búsqueda → `argvus control-center launcher`.
 
 `argvus projects` (`SUPER + O`) lista los proyectos que agregaste y abre el seleccionado en su propio espacio de trabajo de Hyprland, con un `argvus terminal` en su directorio. Si el espacio de trabajo del proyecto ya existe, el conmutador solo se enfoca en él.
 
-Para acceso solo por teclado, `SUPER + ALT + 1` a `SUPER + ALT + 9` abren el proyecto en esa posición de la lista, sin el menú. Las posiciones son los números mostrados en el menú. Siguen el orden de la lista, por lo que agregar o quitar un proyecto puede cambiarlas. `argvus projects open <number or directory name>` hace lo mismo desde un terminal, y los errores se muestran como una notificación.
+Para acceso solo por teclado, `SUPER + CTRL + 1` a `SUPER + CTRL + 9` abren el proyecto en esa posición de la lista, sin el menú. Las posiciones son los números mostrados en el menú. Siguen el orden de la lista, por lo que agregar o quitar un proyecto puede cambiarlas. `argvus projects open <number or directory name>` hace lo mismo desde un terminal, y los errores se muestran como una notificación.
 
-La lista efectiva de proyectos está limitada a 9, ya que eso es todo lo que `SUPER + ALT + 1..9` puede direccionar. `argvus projects add` (y la página de Proyectos del Centro de Control, que lo llama) se niega a agregar un proyecto o raíz que haga superar el total de 9, y reporta el error en su lugar.
+La lista efectiva de proyectos está limitada a 9, ya que eso es todo lo que `SUPER + CTRL + 1..9` puede direccionar. `argvus projects add` (y la página de Proyectos del Centro de Control, que lo llama) se niega a agregar un proyecto o raíz que haga superar el total de 9, y reporta el error en su lugar.
 
 Un proyecto proviene de dos lugares en la sección `projects` de `argvus-config`:
 
@@ -84,7 +84,9 @@ Abrir un proyecto también registra su ruta como el proyecto activo para la sesi
 
 ## SSH (`SUPER + ALT + S`)
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH necesita el servicio SSH local. Si ni `sshd.service` ni `sshd.socket` están activos, no se abre nada y una notificación muestra «El servicio SSH está desactivado.» Inícielo con `sudo systemctl enable --now sshd`. El selector se abre en la interfaz elegida para ARGVUS SSH (GTK 4 por defecto); la TUI muestra la dirección, el usuario, el puerto y el archivo de identidad del host, y los botones **Conectar** y **Copiar comando**.
 
 `SUPER + ALT + S` abre un selector con los hosts definidos en `~/.ssh/config`. El host seleccionado se abre en un nuevo terminal ARGVUS ejecutando `ssh <host>`, en el espacio de trabajo actual.
 
@@ -121,6 +123,8 @@ Cuando la sesión termina, la ventana permanece abierta y muestra el estado de s
 ### Comandos
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -129,6 +133,7 @@ argvus ssh open myhost   # opens a specific host without the picker
 | Síntoma | Causa y solución |
 | --- | --- |
 | Notificación "no hosts found in ~/.ssh/config" | El archivo falta o no tiene líneas `Host`. Ejecute `argvus ssh list` para comprobar. |
+| Notificación "El servicio SSH está desactivado." | sshd está detenido. Inícielo con `sudo systemctl enable --now sshd`. |
 | Falta un host en el selector | Es un comodín, proviene de un archivo `Include`, o tiene caracteres fuera del conjunto permitido. Colóquelo en el archivo principal con un alias simple. |
 | La ventana muestra un estado de error de inmediato | Ejecute `ssh <host>` en una terminal normal para ver el mensaje completo (host inalcanzable, clave incorrecta, etc.). |
 | La ventana muestra `message.ssh_session_ended` en lugar de texto | El paquete `argvus` instalado es más antiguo que esta versión. Actualice `argvus`. |
@@ -343,9 +348,9 @@ El selector se abre en Todos. Tab recorre las categorías y las flechas recorren
 
 El paquete `argvus-launcher` es independiente de la arquitectura e instala:
 
-- `argvus launcher`, `argvus-snippets`, `argvus-ssh` y `argvus-git`, bajo el mismo directorio;
+- `argvus launcher`, `argvus-snippets`, `argvus-git`, bajo el mismo directorio;
 
-Dependencias requeridas: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` y `pinentry` (que proporciona `pinentry-gtk`). Dependencias opcionales: `openssh`, para el selector SSH y el gestor de claves SSH; `lazygit` y `gitui`, para la interfaz TUI de git.
+Dependencias requeridas: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` y `pinentry` (que proporciona `pinentry-gtk`). Dependencias opcionales: `lazygit` y `gitui`, para la interfaz TUI de git.
 
 ## Solución de problemas
 

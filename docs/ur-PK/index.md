@@ -17,7 +17,7 @@ description: لانچر اور تلاش — Quickshell/QML + Rust.
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | ایپلیکیشن لانچر |
 | `SUPER + O` | پروجیکٹ سوئچر | `argvus projects` | پروجیکٹ سوئچر |
-| `SUPER + ALT + 1` to `9`                                                 | ﮟﯿﻟﻮﮭﮐ ﮧﺑﻮﺼﻨﻣ ﺮﭘ ﻡﺎﻘﻣ ﺱﺍ | `argvus projects open N`                                                            | ﺮﭽﺋﻮﺳ ﭧﮑﯿﺟﻭﺮﭘ |
+| `SUPER + CTRL + 1` to `9`                                                 | ﮟﯿﻟﻮﮭﮐ ﮧﺑﻮﺼﻨﻣ ﺮﭘ ﻡﺎﻘﻣ ﺱﺍ | `argvus projects open N`                                                            | ﺮﭽﺋﻮﺳ ﭧﮑﯿﺟﻭﺮﭘ |
 | `SUPER + ALT + S` | SSH میزبان چننے والا | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | ٹکڑا چننے والا | `argvus snippets` | ٹکڑوں |
 | `SUPER + ALT + G` | پروجیکٹ چننے والا، پھر گٹ TUI | `argvus git` | گٹ |
@@ -51,7 +51,7 @@ Quickshell: `launcher/Theme.qml`
 
 `argvus projects` (`SUPER + O` ﮏﯾﺍ ﮫﺗﺎﺳ ﮯﮐ ،ﮯﮨ ﺎﺘﻟﻮﮭﮐ ﮟﯿﻣ ﺲﯿﭙﺳﺍ ﮎﺭﻭ Hyprland ﮯﻨﭘﺍ ﮯﮐ ﺱﺍ ﻮﮐ ﭧﮑﯿﺟﻭﺮﭘ ﮦﺪﺷ ﺐﺨﺘﻨﻣ`argvus terminal`۔ﮯﮨ ﺎﺗﺮﮐ ﺯﻮﮐﺮﻣ ﮧﺟﻮﺗ ﺮﭘ ﺱﺍ ﻑﺮﺻ ﺮﭽﺋﻮﺳ ﻮﺗ ،ﮯﮨ ﺩﻮﺟﻮﻣ ﮯﺳ ﮯﻠﮩﭘ ﺲﯿﭙﺳﺍ ﮎﺭﻭ ﺎﮐ ﭧﮑﯿﺟﻭﺮﭘ
 
-مؤثر پروجیکٹ کی فہرست 9 پر محدود ہے، کیونکہ یہ تمام argvus پروجیکٹس کھلے ہیں <نمبر یا ڈائریکٹری کا نام> SUPER + ALT + 9 `SUPER + ALT + 1` `SUPER + ALT + 9` `argvus projects open <number or directory name>` `SUPER + ALT + 1..9` ایڈریس کر سکتے ہیں۔ `argvus projects add` (اور کنٹرول سینٹر کا پروجیکٹس صفحہ، جو اسے کہتے ہیں) کسی پروجیکٹ یا روٹ کو شامل کرنے سے انکار کرتا ہے جو کل ماضی 9 کو آگے بڑھاتا ہے، اور اس کی بجائے غلطی کی اطلاع دیتا ہے۔
+مؤثر پروجیکٹ کی فہرست 9 پر محدود ہے، کیونکہ یہ تمام argvus پروجیکٹس کھلے ہیں <نمبر یا ڈائریکٹری کا نام> SUPER + CTRL + 9 `SUPER + CTRL + 1` `SUPER + CTRL + 9` `argvus projects open <number or directory name>` `SUPER + CTRL + 1..9` ایڈریس کر سکتے ہیں۔ `argvus projects add` (اور کنٹرول سینٹر کا پروجیکٹس صفحہ، جو اسے کہتے ہیں) کسی پروجیکٹ یا روٹ کو شامل کرنے سے انکار کرتا ہے جو کل ماضی 9 کو آگے بڑھاتا ہے، اور اس کی بجائے غلطی کی اطلاع دیتا ہے۔
 
 :ﮯﮨ ﺎﺗﺁ ﮯﺳ ﮞﻮﮩﮕﺟ ﻭﺩ ﮟﯿﻣ ﻦﺸﮑﯿﺳ `projects` ﮯﮐ `argvus-config` ﭧﮑﯿﺟﻭﺮﭘ ﮏ
 
@@ -79,7 +79,9 @@ argvus projects list                    # prints the roots and paths
 
 ##                                                (`SUPER + ALT + S`) ﭻﯾﺍ ﺲﯾﺍ ﺲﯾﺍ
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH کو مقامی SSH سروس درکار ہے۔ جب `sshd.service` اور `sshd.socket` دونوں فعال نہ ہوں تو کچھ نہیں کھلتا اور ایک اطلاع "SSH سروس غیر فعال ہے۔" دکھاتی ہے۔ `sudo systemctl enable --now sshd` سے اسے شروع کریں۔ چننے والا ARGVUS SSH کے لیے منتخب انٹرفیس میں کھلتا ہے (ڈیفالٹ GTK 4)؛ TUI ہوسٹ کا پتہ، صارف، پورٹ اور شناختی فائل دکھاتا ہے، اور بٹن **جڑیں** اور **کمانڈ کاپی کریں** ہیں۔
 
 `SUPER + ALT + S`               ﮟﯿﮨ ﮯﺌﮔ ﮯﯿﮐ ﻒﯾﺮﻌﺗ ﮟﯿﻣ ﺱﺍ ﻮﺟ ﮯﮨ ﺎﺘﻟﻮﮭﮐ ﺮّﮑﭘ ﮏﯾﺍ ﮫﺗﺎﺳ ﮯﮐ ﮞﻮﻧﺎﺑﺰﯿﻣ `~/.ssh/config`              ﮯﮨ ﺎﮨﺭ ﻞﭼ ﻮﺟ ﮯﮨ ﺎﺘﻠﮭﮐ ﮟﯿﻣ ﻞﻨﯿﻣﺮﭨ ARGVUS ﮯﺌﻧ ﮏﯾﺍ ﭧﺳﻮﮨ ﮦﺪﺷ ﺐﺨﺘﻨﻣ .`ssh <host>`                                                      ۔ﮟﯿﻣ ﮧﮕﺟ ﯽﮐ ﻡﺎﮐ ﮦﺩﻮﺟﻮﻣ ،
 
@@ -115,6 +117,8 @@ Host myhost
 ### احکام
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -371,7 +375,7 @@ ARGVUS_GIT_TUI=gitui argvus git
 
                :ﮯﮨ ﺎﺗﺮﮐ ﺐﺼﻧ ﮧﯾ ﺭﻭﺍ ﮯﮨ ﺩﺍﺯﺁ ﮯﺳ ﺮﯿﻤﻌﺗ ﻦﻓ `argvus-launcher` ﺞﯿﮑﯿﭘ
 
-- `argvus launcher`, `argvus-snippets`, `argvus-ssh` ﺭﻭﺍ `argvus-git`،
+- `argvus launcher`, `argvus-snippets`, `argvus-git`،
 
 ## خرابی کا سراغ لگانا
 

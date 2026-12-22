@@ -18,7 +18,7 @@ description: লঞ্চার ও অনুসন্ধান — Quickshell/Q
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | অ্যাপ্লিকেশন লঞ্চার |
 | `SUPER + O` | প্রজেক্ট সুইচার | `argvus projects` | প্রজেক্ট সুইচার |
-| `SUPER + ALT + 1` to `9` | প্রকল্পটি সেই অবস্থানে খুলুন | `argvus projects open N` | প্রজেক্ট সুইচার |
+| `SUPER + CTRL + 1` to `9` | প্রকল্পটি সেই অবস্থানে খুলুন | `argvus projects open N` | প্রজেক্ট সুইচার |
 | `SUPER + ALT + S` | SSH হোস্ট পিকার | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | স্নিপেট বাছাইকারী | `argvus snippets` | স্নিপেট |
 | `SUPER + ALT + G` | প্রজেক্ট পিকার, তারপর git TUI | `argvus git` | Git |
@@ -52,9 +52,9 @@ Quickshell: `launcher/Theme.qml`
 
 `argvus projects` (`SUPER + O`) আপনি যে প্রকল্পগুলো যোগ করেছেন সেগুলো তালিকাভুক্ত করে এবং নির্বাচিতটিকে তার নিজস্ব Hyprland কর্মক্ষেত্রে খুলে, যার ডিরেক্টরিতে একটি `argvus terminal` থাকে। যদি প্রকল্পের কর্মক্ষেত্র ইতিমধ্যেই বিদ্যমান থাকে, সুইচার কেবল এটিকে ফোকাস করে।
 
-কীবোর্ড-শুধু অ্যাক্সেসের জন্য, `SUPER + ALT + 1` থেকে `SUPER + ALT + 9` পর্যন্ত সেই পজিশনে প্রজেক্টটি তালিকায় খুলুন, মেনু ব্যবহার না করে। পজিশনগুলি মেনুতে প্রদর্শিত সংখ্যাগুলি। এগুলি তালিকার ক্রম অনুসরণ করে, তাই একটি প্রজেক্ট যোগ বা মুছে ফেলা এগুলিকে পরিবর্তন করতে পারে। `argvus projects open <number or directory name>` টার্মিনাল থেকে একই কাজ করে, এবং ব্যর্থতা একটি নোটিফিকেশন হিসেবে দেখানো হয়।
+কীবোর্ড-শুধু অ্যাক্সেসের জন্য, `SUPER + CTRL + 1` থেকে `SUPER + CTRL + 9` পর্যন্ত সেই পজিশনে প্রজেক্টটি তালিকায় খুলুন, মেনু ব্যবহার না করে। পজিশনগুলি মেনুতে প্রদর্শিত সংখ্যাগুলি। এগুলি তালিকার ক্রম অনুসরণ করে, তাই একটি প্রজেক্ট যোগ বা মুছে ফেলা এগুলিকে পরিবর্তন করতে পারে। `argvus projects open <number or directory name>` টার্মিনাল থেকে একই কাজ করে, এবং ব্যর্থতা একটি নোটিফিকেশন হিসেবে দেখানো হয়।
 
-কার্যকর প্রকল্পের তালিকাটি ৯-এর মধ্যে সীমাবদ্ধ, কারণ এটিই `SUPER + ALT + 1..9` ঠিক করতে পারে। `argvus projects add` (এবং নিয়ন্ত্রণ কেন্দ্রের প্রকল্প পৃষ্ঠা, যা এটিকে কল করে) এমন কোনো প্রকল্প বা মূল যোগ করতে অস্বীকার করে যা মোট সংখ্যা ৯-এর বেশি করবে, এবং পরিবর্তে ত্রুটির রিপোর্ট করে।
+কার্যকর প্রকল্পের তালিকাটি ৯-এর মধ্যে সীমাবদ্ধ, কারণ এটিই `SUPER + CTRL + 1..9` ঠিক করতে পারে। `argvus projects add` (এবং নিয়ন্ত্রণ কেন্দ্রের প্রকল্প পৃষ্ঠা, যা এটিকে কল করে) এমন কোনো প্রকল্প বা মূল যোগ করতে অস্বীকার করে যা মোট সংখ্যা ৯-এর বেশি করবে, এবং পরিবর্তে ত্রুটির রিপোর্ট করে।
 
 একটি প্রকল্প `projects` অংশের `argvus-config`-এর দুটি স্থান থেকে আসে:
 
@@ -82,7 +82,9 @@ argvus projects list                    # prints the roots and paths
 
 ## এসএসএইচ (`SUPER + ALT + S`)
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH-এর জন্য স্থানীয় SSH সার্ভিস দরকার। `sshd.service` ও `sshd.socket` কোনোটিই সক্রিয় না থাকলে কিছু খোলে না এবং একটি বিজ্ঞপ্তি "SSH পরিষেবা নিষ্ক্রিয়।" দেখায়। `sudo systemctl enable --now sshd` দিয়ে এটি চালু করুন। পিকার ARGVUS SSH-এর জন্য নির্বাচিত ইন্টারফেসে খোলে (ডিফল্ট GTK 4); TUI হোস্টের ঠিকানা, ব্যবহারকারী, পোর্ট ও শনাক্তকরণ ফাইল দেখায়, আর বোতাম দুটি **সংযুক্ত হন** ও **কমান্ড কপি করুন**।
 
 `SUPER + ALT + S` `~/.ssh/config`-এ সংজ্ঞায়িত হোস্টগুলির সাথে একটি পিকার খুলে। নির্বাচিত হোস্টটি বর্তমান ওয়ার্কস্পেসে `ssh <host>` চালানো একটি নতুন ARGVUS টার্মিনালে খোলে।
 
@@ -120,6 +122,8 @@ Host myhost
 ### কমান্ড
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -129,6 +133,7 @@ argvus ssh open myhost   # opens a specific host without the picker
 | উপসর্গ | কারণ এবং সংশোধন |
 | --- | --- |
 | বিজ্ঞপ্তি "~/.ssh/config-এ কোনো হোস্ট পাওয়া যায়নি" | ফাইলটি অনুপস্থিত বা এতে কিছু নেই`Host`লাইন। চালাও`argvus ssh list`পরীক্ষা করতে। |
+| বিজ্ঞপ্তি "SSH পরিষেবা নিষ্ক্রিয়।" | sshd বন্ধ আছে। `sudo systemctl enable --now sshd` দিয়ে চালু করুন। |
 | পিকার থেকে একটি হোস্ট অনুপস্থিত | এটি একটি ওয়াইল্ডকার্ড, যা আসে একটি `Include`ফাইল, অথবা অনুমোদিত সেটের বাইরে অক্ষর রয়েছে। এটি একটি সাধারণ ছদ্মনামে মূল ফাইলে রাখুন। |
 | উইন্ডোটি সঙ্গে সঙ্গে একটি ত্রুটি স্থিতি দেখায় | চালান `ssh <host>`সাধারণ টার্মিনালে সম্পূর্ণ বার্তা দেখতে (অপ্রাপ্য হোস্ট, ভুল কি, ইত্যাদি)। |
 | জানালাটি দেখায়`message.ssh_session_ended`পাঠ্য এর পরিবর্তে | ইনস্টল করা হয়েছে`argvus`প্যাকেজটি এই সংস্করণের থেকে পুরনো। আপডেট করুন`argvus`. |
@@ -350,9 +355,9 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 `argvus-launcher` প্যাকেজটি স্থাপত্য-নিরপেক্ষ এবং এটি ইনস্টল করে:
 
-- `argvus launcher`, `argvus-snippets`, `argvus-ssh` এবং `argvus-git`, একই ডিরেক্টরির অধীনে;
+- `argvus launcher`, `argvus-snippets`, `argvus-git`, একই ডিরেক্টরির অধীনে;
 
-প্রয়োজনীয় নির্ভরতা: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` এবং `pinentry` (যা `pinentry-gtk` প্রদান করে)। ঐচ্ছিক নির্ভরতা: `openssh`, SSH পিকার এবং SSH কী ম্যানেজারের জন্য; `lazygit` এবং `gitui`, git TUI-এর জন্য।
+প্রয়োজনীয় নির্ভরতা: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` এবং `pinentry` (যা `pinentry-gtk` প্রদান করে)। ঐচ্ছিক নির্ভরতা: `lazygit` এবং `gitui`, git TUI-এর জন্য।
 
 ## সমস্যা সমাধান
 

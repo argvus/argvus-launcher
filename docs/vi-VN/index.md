@@ -17,7 +17,7 @@ Các phím tắt được khai báo bởi `argvus-hyprland`. Gói này cung cấ
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | Trình khởi chạy ứng dụng |
 | `SUPER + O` | Chuyển đổi dự án | `argvus projects` | Chuyển đổi dự án |
-| `SUPER + ALT + 1` to `9` | Mở dự án ở vị trí đó | `argvus projects open N` | Project switcher |
+| `SUPER + CTRL + 1` to `9` | Mở dự án ở vị trí đó | `argvus projects open N` | Project switcher |
 | `SUPER + ALT + S` | Bộ chọn máy chủ SSH | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | Bộ chọn đoạn trích | `argvus snippets` | Đoạn trích |
 | `SUPER + ALT + G` | Bộ chọn dự án, sau đó git TUI | `argvus git` | Git |
@@ -51,9 +51,9 @@ Cấu hình tìm kiếm → `argvus control-center launcher`.
 
 `argvus projects` (`SUPER + O`) liệt kê các dự án bạn đã thêm và mở dự án được chọn trong không gian làm việc Hyprland riêng của nó, với một `argvus terminal` trong thư mục của nó. Nếu không gian làm việc của dự án đã tồn tại, công cụ chuyển chỉ tập trung vào nó.
 
-Để truy cập chỉ bằng bàn phím, `SUPER + ALT + 1` đến `SUPER + ALT + 9` mở dự án ở vị trí đó trong danh sách, mà không cần menu. Các vị trí là các số hiển thị trong menu. Chúng theo thứ tự danh sách, vì vậy thêm hoặc bỏ bớt một dự án có thể thay đổi chúng. `argvus projects open <number or directory name>` làm tương tự từ terminal, và các lỗi sẽ được hiển thị dưới dạng thông báo.
+Để truy cập chỉ bằng bàn phím, `SUPER + CTRL + 1` đến `SUPER + CTRL + 9` mở dự án ở vị trí đó trong danh sách, mà không cần menu. Các vị trí là các số hiển thị trong menu. Chúng theo thứ tự danh sách, vì vậy thêm hoặc bỏ bớt một dự án có thể thay đổi chúng. `argvus projects open <number or directory name>` làm tương tự từ terminal, và các lỗi sẽ được hiển thị dưới dạng thông báo.
 
-Danh sách dự án hiệu quả bị giới hạn ở 9, vì đó là tất cả những gì `SUPER + ALT + 1..9` có thể xử lý. `argvus projects add` (và trang Dự án của Trung tâm Điều khiển, nơi gọi nó) từ chối thêm một dự án hoặc gốc nếu việc đó làm tổng số vượt quá 9, và thay vào đó báo lỗi.
+Danh sách dự án hiệu quả bị giới hạn ở 9, vì đó là tất cả những gì `SUPER + CTRL + 1..9` có thể xử lý. `argvus projects add` (và trang Dự án của Trung tâm Điều khiển, nơi gọi nó) từ chối thêm một dự án hoặc gốc nếu việc đó làm tổng số vượt quá 9, và thay vào đó báo lỗi.
 
 Một dự án xuất phát từ hai nơi trong phần `projects` của `argvus-config`:
 
@@ -81,7 +81,9 @@ Mở một dự án cũng ghi lại đường dẫn của nó như dự án ho�
 
 ## SSH (`SIÊU + ALT + S`)
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH cần dịch vụ SSH cục bộ. Khi cả `sshd.service` lẫn `sshd.socket` đều không hoạt động, không có gì mở ra và một thông báo hiển thị "Dịch vụ SSH đang tắt.". Khởi động bằng `sudo systemctl enable --now sshd`. Bộ chọn mở trong giao diện đã chọn cho ARGVUS SSH (mặc định GTK 4); TUI hiển thị địa chỉ, người dùng, cổng và tệp định danh của máy chủ, các nút là **Kết nối** và **Sao chép lệnh**.
 
 `SUPER + ALT + S` mở một trình chọn với các máy chủ được định nghĩa trong `~/.ssh/config`. Máy chủ được chọn sẽ mở trong một terminal ARGVUS mới chạy `ssh <host>`, trong không gian làm việc hiện tại.
 
@@ -119,6 +121,8 @@ Khi phiên làm việc kết thúc, cửa sổ vẫn mở và hiển thị trạ
 ### Lệnh
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -128,6 +132,7 @@ argvus ssh open myhost   # opens a specific host without the picker
 | Triệu chứng | Nguyên nhân và cách khắc phục |
 | --- | --- |
 | Thông báo "không tìm thấy máy chủ trong ~/.ssh/config" | Tệp tin bị thiếu hoặc không có`Host` lines. Run `argvus ssh list` to check. |
+| Thông báo "Dịch vụ SSH đang tắt." | sshd đã dừng. Khởi động bằng `sudo systemctl enable --now sshd`. |
 | A host is missing from the picker | It is a wildcard, comes from an `Include`tệp, hoặc có các ký tự nằm ngoài tập hợp cho phép. Đặt nó vào tệp chính với một bí danh đơn giản. |
 | Cửa sổ hiển thị ngay trạng thái lỗi | Chạy `ssh <host>` trong một thiết bị đầu cuối bình thường để xem thông báo đầy đủ (máy chủ không thể truy cập, khóa sai, v.v.). |
 | Cửa sổ hiển thị `message.ssh_session_ended` thay vì văn bản | Gói `argvus` đã cài đặt cũ hơn phiên bản này. Cập nhật `argvus`. |
@@ -361,9 +366,9 @@ Trình chọn mở ở mục Tất cả. Tab chuyển danh mục và các phím 
 
 Gói `argvus-launcher` là không phụ thuộc kiến trúc và cài đặt:
 
-- `argvus launcher`, `argvus-snippets`, `argvus-ssh` và `argvus-git`, trong cùng một thư mục;
+- `argvus launcher`, `argvus-snippets`, `argvus-git`, trong cùng một thư mục;
 
-Các phụ thuộc bắt buộc: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` và `pinentry` (cung cấp `pinentry-gtk`). Các phụ thuộc tùy chọn: `openssh`, cho trình chọn SSH và trình quản lý khóa SSH; `lazygit` và `gitui`, cho giao diện TUI của git.
+Các phụ thuộc bắt buộc: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` và `pinentry` (cung cấp `pinentry-gtk`). Các phụ thuộc tùy chọn: `lazygit` và `gitui`, cho giao diện TUI của git.
 
 ## Khắc phục sự cố
 

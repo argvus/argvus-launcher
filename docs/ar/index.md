@@ -17,7 +17,7 @@ description: المشغّل والبحث — Quickshell/QML + Rust.
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | مشغل التطبيقات |
 | `SUPER + O` | مشروع الجلاد | `argvus projects` | مشروع الجلاد |
-| `SUPER + ALT + 1` to `9`                                               | ﻊﺿﻮﻤﻟﺍ ﻚﻟﺫ ﻲﻓ ﻉﻭﺮﺸﻤﻟﺍ ﺢﺘﻓﺍ | `argvus projects open N`                                                             | ﻉﻭﺮﺸﻤﻟﺍ ﻝّﺪﺒﻣ |
+| `SUPER + CTRL + 1` to `9`                                               | ﻊﺿﻮﻤﻟﺍ ﻚﻟﺫ ﻲﻓ ﻉﻭﺮﺸﻤﻟﺍ ﺢﺘﻓﺍ | `argvus projects open N`                                                             | ﻉﻭﺮﺸﻤﻟﺍ ﻝّﺪﺒﻣ |
 | `SUPER + ALT + S` | منتقي مضيف SSH | `argvus ssh` | سش |
 | `SUPER + ALT + N` | منتقي المقتطفات | `argvus snippets` | مقتطفات |
 | `SUPER + ALT + G` | منتقي المشروع، ثم git TUI | `argvus git` | بوابة |
@@ -62,7 +62,7 @@ Quickshell: `launcher/Theme.qml`
 
 `argvus projects` (`SUPER + O` ﻊﻣ ،Hyprland ﻲﻓ ﺔﺻﺎﺨﻟﺍ ﻪﻠﻤﻋ ﺔﺣﺎﺴﻣ ﻲﻓ ﺩﺪﺤﻤﻟﺍ ﻉﻭﺮﺸﻤﻟﺍ ﺢﺘﻔﻳﻭ ﺎﻬﺘﻔﺿﺃ ﻲﺘﻟﺍ ﻊﻳﺭﺎﺸﻤﻟ`argvus terminal`   .ﻂﻘﻓ ﺎﻬﻴﻠﻋ ﺰﻴﻛﺮﺘﻟﺍ ﺮﺼﺘﻘﻳ ،ﻞﻌﻔﻟﺎﺑ ﺓﺩﻮﺟﻮﻣ ﻉﻭﺮﺸﻤﻟﺍ ﻞﻤﻋ ﺔﺣﺎﺴﻣ ﻥﺎﻛ ﺍﺫﺇ .ﻪﻠﻴﻟﺩ ﻲﻓ
 
-قائمة المشاريع الفعالة محددة بـ 9، نظرًا لأن هذا هو كل مشاريع argvus المفتوحة <الرقم أو اسم الدليل> SUPER + ALT + 9 `SUPER + ALT + 1` `SUPER + ALT + 9` `argvus projects open <number or directory name>` `SUPER + ALT + 1..9` يمكن معالجتها. `argvus projects add` (وصفحة المشاريع في مركز التحكم، التي تستدعيها) يرفض إضافة مشروع أو جذر من شأنه أن يدفع الإجمالي إلى ما بعد 9، ويبلغ عن الخطأ بدلاً من ذلك.
+قائمة المشاريع الفعالة محددة بـ 9، نظرًا لأن هذا هو كل مشاريع argvus المفتوحة <الرقم أو اسم الدليل> SUPER + CTRL + 9 `SUPER + CTRL + 1` `SUPER + CTRL + 9` `argvus projects open <number or directory name>` `SUPER + CTRL + 1..9` يمكن معالجتها. `argvus projects add` (وصفحة المشاريع في مركز التحكم، التي تستدعيها) يرفض إضافة مشروع أو جذر من شأنه أن يدفع الإجمالي إلى ما بعد 9، ويبلغ عن الخطأ بدلاً من ذلك.
 
          :argvus-config ﻦﻣ `projects` ﻢﺴﻗ ﻲﻓ ﻦﻴﻧﺎﻜﻣ ﻦﻣ ﻉﻭﺮﺸﻤﻟﺍ ﻲﺗﺄﻳ
 
@@ -90,7 +90,9 @@ argvus projects list                    # prints the roots and paths
 
 ##                                                  (`SUPER + ALT + S`) ﺶﺗﺇ ﺱﺇ ﺱﺇ
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+يحتاج ARGVUS SSH إلى خدمة SSH المحلية. عندما لا تكون `sshd.service` ولا `sshd.socket` نشطة، لا يُفتح شيء ويعرض إشعار "خدمة SSH معطّلة.". شغّلها بالأمر `sudo systemctl enable --now sshd`. يفتح المنتقي في الواجهة المختارة لـ ARGVUS SSH (الافتراضي GTK 4)؛ وتعرض واجهة TUI عنوان المضيف والمستخدم والمنفذ وملف الهوية، والأزرار هي **اتصال** و**نسخ الأمر**.
 
 `SUPER + ALT + S`                                              ﻲﻓ ﻦﻳﺩﺪﺤﻤﻟﺍ ﻦﻴﻔﻴﻀﻤﻟﺎﺑ ﺍًﺩﺪﺤﻣ ﺢﺘﻔﻳ`~/.ssh/config`                               ﻞﻤﻌﺗ ﺓﺪﻳﺪﺟ ARGVUS ﺔﻴﻓﺮﻃ ﻲﻓ ﺢﺘﻔﻳ ﺩﺪﺤﻤﻟﺍ ﻒﻴﻀﻤﻟﺍ .`ssh <host>`                                                     .ﺔﻴﻟﺎﺤﻟﺍ ﻞﻤﻌﻟﺍ ﺔﺣﺎﺴﻣ ﻲﻓ ،
 
@@ -126,6 +128,8 @@ Host myhost
 ### الأوامر
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```

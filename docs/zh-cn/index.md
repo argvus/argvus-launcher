@@ -17,7 +17,7 @@ description: 启动器与搜索 — Quickshell/QML + Rust.
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | 应用启动器 |
 | `SUPER + O` | 项目切换器 | `argvus projects` | 项目切换器 |
-| `SUPER + ALT + 1` 到 `9` | 打开该位置的项目 | `argvus projects open N` | 项目切换器 |
+| `SUPER + CTRL + 1` 到 `9` | 打开该位置的项目 | `argvus projects open N` | 项目切换器 |
 | `SUPER + ALT + S` | SSH 主机选择器 | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | 代码片段选择器 | `argvus snippets` | 代码片段 |
 | `SUPER + ALT + G` | 项目选择器，然后使用 git TUI | `argvus git` | Git |
@@ -55,9 +55,9 @@ Quickshell: `launcher/Theme.qml`
 
 `argvus projects`（`SUPER + O`）列出你添加的项目，并在它自己的 Hyprland 工作区中打开所选项目，其目录中有一个 `argvus terminal`。如果项目的工作区已存在，切换器只会将其聚焦。
 
-对于仅使用键盘访问，`SUPER + ALT + 1` 到 `SUPER + ALT + 9` 可以在列表中的该位置打开项目，而无需菜单。位置是菜单中显示的数字。它们遵循列表顺序，因此添加或删除项目可能会改变这些位置。`argvus projects open <number or directory name>` 可从终端执行相同操作，失败会显示为通知。
+对于仅使用键盘访问，`SUPER + CTRL + 1` 到 `SUPER + CTRL + 9` 可以在列表中的该位置打开项目，而无需菜单。位置是菜单中显示的数字。它们遵循列表顺序，因此添加或删除项目可能会改变这些位置。`argvus projects open <number or directory name>` 可从终端执行相同操作，失败会显示为通知。
 
-实际的项目列表上限为 9，因为 `SUPER + ALT + 1..9` 只能处理这么多。`argvus projects add`（以及调用它的控制中心的项目页面）会拒绝添加会使总数超过 9 的项目或根，并报告错误。
+实际的项目列表上限为 9，因为 `SUPER + CTRL + 1..9` 只能处理这么多。`argvus projects add`（以及调用它的控制中心的项目页面）会拒绝添加会使总数超过 9 的项目或根，并报告错误。
 
 一个项目来自 argvus-config 的 `projects` 部分的两个位置：
 
@@ -84,7 +84,9 @@ argvus projects list                    # prints the roots and paths
 
 ## SSH（`超级 + ALT + S`）
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH 需要本机的 SSH 服务。若 `sshd.service` 和 `sshd.socket` 都未运行，则不会打开任何内容，并会弹出通知“SSH 服务已停用。”。请使用 `sudo systemctl enable --now sshd` 启动。选择器会使用为 ARGVUS SSH 所选的界面打开（默认为 GTK 4）；TUI 会显示主机的地址、用户、端口和身份文件，按钮为**连接**和**复制命令**。
 
 `SUPER + ALT + S` 会打开一个选择器，显示在 `~/.ssh/config` 中定义的主机。所选主机会在当前工作区中以运行 `ssh <host>` 的新 ARGVUS 终端中打开。
 
@@ -121,6 +123,8 @@ Host myhost
 ### 命令
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -129,6 +133,7 @@ argvus ssh open myhost   # opens a specific host without the picker
 | 症状 | 原因及解决方法 |
 | --- | --- |
 | 通知“在 ~/.ssh/config 中未找到主机” | 文件缺失或没有 `Host` 行。运行 `argvus ssh list` 检查。 |
+| 通知“SSH 服务已停用。” | sshd 已停止。请使用 `sudo systemctl enable --now sshd` 启动。 |
 | 选择器中缺少主机 | 它是通配符，来自 `Include` 文件，或包含不允许的字符。将其放入主文件中并使用普通别名。 |
 | 窗口立即显示错误状态 | 在普通终端运行 `ssh <host>` 查看完整信息（不可访问的主机、错误的密钥等）。 |
 | 窗口显示 `message.ssh_session_ended` 而不是文本 | 安装的 `argvus` 包版本比当前版本旧。更新 `argvus`。 |
@@ -342,7 +347,7 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 包 `argvus-launcher` 与架构无关，并安装：
 
-- `argvus launcher`、`argvus-snippets`、`argvus-ssh` 和 `argvus-git`，在同一目录下；
+- `argvus launcher`、`argvus-snippets`、`argvus-git`，在同一目录下；
 
 ## 故障排解
 

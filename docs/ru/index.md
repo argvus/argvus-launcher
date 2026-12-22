@@ -17,7 +17,7 @@ description: Запуск и поиск — Quickshell/QML + Rust.
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | Запуск приложений |
 | `SUPER + O` | Переключение проекта | `argvus projects` | Переключение проекта |
-| `SUPER + ALT + 1` до `9` | Открыть проект в этой позиции | `argvus projects open N` | Переключение проекта |
+| `SUPER + CTRL + 1` до `9` | Открыть проект в этой позиции | `argvus projects open N` | Переключение проекта |
 | `SUPER + ALT + S` | Выбор SSH-хоста | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | Выбор сниппета | `argvus snippets` | Сниппеты |
 | `SUPER + ALT + G` | Выбор проекта, затем git TUI | `argvus git` | Git |
@@ -55,9 +55,9 @@ Quickshell: `launcher/Theme.qml`
 
 `argvus projects` (`SUPER + O`) перечисляет проекты, которые вы добавили, и открывает выбранный в отдельной рабочей области Hyprland, с `argvus terminal` в его каталоге. Если рабочая область проекта уже существует, переключатель просто фокусируется на ней.
 
-Для доступа только с клавиатуры, `SUPER + ALT + 1` по `SUPER + ALT + 9` открывают проект в этой позиции списка без меню. Позиции — это номера, показанные в меню. Они следуют порядку списка, поэтому добавление или удаление проекта может изменить их. `argvus projects open <number or directory name>` делает то же самое из терминала, а неудачи отображаются в виде уведомления.
+Для доступа только с клавиатуры, `SUPER + CTRL + 1` по `SUPER + CTRL + 9` открывают проект в этой позиции списка без меню. Позиции — это номера, показанные в меню. Они следуют порядку списка, поэтому добавление или удаление проекта может изменить их. `argvus projects open <number or directory name>` делает то же самое из терминала, а неудачи отображаются в виде уведомления.
 
-Эффективный список проектов ограничен 9, так как именно столько `SUPER + ALT + 1..9` может адресовать. `argvus projects add` (и страница "Проекты" в Центре управления, которая его вызывает) отказывается добавлять проект или корень, если это приведет к превышению общего количества до более чем 9, и сообщает об ошибке вместо этого.
+Эффективный список проектов ограничен 9, так как именно столько `SUPER + CTRL + 1..9` может адресовать. `argvus projects add` (и страница "Проекты" в Центре управления, которая его вызывает) отказывается добавлять проект или корень, если это приведет к превышению общего количества до более чем 9, и сообщает об ошибке вместо этого.
 
 Проект поступает из двух мест в разделе `projects` `argvus-config`:
 
@@ -84,7 +84,9 @@ argvus projects list                    # prints the roots and paths
 
 ## SSH (`СУПЕР + ALT + S`)
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH требует локальной службы SSH. Если не активны ни `sshd.service`, ни `sshd.socket`, ничего не откроется, а уведомление покажет «Служба SSH отключена.». Запустите её командой `sudo systemctl enable --now sshd`. Выбор открывается в интерфейсе, выбранном для ARGVUS SSH (по умолчанию GTK 4); TUI показывает адрес, пользователя, порт и файл ключа хоста, а кнопки — **Подключить** и **Копировать команду**.
 
 `SUPER + ALT + S` открывает выбор с хостами, определёнными в `~/.ssh/config`. Выбранный хост открывается в новом терминале ARGVUS, запущенном `ssh <host>`, в текущем рабочем пространстве.
 
@@ -121,6 +123,8 @@ Host myhost
 ### Команды
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -129,6 +133,7 @@ argvus ssh open myhost   # opens a specific host without the picker
 | Симптом | Причина и решение |
 | --- | --- |
 | Уведомление "хосты не найдены в ~/.ssh/config" | Файл отсутствует или не содержит строк `Host`. Выполните `argvus ssh list` для проверки. |
+| Уведомление «Служба SSH отключена.» | sshd остановлен. Запустите его командой `sudo systemctl enable --now sshd`. |
 | Хост отсутствует в списке выбора | Это шаблон, он берется из файла `Include` или содержит символы, не разрешенные набором. Добавьте его в основной файл с простым псевдонимом. |
 | Окно сразу показывает статус ошибки | Выполните `ssh <host>` в обычном терминале, чтобы увидеть полное сообщение (недостижимый хост, неправильный ключ и т. д.). |
 | Окно показывает `message.ssh_session_ended` вместо текста | Установленный пакет `argvus` старее этой версии. Обновите `argvus`. |
@@ -342,9 +347,9 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 Пакет `argvus-launcher` не зависит от архитектуры и устанавливает:
 
-- `argvus launcher`, `argvus-snippets`, `argvus-ssh` и `argvus-git` в одной и той же директории;
+- `argvus launcher`, `argvus-snippets`, `argvus-git` в одной и той же директории;
 
-Необходимые зависимости: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` и `pinentry` (который предоставляет `pinentry-gtk`). Необязательные зависимости: `openssh` для SSH-пикера и менеджера SSH-ключей; `lazygit` и `gitui` для git TUI.
+Необходимые зависимости: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` и `pinentry` (который предоставляет `pinentry-gtk`). Необязательные зависимости: `lazygit` и `gitui` для git TUI.
 
 ## Устранение неполадок
 

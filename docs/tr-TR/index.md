@@ -17,7 +17,7 @@ Kısayollar `argvus-hyprland` tarafından beyan edilmiştir. Bu paket, komutlar�
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | Uygulama başlatıcısı |
 | `SUPER + O` | Proje değiştirici | `argvus projects` | Proje değiştirici |
-| `SUPER + ALT + 1` - `9` | Projeyi bu konumda açın | `argvus projects open N` | Proje değiştirici |
+| `SUPER + CTRL + 1` - `9` | Projeyi bu konumda açın | `argvus projects open N` | Proje değiştirici |
 | `SUPER + ALT + S` | SSH ana bilgisayar seçici | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | Parçacık seçici | `argvus snippets` | Parçacıklar |
 | `SUPER + ALT + G` | Proje seçici, ardından git TUI | `argvus git` | Git |
@@ -51,9 +51,9 @@ Aramayı yapılandır → `argvus control-center launcher`.
 
 `argvus projects` (`SUPER + O`) eklediğiniz projeleri listeler ve seçilen projeyi kendi Hyprland çalışma alanında açar, dizininde bir `argvus terminal` ile birlikte. Projenin çalışma alanı zaten mevcutsa, geçiş aracı sadece ona odaklanır.
 
-Sadece klavye ile erişim için, `SUPER + ALT + 1`'dan `SUPER + ALT + 9`'ya listedeki o pozisyondaki projeyi menüsüz açın. Pozisyonlar menüde gösterilen numaralardır. Liste sırasını takip ederler, bu yüzden bir projeyi eklemek veya kaldırmak onları değiştirebilir. `argvus projects open <number or directory name>` aynı şeyi bir terminalden yapar ve hatalar bildirim olarak gösterilir.
+Sadece klavye ile erişim için, `SUPER + CTRL + 1`'dan `SUPER + CTRL + 9`'ya listedeki o pozisyondaki projeyi menüsüz açın. Pozisyonlar menüde gösterilen numaralardır. Liste sırasını takip ederler, bu yüzden bir projeyi eklemek veya kaldırmak onları değiştirebilir. `argvus projects open <number or directory name>` aynı şeyi bir terminalden yapar ve hatalar bildirim olarak gösterilir.
 
-Etkili proje listesi 9 ile sınırlıdır, çünkü `SUPER + ALT + 1..9` yalnızca bu kadarını adresleyebilir. `argvus projects add` (ve bunu çağıran Kontrol Merkezi'nin Projeler sayfası), toplamı 9'un üzerine çıkaracak bir proje veya kök eklemeyi reddeder ve bunun yerine hatayı bildirir.
+Etkili proje listesi 9 ile sınırlıdır, çünkü `SUPER + CTRL + 1..9` yalnızca bu kadarını adresleyebilir. `argvus projects add` (ve bunu çağıran Kontrol Merkezi'nin Projeler sayfası), toplamı 9'un üzerine çıkaracak bir proje veya kök eklemeyi reddeder ve bunun yerine hatayı bildirir.
 
 Bir proje, `projects` bölümündeki `argvus-config` içinde iki yerden gelir:
 
@@ -81,7 +81,9 @@ Bir projeyi açmak aynı zamanda oturum için etkin proje olarak yolunu kaydeder
 
 ## SSH ('SÜPER + ALT + S')
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH yerel SSH hizmetini gerektirir. Ne `sshd.service` ne de `sshd.socket` etkinse hiçbir şey açılmaz ve bir bildirim "SSH hizmeti devre dışı." uyarısını gösterir. `sudo systemctl enable --now sshd` ile başlatın. Seçici, ARGVUS SSH için seçilen arayüzde açılır (varsayılan GTK 4); TUI sunucunun adresini, kullanıcısını, bağlantı noktasını ve kimlik dosyasını gösterir, düğmeler **Bağlan** ve **Komutu kopyala**dır.
 
  opens a picker with the hosts defined in
 
@@ -127,6 +129,8 @@ Oturum sona erdiğinde, pencere açık kalır ve çıkış durumunu gösterir, �
 ### Komutlar
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -136,6 +140,7 @@ argvus ssh open myhost   # opens a specific host without the picker
 | Belirti | Nedeni ve çözümü |
 | --- | --- |
 | Notification "no hosts found in ~/.ssh/config" | The file is missing or has no `Host` lines. Run `argvus ssh list`kontrol etmek için. |
+| Bildirim "SSH hizmeti devre dışı." | sshd durdurulmuş. `sudo systemctl enable --now sshd` ile başlatın. |
 | Seçicide bir ana makine eksik | Bu bir joker karakterdir, bir `Include` dosyasından gelir veya izin verilen kümenin dışında karakterler içerir. Düz bir takma adla ana dosyaya koyun. |
 | Pencere hemen bir hata durumu gösterir | Mesajın tamamını (ulaşılamayan ana bilgisayar, yanlış anahtar vb.) görmek için normal bir terminalde `ssh <host>` komutunu çalıştırın. |
 | Pencerede metin yerine `message.ssh_session_ended` gösteriliyor | Kurulu `argvus` paketi bu sürümden daha eski. `argvus`'yu güncelleyin. |
@@ -357,9 +362,9 @@ Seçici Tümü sekmesinde açılır. Tab kategoriler arasında geçiş yapar, ok
 
 `argvus-launcher` paketi mimariden bağımsızdır ve şunları yükler:
 
-- `argvus launcher`, `argvus-snippets`, `argvus-ssh` ve `argvus-git`, aynı dizin altında;
+- `argvus launcher`, `argvus-snippets`, `argvus-git`, aynı dizin altında;
 
-Gerekli bağımlılıklar: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` ve `pinentry` (`pinentry-gtk` sağlar). İsteğe bağlı bağımlılıklar: `openssh`, SSH seçici ve SSH anahtar yöneticisi için; `lazygit` ve `gitui`, git TUI için.
+Gerekli bağımlılıklar: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` ve `pinentry` (`pinentry-gtk` sağlar). İsteğe bağlı bağımlılıklar: `lazygit` ve `gitui`, git TUI için.
 
 ## Sorun giderme
 

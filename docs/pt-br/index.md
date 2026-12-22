@@ -4,7 +4,7 @@ description: Launcher e Pesquisa — Quickshell/QML + Rust.
 slug: de/argvus-launcher/docs/pt-br/index.md
 ---
 
-O launcher principal usa Quickshell/QML com um motor local de busca em Rust. Pesquisa aplicativos, janelas abertas, configurações, ações, projetos, hosts SSH, arquivos e atalhos. Com a fonte arquivos habilitada, a busca de arquivos varre automaticamente a HOME do usuário e ignora pastas do sistema como .config e .cache. Em todos os modos, escolha Todas para pesquisar nas fontes habilitadas ou Arquivos para buscar apenas arquivos. O índice em disco é atualizado sob demanda e abrange a HOME ou as pastas configuradas. Somente nomes e caminhos são indexados, nunca o conteúdo dos documentos. Arquivos recentes dependem do registro XDG. Arquivos ocultos são excluídos por padrão e links simbólicos de diretórios não são seguidos. SSH e Snippets usam GTK 4. Em Launcher and Search, escolha a ordem A–Z ou Abertos recentemente; Abertos recentemente é o padrão. A categoria salva continua filtrando os demais resultados; desative a fonte Windows nas configurações de pesquisa para ocultar esse grupo.
+O launcher principal usa Quickshell/QML com um motor local de busca em Rust. Pesquisa aplicativos, janelas abertas, configurações, ações, projetos, hosts SSH, arquivos e atalhos. Com a fonte arquivos habilitada, a busca de arquivos varre automaticamente a HOME do usuário e ignora pastas do sistema como .config e .cache. Em todos os modos, escolha Todas para pesquisar nas fontes habilitadas ou Arquivos para buscar apenas arquivos. O índice em disco é atualizado sob demanda e abrange a HOME ou as pastas configuradas. Somente nomes e caminhos são indexados, nunca o conteúdo dos documentos. Arquivos recentes dependem do registro XDG. Arquivos ocultos são excluídos por padrão e links simbólicos de diretórios não são seguidos. SSH e Snippets abrem na interface escolhida em Control Center > Aparência > Estilo dos aplicativos > Interfaces dos aplicativos (GTK 4 por padrão). Em Launcher and Search, escolha a ordem A–Z ou Abertos recentemente; Abertos recentemente é o padrão. A categoria salva continua filtrando os demais resultados; desative a fonte Windows nas configurações de pesquisa para ocultar esse grupo.
 
 - o lançador de aplicativos (`SUPER + D`);
 - o seletor de projetos, o seletor de hosts SSH e o seletor de snippets (`argvus projects`, `argvus ssh`, `argvus snippets`);
@@ -20,7 +20,7 @@ Os atalhos são declarados pelo `argvus-hyprland`. Este pacote fornece os comand
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | Lançador de aplicativos |
 | `SUPER + O` | Seletor de projetos | `argvus projects` | Seletor de projetos |
-| `SUPER + ALT + 1` a `9` | Abre o projeto nessa posição | `argvus projects open N` | Seletor de projetos |
+| `SUPER + CTRL + 1` a `9` | Abre o projeto nessa posição | `argvus projects open N` | Seletor de projetos |
 | `SUPER + ALT + S` | Seletor de hosts SSH | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | Seletor de snippets | `argvus snippets` | Snippets |
 | `SUPER + ALT + G` | Seletor de projetos, depois a TUI de git | `argvus git` | Git |
@@ -29,7 +29,7 @@ Os atalhos são declarados pelo `argvus-hyprland`. Este pacote fornece os comand
 
 ## Launcher e Pesquisa
 
-O launcher principal usa Quickshell/QML com um motor local de busca em Rust. Pesquisa aplicativos, janelas abertas, configurações, ações, projetos, hosts SSH, arquivos e atalhos. Com a fonte arquivos habilitada, a busca de arquivos varre automaticamente a HOME do usuário e ignora pastas do sistema como .config e .cache. Em todos os modos, escolha Todas para pesquisar nas fontes habilitadas ou Arquivos para buscar apenas arquivos. O índice em disco é atualizado sob demanda e abrange a HOME ou as pastas configuradas. Somente nomes e caminhos são indexados, nunca o conteúdo dos documentos. Arquivos recentes dependem do registro XDG. Arquivos ocultos são excluídos por padrão e links simbólicos de diretórios não são seguidos. SSH e Snippets usam GTK 4. Em Launcher and Search, escolha a ordem A–Z ou Abertos recentemente; Abertos recentemente é o padrão. **Open now** vem desativado; ative em Control Center > Preferences > Launcher and Search para mostrar as janelas atuais quando a busca estiver vazia. O histórico de uso pode ser apagado nessa mesma página.
+O launcher principal usa Quickshell/QML com um motor local de busca em Rust. Pesquisa aplicativos, janelas abertas, configurações, ações, projetos, hosts SSH, arquivos e atalhos. Com a fonte arquivos habilitada, a busca de arquivos varre automaticamente a HOME do usuário e ignora pastas do sistema como .config e .cache. Em todos os modos, escolha Todas para pesquisar nas fontes habilitadas ou Arquivos para buscar apenas arquivos. O índice em disco é atualizado sob demanda e abrange a HOME ou as pastas configuradas. Somente nomes e caminhos são indexados, nunca o conteúdo dos documentos. Arquivos recentes dependem do registro XDG. Arquivos ocultos são excluídos por padrão e links simbólicos de diretórios não são seguidos. SSH e Snippets abrem na interface escolhida em Control Center > Aparência > Estilo dos aplicativos > Interfaces dos aplicativos (GTK 4 por padrão). Em Launcher and Search, escolha a ordem A–Z ou Abertos recentemente; Abertos recentemente é o padrão. **Open now** vem desativado; ative em Control Center > Preferences > Launcher and Search para mostrar as janelas atuais quando a busca estiver vazia. O histórico de uso pode ser apagado nessa mesma página.
 
 O launcher usa um layout TUI compacto: texto monoespaçado, busca e categorias alinhadas, favoritos compactos e rodapé de ajuda separado. A espessura e o arredondamento das bordas seguem as configurações de layout ativas do ARGVUS.
 
@@ -56,9 +56,9 @@ Configurar pesquisa → `argvus control-center launcher`.
 
 `argvus projects` (`SUPER + O`) lista os projetos que você adicionou e abre o escolhido em um workspace próprio do Hyprland, com um `argvus terminal` no diretório dele. Se o workspace do projeto já existir, o seletor apenas o foca.
 
-Para acesso só pelo teclado, `SUPER + ALT + 1` a `SUPER + ALT + 9` abrem o projeto dessa posição da lista, sem o menu. As posições são os números mostrados no menu. Elas seguem a ordem da lista, então incluir ou remover um projeto pode mudá-las. `argvus projects open <número ou nome do diretório>` faz o mesmo pelo terminal, e as falhas aparecem como notificação.
+Para acesso só pelo teclado, `SUPER + CTRL + 1` a `SUPER + CTRL + 9` abrem o projeto dessa posição da lista, sem o menu. As posições são os números mostrados no menu. Elas seguem a ordem da lista, então incluir ou remover um projeto pode mudá-las. `argvus projects open <número ou nome do diretório>` faz o mesmo pelo terminal, e as falhas aparecem como notificação.
 
-A lista efetiva de projetos é limitada a 9, já que é só isso que `SUPER + ALT + 1..9` conseguem endereçar. `argvus projects add` (e a página Projects do Control Center, que o chama) recusa adicionar um projeto ou raiz que levaria o total além de 9, e mostra o erro correspondente.
+A lista efetiva de projetos é limitada a 9, já que é só isso que `SUPER + CTRL + 1..9` conseguem endereçar. `argvus projects add` (e a página Projects do Control Center, que o chama) recusa adicionar um projeto ou raiz que levaria o total além de 9, e mostra o erro correspondente.
 
 Um projeto vem de dois lugares da seção `projects` do `argvus config`:
 
@@ -86,7 +86,9 @@ Abrir um projeto também registra o caminho dele como o projeto ativo da sessão
 
 ## SSH (`SUPER + ALT + S`)
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+O ARGVUS SSH precisa do serviço SSH local. Quando nem `sshd.service` nem `sshd.socket` estão ativos, nada abre e uma notificação mostra "O serviço de SSH está desabilitado." Inicie-o com `sudo systemctl enable --now sshd`. O seletor abre na interface escolhida para ARGVUS SSH (GTK por padrão); a TUI mostra o endereço, o usuário, a porta e o arquivo de identidade do host, e os botões são **Conectar** e **Copiar comando**.
 
 `SUPER + ALT + S` abre um seletor com os hosts definidos em `~/.ssh/config`. O host escolhido abre em um novo terminal ARGVUS executando `ssh <host>`, no workspace atual.
 
@@ -124,6 +126,8 @@ Quando a sessão termina, a janela continua aberta e mostra o status de saída, 
 ### Comandos
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # mostra os hosts configurados, um por linha
 argvus ssh open myhost   # abre um host específico sem o seletor
 ```
@@ -133,6 +137,7 @@ argvus ssh open myhost   # abre um host específico sem o seletor
 | Sintoma | Causa e solução |
 | --- | --- |
 | Notificação "nenhum host encontrado em ~/.ssh/config" | O arquivo não existe ou não tem linhas `Host`. Rode `argvus ssh list` para verificar. |
+| Notificação "O serviço de SSH está desabilitado." | O sshd está parado. Inicie-o com `sudo systemctl enable --now sshd`. |
 | Um host não aparece no seletor | Ele é um wildcard, vem de um arquivo `Include` ou tem caracteres fora do conjunto permitido. Coloque-o no arquivo principal com um alias simples. |
 | A janela mostra um status de erro logo de início | Rode `ssh <host>` em um terminal comum para ver a mensagem completa (host inacessível, chave errada etc.). |
 | A janela mostra `message.ssh_session_ended` em vez de texto | O pacote `argvus` instalado é mais antigo que esta versão. Atualize o `argvus`. |
@@ -354,9 +359,9 @@ O seletor abre na aba Todos. Tab percorre as categorias e as setas percorrem a g
 
 O pacote `argvus-launcher` é independente de arquitetura e instala:
 
-- `argvus launcher`, `argvus-snippets`, `argvus-ssh` e `argvus-git`, no mesmo diretório;
+- `argvus launcher`, `argvus-snippets`, `argvus-git`, no mesmo diretório;
 
-Dependências obrigatórias: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` e `pinentry` (que fornece o `pinentry-gtk`). Dependências opcionais: `openssh`, para o seletor SSH e o gerenciador de chaves; `lazygit` e `gitui`, para a TUI de git.
+Dependências obrigatórias: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` e `pinentry` (que fornece o `pinentry-gtk`). Dependências opcionais: `lazygit` e `gitui`, para a TUI de git.
 
 ## Solução de problemas
 

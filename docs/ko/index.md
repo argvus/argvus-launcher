@@ -17,7 +17,7 @@ description: 실행기 및 검색 — Quickshell/QML + Rust.
 | --- | --- | --- | --- |
 | `SUPER + D` | ARGVUS Launcher | `argvus launcher` | 애플리케이션 실행기 |
 | `SUPER + O` | 프로젝트 전환기 | `argvus projects` | 프로젝트 전환기 |
-| `SUPER + ALT + 1` ~ `9` | 해당 위치의 프로젝트 열기 | `argvus projects open N` | 프로젝트 전환기 |
+| `SUPER + CTRL + 1` ~ `9` | 해당 위치의 프로젝트 열기 | `argvus projects open N` | 프로젝트 전환기 |
 | `SUPER + ALT + S` | SSH 호스트 선택기 | `argvus ssh` | SSH |
 | `SUPER + ALT + N` | 스니펫 선택기 | `argvus snippets` | 스니펫 |
 | `SUPER + ALT + G` | 프로젝트 선택기, 그 다음 git TUI | `argvus git` | Git |
@@ -55,9 +55,9 @@ Quickshell: `launcher/Theme.qml`
 
 `argvus projects` (`SUPER + O`)는 추가한 프로젝트를 나열하고 선택한 프로젝트를 자체 Hyprland 작업 공간에서 열며, 해당 디렉토리에 `argvus terminal`가 있습니다. 프로젝트의 작업 공간이 이미 존재하는 경우, 스위처는 단지 해당 작업 공간에 초점을 맞춥니다.
 
-키보드만 사용하여 접근하려면 `SUPER + ALT + 1`에서 `SUPER + ALT + 9`까지 목록의 해당 위치에서 프로젝트를 메뉴 없이 엽니다. 위치는 메뉴에 표시된 숫자입니다. 목록 순서를 따르므로 프로젝트를 추가하거나 제거하면 위치가 바뀔 수 있습니다. `argvus projects open <number or directory name>`는 터미널에서 동일하게 수행되며, 실패는 알림으로 표시됩니다.
+키보드만 사용하여 접근하려면 `SUPER + CTRL + 1`에서 `SUPER + CTRL + 9`까지 목록의 해당 위치에서 프로젝트를 메뉴 없이 엽니다. 위치는 메뉴에 표시된 숫자입니다. 목록 순서를 따르므로 프로젝트를 추가하거나 제거하면 위치가 바뀔 수 있습니다. `argvus projects open <number or directory name>`는 터미널에서 동일하게 수행되며, 실패는 알림으로 표시됩니다.
 
-실제 프로젝트 목록은 최대 9개로 제한되며, 이는 `SUPER + ALT + 1..9`가 처리할 수 있는 수가 전부이기 때문입니다. `argvus projects add`(및 이를 호출하는 컨트롤 센터의 프로젝트 페이지)는 총합이 9를 초과하도록 만드는 프로젝트나 루트를 추가하지 않으며, 대신 오류를 보고합니다.
+실제 프로젝트 목록은 최대 9개로 제한되며, 이는 `SUPER + CTRL + 1..9`가 처리할 수 있는 수가 전부이기 때문입니다. `argvus projects add`(및 이를 호출하는 컨트롤 센터의 프로젝트 페이지)는 총합이 9를 초과하도록 만드는 프로젝트나 루트를 추가하지 않으며, 대신 오류를 보고합니다.
 
 argvus-config의 `projects` 섹션에서 프로젝트는 두 곳에서 가져옵니다:
 
@@ -84,7 +84,9 @@ argvus projects list                    # prints the roots and paths
 
 ## SSH(`SUPER + ALT + S`)
 
-**ARGVUS SSH** · GTK 4 / Wayland · `↑` `↓` `Enter` `Esc`
+**ARGVUS SSH** · GTK 4 / TUI · `↑` `↓` `Enter` `Esc`
+
+ARGVUS SSH에는 로컬 SSH 서비스가 필요합니다. `sshd.service`와 `sshd.socket`이 모두 활성화되지 않으면 아무것도 열리지 않고, 알림에 "SSH 서비스가 비활성화되어 있습니다."라고 표시됩니다. `sudo systemctl enable --now sshd`로 시작하십시오. 선택기는 ARGVUS SSH에서 선택한 인터페이스로 열리며(기본값은 GTK 4), TUI는 호스트의 주소, 사용자, 포트, 식별 파일을 보여 주고 버튼은 **연결**과 **명령 복사**입니다.
 
 `SUPER + ALT + S`은 `~/.ssh/config`에 정의된 호스트와 함께 선택기를 엽니다. 선택된 호스트는 현재 워크스페이스에서 `ssh <host>`을 실행하는 새로운 ARGVUS 터미널에서 열립니다.
 
@@ -121,6 +123,8 @@ Host myhost
 ### 명령어
 
 ```sh
+argvus ssh
+argvus ssh --tui
 argvus ssh list          # prints the configured hosts, one per line
 argvus ssh open myhost   # opens a specific host without the picker
 ```
@@ -129,6 +133,7 @@ argvus ssh open myhost   # opens a specific host without the picker
 | 증상 | 원인 및 해결 방법 |
 | --- | --- |
 | "~/.ssh/config에서 호스트를 찾을 수 없음" 알림 | 파일이 없거나 `Host` 줄이 없습니다. `argvus ssh list`을 실행하여 확인하십시오. |
+| "SSH 서비스가 비활성화되어 있습니다." 알림 | sshd가 중지되었습니다. `sudo systemctl enable --now sshd`로 시작하십시오. |
 | 선택기에서 호스트가 누락됨 | 이것은 와일드카드이거나 `Include` 파일에서 왔거나 허용된 문자 집합 외의 문자를 포함하고 있습니다. 일반 별칭으로 메인 파일에 넣으십시오. |
 | 창이 즉시 오류 상태를 표시함 | 일반 터미널에서 `ssh <host>`을 실행하여 전체 메시지를 확인하십시오(도달할 수 없는 호스트, 잘못된 키 등). |
 | 창에 텍스트 대신 `message.ssh_session_ended` 표시됨 | 설치된 `argvus` 패키지가 이 버전보다 오래되었습니다. `argvus`을 업데이트하십시오. |
@@ -342,9 +347,9 @@ ARGVUS_GIT_TUI=gitui argvus git
 
 패키지 `argvus-launcher`는 아키텍처 독립적이며 다음을 설치합니다:
 
-- 동일한 디렉토리 아래의 `argvus launcher`, `argvus-snippets`, `argvus-ssh` 및 `argvus-git`;
+- 동일한 디렉토리 아래의 `argvus launcher`, `argvus-snippets`, `argvus-git`;
 
-필수 종속성: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` 및 `pinentry` (이것은 `pinentry-gtk`를 제공합니다). 선택적 종속성: `openssh`, SSH 선택기 및 SSH 키 관리자를 위해; `lazygit` 및 `gitui`, git TUI용.
+필수 종속성: `argvus-session`, `argvus-appearance`, `argvus`, `bash`, `jq`, `hyprland`, `libnotify`, `quickshell`, `qt6-declarative`, `wl-clipboard`, `wtype`, `gnupg` 및 `pinentry` (이것은 `pinentry-gtk`를 제공합니다). 선택적 종속성: `lazygit` 및 `gitui`, git TUI용.
 
 ## 문제 해결
 
