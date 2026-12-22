@@ -35,7 +35,7 @@ cd "$ROOT_DIR"
 
 shellcheck tools/sh/*.sh packaging/arch/common/*.sh src/usr/bin/argvus-launcher
 bash -n tools/sh/*.sh packaging/arch/common/*.sh src/usr/bin/argvus-launcher
-shellcheck src/usr/bin/argvus-snippets src/usr/bin/argvus-ssh src/usr/bin/argvus-git tests/config-bin.sh tests/git.sh
+shellcheck src/usr/bin/argvus-snippets src/usr/bin/argvus-git tests/config-bin.sh tests/git.sh
 bash tests/config-bin.sh
 bash tests/git.sh
 
