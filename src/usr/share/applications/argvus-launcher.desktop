@@ -1,7 +1,26 @@
 [Desktop Entry]
 Type=Application
 Name=ARGVUS Launcher
+Comment=Search and open applications, files, windows and settings
 Exec=argvus launcher
 Icon=argvus-launcher
 Terminal=false
 Categories=Utility;
+Comment[ar]=ابحث عن التطبيقات والملفات والنوافذ والإعدادات وافتحها
+Comment[bn_BD]=অ্যাপ, ফাইল, উইন্ডো ও সেটিংস খুঁজুন ও খুলুন
+Comment[de_DE]=Anwendungen, Dateien, Fenster und Einstellungen suchen und öffnen
+Comment[en_US]=Search and open applications, files, windows and settings
+Comment[es_ES]=Busca y abre aplicaciones, archivos, ventanas y ajustes
+Comment[fr_FR]=Rechercher et ouvrir des applications, fichiers, fenêtres et paramètres
+Comment[hi_IN]=ऐप्लिकेशन, फ़ाइलें, विंडो और सेटिंग खोजें और खोलें
+Comment[id_ID]=Cari dan buka aplikasi, berkas, jendela, dan pengaturan
+Comment[it_IT]=Cerca e apri applicazioni, file, finestre e impostazioni
+Comment[ja_JP]=アプリ、ファイル、ウィンドウ、設定を検索して開く
+Comment[ko_KR]=앱, 파일, 창, 설정 검색 및 열기
+Comment[pt_BR]=Pesquise e abra aplicativos, arquivos, janelas e configurações
+Comment[pt_PT]=Pesquise e abra aplicações, ficheiros, janelas e definições
+Comment[ru_RU]=Поиск и открытие приложений, файлов, окон и настроек
+Comment[tr_TR]=Uygulamaları, dosyaları, pencereleri ve ayarları arayın ve açın
+Comment[ur_PK]=ایپس، فائلیں، ونڈوز اور ترتیبات تلاش کریں اور کھولیں
+Comment[vi_VN]=Tìm và mở ứng dụng, tệp, cửa sổ và cài đặt
+Comment[zh_CN]=搜索并打开应用、文件、窗口和设置
