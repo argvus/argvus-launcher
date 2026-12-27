@@ -844,6 +844,9 @@ ShellRoot {
                                             Layout.preferredWidth: 32
                                             Layout.preferredHeight: 32
                                             palette.buttonText: root.foreground
+                                            padding: 0
+                                            font.family: "Symbols Nerd Font Mono"
+                                            font.pixelSize: 22
                                             text: "󰐃"
                                             Accessible.name: root.dockSnapshot.labels?.pin || ""
                                             ToolTip.visible: hovered
@@ -859,7 +862,10 @@ ShellRoot {
                                                 color: favoriteToggle.hovered || favoriteToggle.activeFocus ? root.selected : "transparent"
                                                 radius: Math.min(4, root.windowRadius)
                                             }
-                                            text: root.preferences.favorites.includes(resultRow.modelData.id) ? "★" : "☆"
+                                            padding: 0
+                                            font.family: "Symbols Nerd Font Mono"
+                                            font.pixelSize: 22
+                                            text: root.preferences.favorites.includes(resultRow.modelData.id) ? "󰓎" : "󰓒"
                                             Accessible.name: root.tr("favorite")
                                             onClicked: root.send({
                                                 op: "favorite",
