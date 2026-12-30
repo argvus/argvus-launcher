@@ -1,6 +1,6 @@
 # Maintainer: William C. Canin
 pkgname=argvus-launcher
-pkgver=0.0.0
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="Universal Quickshell launcher, themes and specialized GTK pickers for the ARGVUS desktop."
 arch=('any')
